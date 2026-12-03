@@ -178,6 +178,12 @@ def conventional(item: dict, f: Family) -> dict | None:
     return item.get(field) if field else None
 
 
+def lab_reference(item: dict, f: Family) -> list | None:
+    """The reference interval this layout prints in place of the catalogue's, already in the unit it prints
+    the value in (a Japanese report's JCCLS interval, `ja_reference`), or None: the catalogue's, converted."""
+    return item.get("ja_reference") if f.unit_system == "ja" else None
+
+
 def join_hazard(form: str) -> str | None:
     return {c["form"]: c["hazard"] for c in spec.surface()["name_join"]["choices"]}[form]
 

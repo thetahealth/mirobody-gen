@@ -24,7 +24,7 @@ from __future__ import annotations
 import random
 import re
 
-from . import spec
+from . import spec, surface
 from .document import Cells, Doc
 from .layout import script_of
 
@@ -289,7 +289,8 @@ def _multiple_rows(doc: Doc, rng: random.Random) -> list[int]:
     for _, _, c in _reading_rows(doc):
         row = doc.printed[c.printed]
         reading = doc.readings[row.readings[0]]
-        ref = spec.indicators()[reading.key]["reference"]
+        item = spec.indicators()[reading.key]
+        ref = surface.lab_reference(item, doc.family) or item["reference"]
         converted = "unit.conventional" in row.hazards                # its range is printed in another unit
         if ref and ref[0] == "range_sex" and "\n" not in c.range and row.item_range and not converted:
             sex = "male" if row.item_range == print_range(reading.key, "male", doc.family)[0] else "female"

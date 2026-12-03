@@ -1,6 +1,6 @@
 {
  "_source": "hand-authored",
- "_note": "渲染器印在纸上的固定文字的唯一来源：套餐标题、报告标题、受检者字段标签、免责声明、页脚、横幅、水印。全部手写，都是检验单上通用的公开表述。放在 spec 而不是代码里，是为了让每一句印上纸的固定文字都能被审、都过隐私闸门的回放检测；它们同时被声明为公共词汇，回放检测在这些词条内部的窗口上豁免。 2026-09-29 补：panel_titles 覆盖扩充后的全部套餐组；column_sets_extra / column_roles_extra 是美式化验单（正常值/异常值分列、实验室代码列）的列头写法，取自两家大型商业实验室的公开样例报告说明页。",
+ "_note": "渲染器印在纸上的固定文字的唯一来源：套餐标题、报告标题、受检者字段标签、免责声明、页脚、横幅、水印。全部手写，都是检验单上通用的公开表述。放在 spec 而不是代码里，是为了让每一句印上纸的固定文字都能被审、都过隐私闸门的回放检测；它们同时被声明为公共词汇，回放检测在这些词条内部的窗口上豁免。 2026-09-29 补：panel_titles 覆盖扩充后的全部套餐组；column_sets_extra / column_roles_extra 是美式化验单（正常值/异常值分列、实验室代码列）的列头写法，取自两家大型商业实验室的公开样例报告说明页。 2026-12-03 补：各键下的 ja 与 column_headers_ja / column_sets_extra(ja) / date_labels_ja / date_formats_ja / signature_roles_ja 是日文化验单的固定文字与版式，手写，取日本临床检验报告的通用表述；日文没有参考语料可测，权重为手写假设。",
  "_provenance": {
   "author": "hand-authored in this repository",
   "script": null
@@ -11,8 +11,10 @@
   "banner",
   "book_titles",
   "bp",
+  "column_headers_ja",
   "column_roles_extra",
   "column_sets_extra",
+  "date_labels_ja",
   "departments",
   "disclaimers",
   "doc_titles",
@@ -30,6 +32,7 @@
   "printed_at",
   "sex_short",
   "sex_words",
+  "signature_roles_ja",
   "specimens",
   "stamps",
   "subject_labels",
@@ -42,155 +45,193 @@
  "panel_titles": {
   "vitals": [
    "一般检查",
-   "General Examination"
+   "General Examination",
+   "身体計測"
   ],
   "cbc": [
    "血常规",
-   "Complete Blood Count"
+   "Complete Blood Count",
+   "血液一般検査"
   ],
   "anemia": [
    "贫血相关检测",
-   "Anaemia Studies"
+   "Anaemia Studies",
+   "貧血検査"
   ],
   "liver": [
    "肝功能",
-   "Liver Function Tests"
+   "Liver Function Tests",
+   "肝機能検査"
   ],
   "renal": [
    "肾功能",
-   "Renal Function"
+   "Renal Function",
+   "腎機能検査"
   ],
   "electrolyte": [
    "电解质",
-   "Electrolytes"
+   "Electrolytes",
+   "電解質"
   ],
   "lipid": [
    "血脂",
-   "Lipid Profile"
+   "Lipid Profile",
+   "脂質検査"
   ],
   "glucose": [
    "血糖",
-   "Glucose"
+   "Glucose",
+   "糖代謝検査"
   ],
   "thyroid": [
    "甲状腺功能",
-   "Thyroid Function"
+   "Thyroid Function",
+   "甲状腺機能検査"
   ],
   "urinalysis": [
    "尿常规",
-   "Urinalysis"
+   "Urinalysis",
+   "尿一般検査"
   ],
   "inflammation": [
    "炎症指标",
-   "Inflammatory Markers"
+   "Inflammatory Markers",
+   "炎症マーカー"
   ],
   "tumor": [
    "肿瘤标志物",
-   "Tumour Markers"
+   "Tumour Markers",
+   "腫瘍マーカー"
   ],
   "vitamin": [
    "维生素",
-   "Vitamins"
+   "Vitamins",
+   "ビタミン"
   ],
   "cardiac": [
    "心肌酶",
-   "Cardiac Enzymes"
+   "Cardiac Enzymes",
+   "心筋逸脱酵素"
   ],
   "ecg": [
    "心电图",
-   "Electrocardiogram"
+   "Electrocardiogram",
+   "心電図検査"
   ],
   "body_composition": [
    "人体成分",
-   "Body Composition"
+   "Body Composition",
+   "体組成"
   ],
   "blood_type": [
    "血型",
-   "Blood Group"
+   "Blood Group",
+   "血液型"
   ],
   "coagulation": [
    "凝血功能",
-   "Coagulation"
+   "Coagulation",
+   "凝固検査"
   ],
   "coagulation_full": [
    "凝血功能",
-   "Coagulation"
+   "Coagulation",
+   "凝固検査"
   ],
   "liver_full": [
    "肝功能",
-   "Liver Function Tests"
+   "Liver Function Tests",
+   "肝機能検査"
   ],
   "renal_early": [
    "肾早期损伤",
-   "Early Renal Injury Markers"
+   "Early Renal Injury Markers",
+   "早期腎障害マーカー"
   ],
   "electrolyte_full": [
    "电解质",
-   "Electrolytes"
+   "Electrolytes",
+   "電解質"
   ],
   "pancreas": [
    "胰腺功能",
-   "Pancreatic Enzymes"
+   "Pancreatic Enzymes",
+   "膵機能検査"
   ],
   "lipid_full": [
    "血脂",
-   "Lipid Profile"
+   "Lipid Profile",
+   "脂質検査"
   ],
   "glucose_full": [
    "血糖",
-   "Glucose"
+   "Glucose",
+   "糖代謝検査"
   ],
   "glucose_ogtt": [
    "糖耐量",
-   "Glucose Tolerance"
+   "Glucose Tolerance",
+   "糖負荷試験"
   ],
   "thyroid_full": [
    "甲状腺功能",
-   "Thyroid Function"
+   "Thyroid Function",
+   "甲状腺機能検査"
   ],
   "stool": [
    "便常规",
-   "Stool"
+   "Stool",
+   "便検査"
   ],
   "immune": [
    "免疫风湿",
-   "Immunology"
+   "Immunology",
+   "免疫血清検査"
   ],
   "hepatitis": [
    "肝炎病毒标志物",
-   "Hepatitis Serology"
+   "Hepatitis Serology",
+   "肝炎ウイルス検査"
   ],
   "hepatitis_full": [
    "肝炎病毒标志物",
-   "Hepatitis Serology"
+   "Hepatitis Serology",
+   "肝炎ウイルス検査"
   ],
   "hp": [
    "幽门螺杆菌",
-   "Helicobacter pylori"
+   "Helicobacter pylori",
+   "ピロリ菌検査"
   ],
   "tumor_full": [
    "肿瘤标志物",
-   "Tumour Markers"
+   "Tumour Markers",
+   "腫瘍マーカー"
   ],
   "cervical": [
    "宫颈癌筛查",
-   "Cervical Screening"
+   "Cervical Screening",
+   "子宮頸がん検診"
   ],
   "cardiac_full": [
    "心肌标志物",
-   "Cardiac Markers"
+   "Cardiac Markers",
+   "心筋マーカー"
   ],
   "spirometry": [
    "肺功能",
-   "Spirometry"
+   "Spirometry",
+   "呼吸機能検査"
   ],
   "arterial": [
    "动脉硬化检测",
-   "Arterial Stiffness"
+   "Arterial Stiffness",
+   "動脈硬化検査"
   ],
   "echo": [
    "超声心动图",
-   "Echocardiography"
+   "Echocardiography",
+   "心エコー検査"
   ]
  },
  "doc_titles": {
@@ -204,6 +245,12 @@
    "Laboratory Report",
    "{t} Report",
    "Pathology Report"
+  ],
+  "ja": [
+   "{t}結果報告書",
+   "検査結果報告書",
+   "臨床検査結果報告書",
+   "{t}"
   ]
  },
  "book_titles": {
@@ -228,7 +275,13 @@
   ],
   "urine": [
    "尿液",
-   "Urine"
+   "Urine",
+   "尿"
+  ],
+  "ja": [
+   "血清",
+   "全血",
+   "血漿"
   ]
  },
  "departments": {
@@ -245,6 +298,13 @@
    "Endocrinology",
    "Cardiology",
    "Outpatient Clinic"
+  ],
+  "ja": [
+   "内科",
+   "健診センター",
+   "内分泌内科",
+   "循環器内科",
+   "外来"
   ]
  },
  "subject_labels": {
@@ -272,6 +332,20 @@
    "lab_no": "Lab No.",
    "specimen": "Specimen",
    "doctor": "Requested by"
+  },
+  "ja": {
+   "name": "氏名",
+   "sex": "性別",
+   "age": "年齢",
+   "pid": [
+    "患者ID",
+    "カルテ番号",
+    "ID"
+   ],
+   "lab_no": "検体番号",
+   "department": "診療科",
+   "specimen": "検体",
+   "doctor": "依頼医"
   }
  },
  "sex_words": {
@@ -282,6 +356,10 @@
   "en": {
    "male": "Male",
    "female": "Female"
+  },
+  "ja": {
+   "male": "男",
+   "female": "女"
   }
  },
  "sex_short": {
@@ -292,17 +370,23 @@
   "en": [
    "M",
    "F"
+  ],
+  "ja": [
+   "男",
+   "女"
   ]
  },
  "age_format": {
   "zh": "{n}岁",
-  "en": "{n} Y"
+  "en": "{n} Y",
+  "ja": "{n}歳"
  },
  "bp": {
   "zh": "血压",
   "en": "Blood Pressure",
   "abbr": "BP",
-  "reference": "90-139/60-89"
+  "reference": "90-139/60-89",
+  "ja": "血圧"
  },
  "disclaimers": {
   "zh": [
@@ -310,6 +394,9 @@
   ],
   "en": [
    "This report relates only to the specimen received."
+  ],
+  "ja": [
+   "本報告書は提出された検体についての結果です。"
   ]
  },
  "notes": {
@@ -323,6 +410,11 @@
    "Results relate only to the specimen as received.",
    "Please interpret in the clinical context; repeat testing if indicated.",
    "Haemolysed or lipaemic samples may affect some results."
+  ],
+  "ja": [
+   "上記結果は今回提出された検体に対するものです。",
+   "臨床所見と合わない場合は再検査をご検討ください。",
+   "溶血・乳び検体では一部の項目に影響が出ることがあります。"
   ]
  },
  "narrative_labels": {
@@ -336,6 +428,10 @@
   "en": [
    "Comment",
    "Note"
+  ],
+  "ja": [
+   "備考",
+   "コメント"
   ]
  },
  "summary": {
@@ -348,6 +444,11 @@
    "label": "Summary",
    "high": "high",
    "low": "low"
+  },
+  "ja": {
+   "label": "所見",
+   "high": "高値",
+   "low": "低値"
   }
  },
  "missing_values": {
@@ -362,6 +463,12 @@
    "--",
    "N/A",
    "Not done"
+  ],
+  "ja": [
+   "",
+   "--",
+   "未実施",
+   "/"
   ]
  },
  "flag_rows": {
@@ -372,6 +479,10 @@
   "en": {
    "count": "Abnormal results",
    "any": "Flagged"
+  },
+  "ja": {
+   "count": "異常項目数",
+   "any": "異常の有無"
   }
  },
  "yes_no": {
@@ -382,6 +493,10 @@
   "en": [
    "Yes",
    "No"
+  ],
+  "ja": [
+   "有",
+   "無"
   ]
  },
  "ambiguous_reference_headers": {
@@ -391,21 +506,28 @@
   ],
   "en": [
    "Indicator"
+  ],
+  "ja": [
+   "判定",
+   "結果判定"
   ]
  },
  "previous_header": {
   "zh-Hans": "上次结果",
   "zh-Hant": "上次結果",
-  "en": "Previous"
+  "en": "Previous",
+  "ja": "前回値"
  },
  "banner": "SYNTHETIC SAMPLE — GENERATED DATA, NOT A REAL PATIENT RECORD",
  "page_number": {
   "zh": "第 {i} 页 / 共 {n} 页",
-  "en": "Page {i} of {n}"
+  "en": "Page {i} of {n}",
+  "ja": "{i} / {n} ページ"
  },
  "printed_at": {
   "zh": "打印时间：{t}",
-  "en": "Printed {t}"
+  "en": "Printed {t}",
+  "ja": "印刷日時：{t}"
  },
  "watermarks": {
   "zh": [
@@ -413,11 +535,15 @@
   ],
   "en": [
    "COPY"
+  ],
+  "ja": [
+   "控"
   ]
  },
  "stamps": {
   "zh": "检验专用章",
-  "en": "VERIFIED"
+  "en": "VERIFIED",
+  "ja": "検査済"
  },
  "export_category": {
   "zh": {
@@ -441,11 +567,21 @@
    "Received",
    "Reported",
    "Printed"
+  ],
+  "ja": [
+   "採取日時",
+   "受付日時",
+   "報告日時",
+   "印刷日時"
   ]
  },
  "unit_localization": {
   "en": {
    "次/分": "/min"
+  },
+  "ja": {
+   "次/分": "回/分",
+   "/HP": "/HPF"
   }
  },
  "power_styles": {
@@ -509,6 +645,73 @@
    ],
    "documents": 5,
    "language": "en"
+  },
+  {
+   "value": [
+    "name",
+    "result",
+    "flag",
+    "unit",
+    "reference"
+   ],
+   "documents": 40,
+   "language": "ja"
+  },
+  {
+   "value": [
+    "name",
+    "result",
+    "unit",
+    "reference"
+   ],
+   "documents": 20,
+   "language": "ja"
+  },
+  {
+   "value": [
+    "name",
+    "abbr",
+    "result",
+    "flag",
+    "unit",
+    "reference"
+   ],
+   "documents": 15,
+   "language": "ja"
+  },
+  {
+   "value": [
+    "category",
+    "name",
+    "result",
+    "flag",
+    "unit",
+    "reference"
+   ],
+   "documents": 10,
+   "language": "ja"
+  },
+  {
+   "value": [
+    "name",
+    "result",
+    "reference",
+    "unit"
+   ],
+   "documents": 10,
+   "language": "ja"
+  },
+  {
+   "value": [
+    "seq",
+    "name",
+    "result",
+    "flag",
+    "reference",
+    "unit"
+   ],
+   "documents": 5,
+   "language": "ja"
   }
  ],
  "column_roles_extra": {
@@ -537,6 +740,93 @@
    "阳性": "Positive",
    "弱阳性": "Weakly positive",
    "未查": "Not tested"
+  },
+  "ja": {
+   "阴性": "陰性",
+   "阳性": "陽性",
+   "弱阳性": "弱陽性",
+   "未查": "未検査"
   }
- }
+ },
+ "column_headers_ja": {
+  "seq": [
+   "No."
+  ],
+  "category": [
+   "分類",
+   "検査分類"
+  ],
+  "name": [
+   "検査項目",
+   "項目名",
+   "検査項目名"
+  ],
+  "abbr": [
+   "略号"
+  ],
+  "result": [
+   "結果",
+   "検査結果",
+   "測定値"
+  ],
+  "flag": [
+   "判定",
+   "H/L"
+  ],
+  "unit": [
+   "単位"
+  ],
+  "reference": [
+   "基準値",
+   "基準範囲"
+  ],
+  "note": [
+   "コメント",
+   "備考"
+  ],
+  "method": [
+   "測定法"
+  ]
+ },
+ "date_labels_ja": [
+  {
+   "value": "採取日",
+   "documents": 30
+  },
+  {
+   "value": "採血日",
+   "documents": 20
+  },
+  {
+   "value": "受付日",
+   "documents": 15
+  },
+  {
+   "value": "検査日",
+   "documents": 10
+  },
+  {
+   "value": "報告日",
+   "documents": 25
+  },
+  {
+   "value": "印刷日",
+   "documents": 10
+  }
+ ],
+ "date_formats_ja": [
+  {
+   "value": "{era}年M月D日",
+   "documents": 40
+  },
+  {
+   "value": "{era_r}.MM.DD",
+   "documents": 20
+  }
+ ],
+ "signature_roles_ja": [
+  "検査担当者",
+  "確認者",
+  "報告医"
+ ]
 }

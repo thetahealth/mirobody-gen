@@ -407,7 +407,7 @@ def _sheet(sess: dict, dev: dict, style: dict, person, name: str, institution: s
     if clinical.ENABLED:
         from . import clinical_names
 
-        report["signatures"] = clinical_names.signatures(report["signatures"], english=False)
+        report["signatures"] = clinical_names.signatures(report["signatures"], "zh")
     return report, rows_out
 
 

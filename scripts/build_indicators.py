@@ -245,6 +245,116 @@ LOINC: dict[str, str | None] = {
     "hpv16": "77399-4", "hpv18": "77400-0", "hpv_other": "71431-1", "tct": "19762-4",
 }
 
+#: The name a Japanese laboratory report prints for each indicator, and the abbreviation it prints when
+#: that differs from the catalogue's (T-Bil, not TBIL). Many Japanese reports print an enzyme by its
+#: abbreviation alone (AST(GOT), γ-GTP); such a name already holds the abbreviation and is printed once.
+#: Common Japanese laboratory vocabulary (JSLM/JCCLS usage), hand-written. A missing key fails the build.
+JAPANESE: dict[str, tuple[str, str | None]] = {
+    # vitals
+    "height": ("身長", None), "weight": ("体重", None), "bmi": ("体格指数", None), "waist": ("腹囲", None),
+    "sbp": ("収縮期血圧", None), "dbp": ("拡張期血圧", None), "pulse": ("脈拍数", None), "resp": ("呼吸数", None),
+    "temp": ("体温", None), "spo2": ("酸素飽和度", None),
+    # cbc
+    "wbc": ("白血球数", None), "rbc": ("赤血球数", None), "hgb": ("ヘモグロビン", "Hb"), "hct": ("ヘマトクリット", "Ht"),
+    "mcv": ("平均赤血球容積", None), "mch": ("平均赤血球ヘモグロビン量", None),
+    "mchc": ("平均赤血球ヘモグロビン濃度", None), "rdw": ("赤血球分布幅", None), "rdw_sd": ("赤血球分布幅(SD)", None),
+    "plt": ("血小板数", None), "mpv": ("平均血小板容積", None), "pdw": ("血小板分布幅", None),
+    "pct": ("血小板クリット", None), "neut_pct": ("好中球", "Neut"), "lymph_pct": ("リンパ球", "Lymph"),
+    "mono_pct": ("単球", "Mono"), "eos_pct": ("好酸球", "Eosino"), "baso_pct": ("好塩基球", "Baso"),
+    "neut_abs": ("好中球数", None), "lymph_abs": ("リンパ球数", None), "mono_abs": ("単球数", None),
+    "eos_abs": ("好酸球数", None), "baso_abs": ("好塩基球数", None),
+    # chemistry
+    "alt": ("ALT(GPT)", None), "ast": ("AST(GOT)", None), "alp": ("ALP", None), "ggt": ("γ-GTP", "γ-GTP"),
+    "tp": ("総蛋白", None), "alb": ("アルブミン", None), "glb": ("グロブリン", None), "ag_ratio": ("A/G比", None),
+    "tbil": ("総ビリルビン", "T-Bil"), "dbil": ("直接ビリルビン", "D-Bil"), "ibil": ("間接ビリルビン", "I-Bil"),
+    "tba": ("総胆汁酸", None), "urea": ("尿素窒素", None), "crea": ("クレアチニン", "CRE"), "ua": ("尿酸", None),
+    "cysc": ("シスタチンC", None), "egfr": ("推算GFR", None),
+    "k": ("カリウム", None), "na": ("ナトリウム", None), "cl": ("クロール", None), "ca": ("カルシウム", None),
+    "phos": ("無機リン", "IP"), "mg": ("マグネシウム", None), "ldh": ("LD(LDH)", None), "ck": ("CK", None),
+    "ckmb": ("CK-MB", None), "hcy": ("ホモシステイン", None), "amy": ("アミラーゼ", None), "lps": ("リパーゼ", None),
+    "che": ("コリンエステラーゼ", "ChE"), "pa": ("プレアルブミン", None),
+    # glucose
+    "glu": ("空腹時血糖", None), "hba1c": ("HbA1c(NGSP)", None), "ga": ("グリコアルブミン", None),
+    "insulin": ("インスリン", "IRI"), "cpep": ("Cペプチド", "CPR"), "ogtt2h": ("食後2時間血糖", None),
+    # lipid
+    "chol": ("総コレステロール", "T-Cho"), "tg": ("中性脂肪", None), "hdl": ("HDLコレステロール", None),
+    "ldl": ("LDLコレステロール", None), "apoa1": ("アポリポ蛋白A-I", None), "apob": ("アポリポ蛋白B", None),
+    "lpa": ("リポ蛋白(a)", None), "nonhdl": ("non-HDLコレステロール", None),
+    # thyroid
+    "tsh": ("甲状腺刺激ホルモン", None), "ft3": ("遊離T3", None), "ft4": ("遊離T4", None), "tt3": ("総T3", None),
+    "tt4": ("総T4", None), "tpoab": ("抗TPO抗体", None), "tgab": ("抗サイログロブリン抗体", None),
+    "tg_protein": ("サイログロブリン", None),
+    # inflammation, vitamins, anaemia
+    "crp": ("C反応性蛋白", None), "hscrp": ("高感度CRP", None), "procalcitonin": ("プロカルシトニン", None),
+    "esr": ("赤血球沈降速度", None), "vitd": ("25-ヒドロキシビタミンD", None), "ferritin": ("フェリチン", None),
+    "serum_iron": ("血清鉄", None), "b12": ("ビタミンB12", None), "folate": ("葉酸", None),
+    # tumour markers
+    "afp": ("α-フェトプロテイン", None), "cea": ("癌胎児性抗原", None), "psa": ("前立腺特異抗原", None),
+    "ca125": ("CA125", None), "ca199": ("CA19-9", None), "ca153": ("CA15-3", None), "ca724": ("CA72-4", None),
+    "cyfra211": ("シフラ", None), "nse": ("神経特異エノラーゼ", None), "scc": ("SCC抗原", None),
+    "fpsa": ("遊離PSA", None), "fpsa_ratio": ("遊離PSA/総PSA比", None), "pg1": ("ペプシノゲンI", None),
+    "pg2": ("ペプシノゲンII", None), "pgr": ("ペプシノゲンI/II比", None),
+    # urinalysis
+    "urine_sg": ("尿比重", None), "urine_ph": ("尿pH", None), "urine_pro": ("尿蛋白", None), "urine_glu": ("尿糖", None),
+    "urine_bld": ("尿潜血", None), "urine_ket": ("尿ケトン体", None), "urine_nit": ("亜硝酸塩", None),
+    "urine_bil": ("尿ビリルビン", None), "urine_uro": ("ウロビリノーゲン", None),
+    "urine_leu": ("白血球エステラーゼ", None), "urine_rbc": ("尿沈渣赤血球", None),
+    "urine_wbc": ("尿沈渣白血球", None),
+    # ecg
+    "pr_interval": ("PR間隔", None), "qrs_duration": ("QRS幅", None), "qtc": ("QTc", None),
+    "qrs_axis": ("QRS電気軸", None), "rv5": ("RV5", None), "sv1": ("SV1", None),
+    # hepatitis
+    "hbsag": ("HBs抗原", None), "hbsab": ("HBs抗体", None), "hbeag": ("HBe抗原", None), "hbeab": ("HBe抗体", None),
+    "hbcab": ("HBc抗体", None), "hcvab": ("HCV抗体", None),
+    # coagulation, blood type
+    "pt": ("プロトロンビン時間", None), "inr": ("PT-INR", None), "aptt": ("活性化部分トロンボプラスチン時間", None),
+    "tt": ("トロンビン時間", None), "fib": ("フィブリノゲン", None), "ddimer": ("Dダイマー", None),
+    "abo": ("ABO式血液型", None), "rh": ("Rh式血液型", None),
+    # renal_early, cardiac
+    "umalb": ("尿中微量アルブミン", None), "uacr": ("尿中アルブミン/クレアチニン比", None),
+    "b2mg": ("β2-ミクログロブリン", None), "hstni": ("高感度トロポニンI", None), "ntprobnp": ("NT-proBNP", None),
+    # immune
+    "rf": ("リウマトイド因子", None), "aso": ("ASO", None), "ccp": ("抗CCP抗体", None), "igg": ("IgG", None),
+    "iga": ("IgA", None), "igm": ("IgM", None), "c3": ("補体C3", None), "c4": ("補体C4", None),
+    # stool, H. pylori
+    "fobt": ("便潜血", None), "hp_ab": ("ピロリ菌抗体", None),
+    # spirometry, arterial
+    "fvc": ("努力肺活量", None), "fvc_pct": ("%努力肺活量", None), "fev1_fvc": ("1秒率", None),
+    "fev1": ("1秒量", None), "fev1_pct": ("%1秒量", None), "bapwv_l": ("baPWV(左)", "baPWV"),
+    "bapwv_r": ("baPWV(右)", "baPWV"), "abi_l": ("ABI(左)", "ABI"), "abi_r": ("ABI(右)", "ABI"),
+    # body composition, echo
+    "body_fat": ("体脂肪率", None), "fat_mass": ("体脂肪量", None), "visceral_fat": ("内臓脂肪レベル", None),
+    "muscle_mass": ("骨格筋量", None), "bmr": ("基礎代謝量", None), "lvef": ("左室駆出率", None),
+    "lvedd": ("左室拡張末期径", None), "ivs": ("心室中隔厚", None), "la": ("左房径", None), "ea": ("E/A比", None),
+    # cervical
+    "hpv16": ("HPV16型", None), "hpv18": ("HPV18型", None), "hpv_other": ("その他ハイリスクHPV(12種)", None),
+    "tct": ("子宮頸部細胞診(LBC)", None),
+}
+
+#: The unit a Japanese report prints when it is not the catalogue's SI unit: (unit, factor from the SI
+#: value, printed decimals). Japanese laboratories print counts per microlitre (WBC 5600 /μL; RBC and PLT
+#: in units of 10^4/μL, written 万/μL as many reports do), proteins and haemoglobin in g/dL, BUN as
+#: urea nitrogen (urea mmol/L × 2.8 = mg/dL N), CRP in mg/dL, free thyroid hormones in ng/dL and pg/mL,
+#: immunoglobulins and complement in mg/dL.
+#: Factors are unit conversions or molar masses (phosphorus 30.97, magnesium 24.31, iron 55.85, T4 776.9,
+#: T3 651.0, B12 1355, folate 441.4). Indicators in CONVENTIONAL print its mass unit as well.
+JA_UNITS: dict[str, tuple[str, float, int]] = {
+    "wbc": ("/μL", 1000, 0), "rbc": ("万/μL", 100, 0), "plt": ("万/μL", 0.1, 1),
+    "neut_abs": ("/μL", 1000, 0), "lymph_abs": ("/μL", 1000, 0), "mono_abs": ("/μL", 1000, 0),
+    "eos_abs": ("/μL", 1000, 0), "baso_abs": ("/μL", 1000, 0),
+    "hgb": ("g/dL", 0.1, 1), "mchc": ("g/dL", 0.1, 1), "tp": ("g/dL", 0.1, 1), "alb": ("g/dL", 0.1, 1),
+    "glb": ("g/dL", 0.1, 1), "urea": ("mg/dL", 2.8, 1),
+    "na": ("mEq/L", 1, 0), "k": ("mEq/L", 1, 1), "cl": ("mEq/L", 1, 0),
+    "phos": ("mg/dL", 3.097, 1), "mg": ("mg/dL", 2.431, 1), "serum_iron": ("μg/dL", 5.585, 0),
+    "crp": ("mg/dL", 0.1, 2), "hscrp": ("mg/dL", 0.1, 3),
+    "tsh": ("μIU/mL", 1, 2), "ft4": ("ng/dL", 1 / 12.87, 2), "ft3": ("pg/mL", 0.651, 2),
+    "tt4": ("μg/dL", 1 / 12.87, 1), "tt3": ("ng/mL", 0.651, 2),
+    "b12": ("pg/mL", 1.355, 0), "folate": ("ng/mL", 0.4414, 1), "hcy": ("nmol/mL", 1, 1),
+    "igg": ("mg/dL", 100, 0), "iga": ("mg/dL", 100, 0), "igm": ("mg/dL", 100, 0),
+    "c3": ("mg/dL", 100, 0), "c4": ("mg/dL", 100, 0), "apoa1": ("mg/dL", 100, 0), "apob": ("mg/dL", 100, 0),
+    "lpa": ("mg/dL", 0.1, 1), "pa": ("mg/dL", 0.1, 1), "fib": ("mg/dL", 100, 0), "ddimer": ("μg/mL", 1, 2),
+}
+
 #: The indicator catalogue.
 #:
 #: Each entry = (key, Chinese name, English name, abbreviation, unit, decimal places,
@@ -272,8 +382,12 @@ def add(key, zh, en, abbr, unit, decimals, ref, _legacy_src, cvi, cvg, panel,
         raise KeyError(f"indicator {key} has no reference-range source declared in REFERENCE_SOURCES")
     if key not in LOINC:
         raise KeyError(f"indicator {key} has no LOINC entry declared in LOINC (None if no code fits)")
+    if key not in JAPANESE:
+        raise KeyError(f"indicator {key} has no Japanese name declared in JAPANESE")
+    ja, ja_abbr = JAPANESE[key]
     INDICATORS.append({
-        "key": key, "zh": zh, "en": en, "abbr": abbr, "unit": unit, "decimals": decimals,
+        "key": key, "zh": zh, "en": en, "ja": ja, "abbr": abbr, "ja_abbr": ja_abbr, "unit": unit,
+        "decimals": decimals,
         "reference": ref, "reference_source": REFERENCE_SOURCES[key], "cvi": cvi, "cvg": cvg,
         "panel": panel, "name_variants": list(variants), "value_kind": kind,
         "derived_from": derived, "sex_specific": sex, "note": note,
@@ -978,6 +1092,9 @@ def main() -> None:
         print(f"(--no-resolver: {e}; LOINC fields left blank)")
         resolve = None
 
+    keys = {item["key"] for item in INDICATORS}
+    if stale := (set(JAPANESE) | set(JA_UNITS)) - keys:
+        raise SystemExit(f"JAPANESE or JA_UNITS name indicators the catalogue does not have: {sorted(stale)}")
     resolved = unresolved = 0
     for item in INDICATORS:
         observed, ok = resolve_loinc(resolve, item["zh"]) if resolve else (None, False)
@@ -985,6 +1102,9 @@ def main() -> None:
         if item["key"] in CONVENTIONAL:
             unit, factor, decimals, code = CONVENTIONAL[item["key"]]
             item["conventional"] = {"unit": unit, "factor": factor, "decimals": decimals, "loinc": code}
+        if japanese := JA_UNITS.get(item["key"]) or CONVENTIONAL.get(item["key"]):
+            unit, factor, decimals = japanese[:3]
+            item["ja_unit"] = {"unit": unit, "factor": factor, "decimals": decimals}
         item["mirobody_loinc"] = observed
         item["expect_resolvable"] = ok
         resolved += ok
@@ -1015,11 +1135,13 @@ def main() -> None:
 
     if args.write:
         payload = {
-            "_vocabulary_fields": ["zh", "en", "abbr", "unit", "name_variants",
+            "_vocabulary_fields": ["zh", "en", "ja", "abbr", "ja_abbr", "unit", "name_variants",
                                    "value_kind", "panel", "panels"],
             "_source": "public-standard",
             "_note": (
                 "Reference intervals from WS/T 404.1-.8, WS/T 405 and standard clinical ranges; "
+                "`ja`, `ja_abbr` and `ja_unit` are what a Japanese report prints (hand-written laboratory "
+                "vocabulary and unit conversions; the reading stays SI); "
                 "biological variation (CVI/CVG) from the Westgard/EFLM databases; `loinc` chosen from "
                 "the LOINC 2.83 table by component, unit-implied property and specimen, and checked "
                 "against it. `mirobody_loinc` and `expect_resolvable` record what mirobody.engine.resolve "

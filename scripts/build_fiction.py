@@ -27,7 +27,8 @@ finite list on disk, not something assembled on the fly at runtime.
   collided with a real clinic's name in the corpus. This step only removes candidates, never
   adds any -- no real-corpus string can enter the pool.
 * Place names are **fabricated** two-character combinations; institution names are "place +
-  institution type." Same approach for English.
+  institution type." Same approach for English and Japanese; the Japanese pool is drawn after the
+  other two, so adding it left them unchanged.
 
 A fabricated place name can't guarantee no real, small place shares it, so there's a second
 layer: the renderer prints a `SYNTHETIC SAMPLE` banner on every page by default, and PDF/XLSX
@@ -76,6 +77,25 @@ INSTITUTION_EN = [("hospital", "{p} General Hospital"), ("hospital", "{p} Medica
                   ("lab", "{p} Clinical Laboratories"), ("lab", "{p} Pathology Services"),
                   ("checkup_center", "{p} Health Screening Centre"), ("clinic", "{p} Family Clinic")]
 NUMERALS = "一二三四五六七八九"
+
+#: Japanese: common surnames and given names (public knowledge), split by the sex a given name reads as,
+#: so the clinical profile can match a patient's name to their sex without guessing from characters.
+SURNAMES_JA = ["佐藤", "鈴木", "高橋", "田中", "伊藤", "渡辺", "山本", "中村", "小林", "加藤", "吉田", "山田",
+               "佐々木", "山口", "松本", "井上", "木村", "林", "斎藤", "清水", "山崎", "森", "池田", "橋本",
+               "阿部", "石川", "山下", "中島", "石井", "小川", "前田", "岡田", "長谷川", "藤田", "後藤", "近藤",
+               "村上", "遠藤", "青木", "坂本"]
+GIVEN_JA = {"female": ["美咲", "陽菜", "結衣", "葵", "さくら", "真由美", "恵子", "裕子", "由美", "直美", "智子",
+                       "久美子", "明美", "香織", "優子", "彩", "結菜", "洋子", "千尋", "舞"],
+            "male": ["翔太", "大輔", "健太", "拓也", "直樹", "和也", "誠", "隆", "浩", "健一", "大樹", "悠斗",
+                     "蓮", "一郎", "修", "剛", "博之", "達也", "亮", "雄一"]}
+#: Kanji for fabricated Japanese place names, chosen like PLACE_CHARS: name-like, rarely a real place in pairs.
+PLACE_CHARS_JA = list("澪霞柊椿栞雫凪汐碧楓蒼朔湊紬晶燈萩茜")
+INSTITUTION_JA = [("hospital", "{p}総合病院"), ("hospital", "{p}中央病院"), ("hospital", "{p}記念病院"),
+                  ("hospital", "{p}市民病院"), ("clinic", "{p}クリニック"), ("clinic", "{p}内科クリニック"),
+                  ("clinic", "{p}内科医院"), ("checkup_center", "{p}健診センター"),
+                  ("checkup_center", "{p}健康管理センター"), ("lab", "{p}臨床検査センター")]
+#: Japanese surname and given name are printed with an ideographic space between them, as forms print them.
+JA_NAME_SEP = "　"
 
 
 def _norm(text: str) -> str:
@@ -169,6 +189,16 @@ def build(blob: str | None) -> tuple[dict, int]:
         for kind, pattern in rng.sample(INSTITUTION_EN, 3):
             add(pattern.format(p=place), "en", kind)
 
+    # Japanese, drawn after everything above so the Chinese and English pools stay as they were.
+    ja_names = keep([rng.choice(SURNAMES_JA) + JA_NAME_SEP + rng.choice(GIVEN_JA[sex])
+                     for _ in range(300) for sex in ("female", "male")], 240)
+    places_ja = keep(["".join(rng.sample(PLACE_CHARS_JA, 2)) for _ in range(3000)], 120)
+    if replay is not None:
+        replay = _replay_checker(sorted({p.replace("{p}", "") for _, p in INSTITUTION_JA}))
+    for place in places_ja:
+        for kind, pattern in rng.sample(INSTITUTION_JA, 2):
+            add(pattern.format(p=place), "ja", kind)
+
     payload = {
         "_source": "hand-authored",
         "_note": "渲染器印在纸上的人名、地名、机构名的唯一来源。姓名用字与常见英文名是公共知识，"
@@ -181,11 +211,14 @@ def build(blob: str | None) -> tuple[dict, int]:
         # suffixes (the English "General Hospital" and its Chinese equivalent) count as public vocabulary.
         "_vocabulary_fields": ["institution_types"],
         "institution_types": sorted({p.replace("{p}", "").replace("{n}", "").strip()
-                                     for _, p in INSTITUTION_ZH + INSTITUTION_EN}),
+                                     for _, p in INSTITUTION_ZH + INSTITUTION_EN + INSTITUTION_JA}),
         "person_names_zh": zh_names,
         "person_names_en": en_names,
+        "person_names_ja": ja_names,
+        "given_names_ja": GIVEN_JA,
         "places_zh": places_zh,
         "places_en": places_en,
+        "places_ja": places_ja,
         "institutions": institutions,
     }
     return payload, dropped
@@ -202,7 +235,8 @@ def main() -> None:
             raise SystemExit(1)
     payload, dropped = build(blob)
     print(f"Chinese names {len(payload['person_names_zh'])} · English names {len(payload['person_names_en'])} · "
-          f"places {len(payload['places_zh'])}+{len(payload['places_en'])} · "
+          f"Japanese names {len(payload['person_names_ja'])} · "
+          f"places {len(payload['places_zh'])}+{len(payload['places_en'])}+{len(payload['places_ja'])} · "
           f"institutions {len(payload['institutions'])} · dropped for appearing in the real corpus {dropped}")
     if args.write:
         OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

@@ -89,8 +89,9 @@ def _varies(f: Family) -> bool:
 
 def draw(f: Family, rng: random.Random) -> Family:
     """One institution's conventions: how it writes names (Simplified Chinese layouts) and which unit
-    system it prints (every layout, drawn last so the naming draws stay where they were)."""
-    if MODE == "off":
+    system it prints (every layout, drawn last so the naming draws stay where they were). A Japanese
+    layout keeps the Japanese units it was sampled with: no reference set measures an alternative."""
+    if MODE == "off" or f.unit_system == "ja":
         return f
     names = _names(rng) if _varies(f) else {}
     system = pick(rng, allowed(spec.surface()["unit_system"]["languages"][f.lang_group]))["word"]
@@ -144,8 +145,10 @@ def decorate(name: str, item: dict, f: Family) -> tuple[str, list[str]]:
 
 def abbreviation(item: dict, f: Family) -> tuple[str, str | None]:
     """The abbreviation this institution prints for an indicator, and the hazard class when it is not
-    the catalogue's. The class has no minimal-contrast toggle: the clean base prints no abbreviations."""
-    return _own_word("abbr_variants", "abbr", item, f, f.abbr_variants, item.get("abbr") or "")
+    the catalogue's. The class has no minimal-contrast toggle: the clean base prints no abbreviations.
+    A Japanese layout prints the Japanese abbreviation where one differs (T-Bil for TBIL)."""
+    canonical = (f.lang_group == "ja" and item.get("ja_abbr")) or item.get("abbr") or ""
+    return _own_word("abbr_variants", "abbr", item, f, f.abbr_variants, canonical)
 
 
 def synonym(item: dict, f: Family) -> tuple[str, str | None]:
@@ -169,9 +172,10 @@ def _own_word(axis: str, seed: str, item: dict, f: Family, own: str, canonical: 
 
 
 def conventional(item: dict, f: Family) -> dict | None:
-    """The conventional unit (with its factor, decimals and LOINC) this layout prints an indicator in,
-    or None for SI."""
-    return item.get("conventional") if f.unit_system == "conventional" else None
+    """The non-SI unit (with its factor and decimals) this layout prints an indicator in, or None for SI:
+    the conventional mass unit, or the unit a Japanese report prints (`ja_unit`: mg/dL, g/dL, /μL)."""
+    field = {"conventional": "conventional", "ja": "ja_unit"}.get(f.unit_system)
+    return item.get(field) if field else None
 
 
 def join_hazard(form: str) -> str | None:

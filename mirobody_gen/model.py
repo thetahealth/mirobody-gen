@@ -164,20 +164,27 @@ class MissingResult:
     result_method: str = "not_modelled"
     source: str = "synthetic_generator"
 
-    def explanation(self, en: bool) -> str:
+    def explanation(self, lang: str) -> str:
+        """Why the analyte has no result, in a document's wording group (zh / en / ja)."""
         if self.reason_code == "tg_above_calculation_limit":
             # the TG as printed in the same document, not the float's own repr (4.60 vs 4.6)
             tg, limit = self.details.get("tg_text", self.details["tg"]), self.details["limit"]
-            return (f"not resulted: TG={tg} mmol/L exceeds the existing calculation limit {limit} mmol/L; "
-                    "no direct-assay result supplied") if en else (
-                    f"未出结果：TG={tg} mmol/L超过现有计算法界限{limit} mmol/L；未提供直接法结果")
-        if self.reason_code == "calculation_inputs_missing":
+            text = {"en": f"not resulted: TG={tg} mmol/L exceeds the existing calculation limit {limit} mmol/L; "
+                          "no direct-assay result supplied",
+                    "zh": f"未出结果：TG={tg} mmol/L超过现有计算法界限{limit} mmol/L；未提供直接法结果",
+                    "ja": f"TG={tg} mmol/Lが計算法の上限{limit} mmol/Lを超えるため算出せず。直接法の結果なし"}
+        elif self.reason_code == "calculation_inputs_missing":
             inputs = ", ".join(self.details["missing_inputs"])
-            return f"not resulted: calculation inputs missing ({inputs}); no direct-assay result supplied" if en else (
-                f"未出结果：缺少计算输入（{inputs}）；未提供直接法结果")
-        if self.reason_code == "not_applicable_sex_specific":
-            return "not resulted: sex-specific order not applicable" if en else "未出结果：该性别限定项目不适用"
-        return "not resulted: generator supplied no result; clinical cause unknown" if en else "未出结果：生成器未提供结果；临床原因未知"
+            text = {"en": f"not resulted: calculation inputs missing ({inputs}); no direct-assay result supplied",
+                    "zh": f"未出结果：缺少计算输入（{inputs}）；未提供直接法结果",
+                    "ja": f"計算に必要な項目がないため算出せず（{inputs}）。直接法の結果なし"}
+        elif self.reason_code == "not_applicable_sex_specific":
+            text = {"en": "not resulted: sex-specific order not applicable", "zh": "未出结果：该性别限定项目不适用",
+                    "ja": "性別により対象外"}
+        else:
+            text = {"en": "not resulted: generator supplied no result; clinical cause unknown",
+                    "zh": "未出结果：生成器未提供结果；临床原因未知", "ja": "結果なし（臨床的理由は不明）"}
+        return text[lang]
 
 
 def order_result_errors(ordered_keys, rows: list[dict], missing: list[dict]) -> list[str]:

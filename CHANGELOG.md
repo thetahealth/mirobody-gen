@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+- Japanese lab slips. With `ja` in `--lang-mix`, a visit whose every file is a lab slip (follow-ups and
+  specialist visits without ECG, ultrasound or imaging) may go to one of 240 fictional Japanese hospitals,
+  clinics, check-up centres and laboratories. The slip prints Japanese indicator names (`ja`, `ja_abbr`
+  in the catalogue: 白血球数, AST(GOT), γ-GTP, HbA1c(NGSP)), Japanese units (`ja_unit`: WBC in /μL, RBC
+  and PLT in 万/μL, proteins in g/dL, BUN, CRP and electrolytes the Japanese way), H/L flags, 氏名 from
+  a Japanese name pool and Reiwa or western dates. It goes through every delivery tier like any other
+  slip. Readings stay in canonical SI. Reference intervals are the catalogue's, converted, not the
+  JCCLS shared ranges. Check-up books and clinic notes for `ja` people stay English. The privacy gate
+  checks Japanese names and institution names against the pool. Default builds don't change apart from
+  the fix below.
+
+- A qualitative reference interval prints in the page's language: English check-up books printed the
+  catalogue's Chinese `阴性` as the reference of a negative urine test (107 cells in an 8-person build).
+
 - The first `generated` tier (`resources/surface_generated.json`): 235 native-name synonyms for 124
   indicators and 274 abbreviations for 128, proposed by deepseek-v4-flash and gpt-6-luna, judged by
   claude-haiku-4.5 against each panel's other tests, replay-screened. Nine collisions (`PR` pulse rate and

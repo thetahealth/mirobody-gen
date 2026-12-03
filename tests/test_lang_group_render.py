@@ -1,9 +1,10 @@
 """`--lang-mix ja:1 --render` runs the real build end to end.
 
-A group without its own document vocabulary falls back to English documents (`spec.doc_lang`), while
-the demographic group stays `ja` for device time zones. Before the fix, ordinary visits passed the
-demographic group straight to the institution pools and the build died with KeyError ('ja', 'hospital')
-before writing any file.
+ja has wording for lab slips only (`spec.doc_lang`): a visit whose every file is a lab slip may go to a
+Japanese institution, and every other document falls back to English, while the demographic group stays
+`ja` for device time zones. Before the fallback existed, ordinary visits passed the demographic group
+straight to the institution pools and the build died with KeyError ('ja', 'hospital') before writing any
+file.
 """
 
 import collections
@@ -20,9 +21,10 @@ def test_ja_population_builds_and_renders(tmp_path, monkeypatch):
 
     records = [json.loads(line) for line in (out / "files.jsonl").open(encoding="utf-8")]
     assert records and all((out / r["file"]).is_file() for r in records)
-    # document wording falls back to the zh/en vocabularies; cross-language visits may be zh
+    # lab slips may print in Japanese; everything else falls back to en, and cross-language visits may be zh
     languages = collections.Counter(r["language"] for r in records)
-    assert set(languages) <= {"en", "zh-Hans"} and languages["en"] > languages.get("zh-Hans", 0)
+    assert set(languages) <= {"en", "zh-Hans", "ja"} and languages["ja"] and languages["en"] > languages["zh-Hans"]
+    assert {r["kind"] for r in records if r["language"] == "ja"} == {"lab_slip"}
 
     assert {person.person_lang(7, pid) for pid in ("p001", "p002")} == {"ja"}
     offsets = collections.Counter(re.findall(r'T\d\d:\d\d:\d\d([+-]\d\d:\d\d)"',

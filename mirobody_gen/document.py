@@ -53,9 +53,15 @@ def _t() -> dict:
     return spec.templates()
 
 
-def panel_title(group: str, en: bool) -> str:
-    pair = _t()["panel_titles"].get(group)
-    return pair[1 if en else 0] if pair else group
+#: Position of each wording group in the [zh, en, ja] lists of `templates.json`.
+LANG_INDEX = {"zh": 0, "en": 1, "ja": 2}
+#: The label over an unresulted order, and what separates the analyte from the reason, per wording group.
+UNRESULTED = {"zh": ("未出结果医嘱", ": "), "en": ("Unresulted order", ": "), "ja": ("未実施項目", "：")}
+
+
+def panel_title(group: str, lang: str) -> str:
+    titles = _t()["panel_titles"].get(group)
+    return titles[LANG_INDEX[lang]] if titles else group
 
 
 #: Which table a reading belongs to is found by walking this order; tables are laid out in this order
@@ -199,16 +205,18 @@ def print_name(item: dict, f: Family, rng: random.Random) -> tuple[str, str, lis
     """(name-column text, abbreviation-column text, surface hazard classes applied). The same
     institution always writes the same indicator the same way - one LIS has one dictionary."""
     sticky = random.Random(f"name:{f.family_id}:{item['key']}")
-    if f.language == "en":
-        native = item["en"]
+    if f.language in ("en", "ja"):
+        native = item[f.language]
     elif f.language == "zh-Hant":
         native = _variant_for(item, "zh-Hant", sticky) or item["zh"]
     else:
         native = item["zh"]
     abbr, abbr_hazard = surface.abbreviation(item, f)
+    if f.language == "ja" and abbr and abbr.casefold() in native.casefold():
+        abbr = ""                                   # the name already prints it: AST(GOT), HbA1c(NGSP)
     style = f.name_style
     synonym_hazard = None
-    if style == "variant":
+    if style == "variant" and f.language != "ja":   # the catalogue's variants are Chinese and English
         native = _variant_for(item, script_of(native), sticky) or native
     elif f.language == "zh-Hans":
         native, synonym_hazard = surface.synonym(item, f)
@@ -254,7 +262,7 @@ def print_range(key: str, sex: str, f: Family, multiline: bool = False,
         return "", []
     kind, dec = ref[0], item["decimals"]
     if kind == "qualitative":
-        return str(ref[1]), []
+        return localized(str(ref[1]), f), []
     lo, hi = spec.reference_bounds(key, sex)
     if conventional:
         scale, dec = conventional["factor"], conventional["decimals"]
@@ -293,11 +301,16 @@ def print_flag(status: str, f: Family) -> str:
     return {"high": f.flag_high, "low": f.flag_low}.get(status, f.flag_normal if f.flag_at == "column" else "")
 
 
+def localized(value: str, f: Family) -> str:
+    """A qualitative word in the document's language: an English report prints "Negative" for a result and
+    for its reference, not the catalogue's Chinese wording."""
+    return _t().get("value_localization", {}).get(f.lang_group, {}).get(value, value)
+
+
 def print_value(value: str, f: Family) -> str:
     """The value as this institution prints it: decimal comma where the family uses it, and qualitative
-    results localized to the document's language (an English report prints "positive", not its Chinese
-    wording)."""
-    value = _t().get("value_localization", {}).get(f.lang_group, {}).get(value, value)
+    results localized to the document's language."""
+    value = localized(value, f)
     return value.replace(".", ",") if f.decimal_comma and re.fullmatch(r"-?\d+\.\d+", value) else value
 
 
@@ -306,8 +319,16 @@ def determinable(value_kind: str, printed_range: str, printed_flag: str) -> bool
 
 
 # ── Dates ──
+#: Japanese eras a date can print in, newest first: (first day, name, letter).
+ERAS = ((date(2019, 5, 1), "令和", "R"), (date(1989, 1, 8), "平成", "H"))
+
+
 def format_date(when: datetime, pattern: str) -> str:
     out = pattern
+    if "{era" in out:                               # 令和6年5月12日, R6.05.12; the first year prints 元年
+        start, name, letter = next(e for e in ERAS if when.date() >= e[0])
+        year = when.year - start.year + 1
+        out = out.replace("{era}", f"{name}{'元' if year == 1 else year}").replace("{era_r}", f"{letter}{year}")
     for token, value in (("YYYY", f"{when.year:04d}"), ("YY", f"{when.year % 100:02d}"),
                          ("MM", f"{when.month:02d}"), ("DD", f"{when.day:02d}"),
                          ("HH", f"{when.hour:02d}"), ("mm", f"{when.minute:02d}"),
@@ -338,17 +359,15 @@ def print_dates(rng: random.Random, f: Family, collected: date) -> list[dict]:
 # ── Subject fields ──
 def subject_fields(rng: random.Random, person: Person, f: Family, collected: date,
                    department: str, specimen: str) -> list[tuple[str, str]]:
-    fiction = spec.fiction()
     sticky = random.Random(f"patient:{person.person_id}")
-    en = f.language == "en"
-    lang = "en" if en else "zh"
+    lang = f.lang_group
     t, labels = _t(), _t()["subject_labels"][lang]
-    name = sticky.choice(fiction["person_names_en" if en else "person_names_zh"])
-    doctor = rng.choice(fiction["person_names_en" if en else "person_names_zh"])
+    pool = spec.fiction()[f"person_names_{lang}"]
+    name = sticky.choice(pool)
+    doctor = rng.choice(pool)
     if clinical.ENABLED:
         from . import clinical_names
 
-        pool = fiction["person_names_en" if en else "person_names_zh"]
         name, doctor = clinical_names.patient_name(person, pool, name), clinical_names.staff_name(doctor, pool)
     sex = t["sex_words"][lang][person.sex]
     age = t["age_format"][lang].format(n=person.age_at(collected))
@@ -397,17 +416,17 @@ def build_doc(rng: random.Random, doc_id: str, person: Person, encounter: Encoun
     full report (department key-value sections, auxiliary-exam narratives, overall summary) is
     assembled on top of this by book.py."""
     f = family
-    en = f.language == "en"
+    lang = f.lang_group
     catalogue = spec.indicators()
     readings = [r for r in encounter.readings if group_of(r.key) in groups]
     main = groups[0]
     t = _t()
-    lang = "en" if en else "zh"
-    titles = [panel_title(g, en) for g in groups]
-    title = rng.choice(t["doc_titles"][lang]).format(t=titles[0] if en else "".join(titles[:2]))
+    titles = [panel_title(g, lang) for g in groups]
+    joined = {"en": titles[0], "zh": "".join(titles[:2]), "ja": "・".join(dict.fromkeys(titles[:2]))}[lang]
+    title = rng.choice(t["doc_titles"][lang]).format(t=joined)
     if book:
         title = rng.choice(t["book_titles"][lang])
-    specimen = t["specimens"]["urine"][1 if en else 0] if main == "urinalysis" else ""
+    specimen = t["specimens"]["urine"][LANG_INDEX[lang]] if main == "urinalysis" else ""
     sampled_department = rng.choice(t["departments"][lang])
     department = encounter.department if encounter.department and encounter.department.strip() else sampled_department
     if clinical.ENABLED:
@@ -420,9 +439,9 @@ def build_doc(rng: random.Random, doc_id: str, person: Person, encounter: Encoun
     # Non-results are explanatory text, never fabricated numeric/normal cells.
     for missing in encounter.missing_results:
         if group_of(missing.key) in groups:
-            name = catalogue[missing.key]["en" if en else "zh"]
-            text = f"{name}: {missing.explanation(en)}"
-            doc.narratives.append(("Unresulted order" if en else "未出结果医嘱", text))
+            label, sep = UNRESULTED[lang]
+            text = f"{catalogue[missing.key][lang]}{sep}{missing.explanation(lang)}"
+            doc.narratives.append((label, text))
             doc.missing_results.append({**asdict(missing), "printed_text": text})
 
     # A checkup book keeps one unit system throughout: its summary quotes the table's values.
@@ -516,7 +535,7 @@ def build_doc(rng: random.Random, doc_id: str, person: Person, encounter: Encoun
             rows.append(Cells(name=name, value=value, unit=unit,
                               range=((alts[0] if alts else range_text) if has_ref_col else ""),
                               flag=printed_flag, abbr=abbr, previous=prev,
-                              category=panel_title(group, en),
+                              category=panel_title(group, lang),
                               unit_at=unit_at if unit_visible else "none", flag_at=f.flag_at,
                               status=status, printed=p_index))
         headers = [[f.headers.get(c, c) for c in f.columns]]
@@ -525,7 +544,7 @@ def build_doc(rng: random.Random, doc_id: str, person: Person, encounter: Encoun
             headers[0][idx] = f"{headers[0][idx]}({rows[0].unit})"
         if f.bilingual_header:
             headers.append([f.header_en.get(c, c) for c in f.columns])
-        caption = panel_title(tgroups[0], en) if split_tables else ""
+        caption = panel_title(tgroups[0], lang) if split_tables else ""
         for row in rows:
             if row.printed is not None:
                 doc.printed[row.printed].section = caption
@@ -539,12 +558,11 @@ def build_doc(rng: random.Random, doc_id: str, person: Person, encounter: Encoun
             doc.distractors.append({"kind": "subject_field", "text": f"{label} {value}"})
         doc.tables[0].rows[:0] = lead
 
-    doc.footer = [(role, rng.choice(spec.fiction()["person_names_en" if en else "person_names_zh"]))
-                  for role in f.signatures]
+    doc.footer = [(role, rng.choice(spec.fiction()[f"person_names_{lang}"])) for role in f.signatures]
     if clinical.ENABLED:
         from . import clinical_names
 
-        doc.footer = clinical_names.signatures(doc.footer, en)
+        doc.footer = clinical_names.signatures(doc.footer, lang)
     doc.footer += [("", note) for note in surface.footnotes(f, doc.hazards)]
     if "disclaimer" in f.furniture:
         doc.footer.append(("", rng.choice(t["disclaimers"][lang])))

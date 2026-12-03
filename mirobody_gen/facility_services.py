@@ -70,7 +70,7 @@ class ServiceProfile:
     def eligible(self, kind: str, group: str, service: str) -> list[int]:
         group = spec.doc_lang(group)
         return [i for i, (_, lang, k) in enumerate(self._catalogue)
-                if k == kind and ("en" if lang == "en" else "zh") == group and self.supports(i, service)]
+                if k == kind and spec.wording_group(lang) == group and self.supports(i, service)]
 
     def evidence(self, index: int, service: str) -> dict:
         if not self.supports(index, service):

@@ -72,15 +72,25 @@ def templates() -> dict:
     return _load("templates.json")
 
 
-def doc_lang(lang: str) -> str:
-    """The document-wording layer's language key: zh stays zh, every other group falls back to en.
+#: Wording groups with printed wording for every document kind, and those with wording for lab slips only.
+DOC_LANGS = ("zh", "en")
+SLIP_LANGS = ("ja",)
 
-    A group introduced via `--lang-mix` (e.g. ja) changes **population composition** — how many
-    people in the cohort go through which language channel, how device time zones are set — not the
-    document vocabulary itself. Having only zh/en vocabularies is deliberate: a new language's
-    medical-document templates are a separate project at the resource layer (a third key under
-    `resources/*.json`), not something a runtime flag can solve."""
-    return lang if lang == "zh" else "en"
+
+def doc_lang(lang: str, slip: bool = False) -> str:
+    """The document-wording layer's language key.
+
+    zh and en have wording for every document. ja has it for lab slips only: a lab slip (`slip=True`)
+    prints in Japanese, while a check-up book, a clinic note, a diary sentence or a complaint falls back
+    to en. Any other group introduced via `--lang-mix` changes **population composition** only (how many
+    people go through which channel, device time zones, allele frequencies): a language's medical
+    wording is a resource-layer project (a key under `resources/*.json`), not something a flag can add."""
+    return lang if lang in DOC_LANGS or slip and lang in SLIP_LANGS else "en"
+
+
+def wording_group(language: str) -> str:
+    """The wording group of an institution or layout language: zh for either Chinese script."""
+    return "zh" if language.startswith("zh") else language
 
 
 def fiction() -> dict:

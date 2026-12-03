@@ -312,13 +312,13 @@ def expanded_templates() -> set[str]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     panels = payload.get("panel_titles", {}).values()
     out: set[str] = set()
-    for lang, idx in (("zh", 0), ("en", 1)):
+    for idx, (lang, join) in enumerate((("zh", ""), ("en", ""), ("ja", "・"))):    # as `document.build_doc` joins them
         for template in payload.get("doc_titles", {}).get(lang, []):
             if "{t}" in template:
                 for pair in panels:
                     out.add(normalize(template.replace("{t}", pair[idx])))
                     for other in panels:
-                        out.add(normalize(template.replace("{t}", pair[idx] + other[idx])))
+                        out.add(normalize(template.replace("{t}", pair[idx] + join + other[idx])))
     return out
 
 
@@ -482,7 +482,7 @@ def load_fiction() -> tuple[set[str], list[str], set[str]]:
     if not path.is_file():
         return set(), [], set()
     payload = json.loads(path.read_text(encoding="utf-8"))
-    names = set(payload.get("person_names_zh", [])) | set(payload.get("person_names_en", []))
+    names = {n for lang in ("zh", "en", "ja") for n in payload.get(f"person_names_{lang}", [])}
     return (names, [x["name"] for x in payload.get("institutions", [])],
             set(payload.get("institution_types", [])))
 
@@ -497,13 +497,17 @@ def institution_ok(found: str, institutions: list[str], types: set[str]) -> bool
 
 #: Name field: the name following one of these labels must belong to the fiction pool.
 NAME_FIELD = re.compile(r"(?:姓名|送检医生|申请医生|检验者|审核者|检查者|操作者|检验人|报告医生|"
+                        r"氏名|依頼医|検査担当者|確認者|報告医|"
                         r"Name|Requested by|Performed By|Verified By|Physician)\s*[:：]\s*"
-                        r"([\u4e00-\u9fff]{2,4}|[A-Z][a-z]+ [A-Z][a-z]+)")
+                        r"([\u4e00-\u9fff々]{1,4}\u3000[\u3040-\u30ff\u4e00-\u9fff々]{1,4}|"
+                        r"[\u4e00-\u9fff]{2,4}|[A-Z][a-z]+ [A-Z][a-z]+)")
 #: Institution name: a run of characters ending in an institution-type suffix. Must be found in the
 #: fiction pool.
 INSTITUTION = re.compile(r"([\u4e00-\u9fff]{2,14}(?:医院|保健院|体检中心|管理中心|检验所|检验中心|服务中心|门诊部))"
                          r"|((?:[A-Z][a-z]+ ){1,3}(?:General Hospital|Medical Centre|Medical Center|Hospital|"
-                         r"Clinical Laboratories|Pathology Services|Health Screening Centre|Family Clinic))")
+                         r"Clinical Laboratories|Pathology Services|Health Screening Centre|Family Clinic))"
+                         r"|([\u30a0-\u30ff\u4e00-\u9fff々]{1,10}(?:総合病院|中央病院|記念病院|市民病院|クリニック|"
+                         r"内科医院|健診センター|健康管理センター|臨床検査センター))")
 
 
 def replay_windows(unit: str, index: np.ndarray, vocabulary: list[str], digitless: list[str],
@@ -589,7 +593,7 @@ def scan(paths: list[pathlib.Path], index: np.ndarray | None,
                 findings += 1
                 print(f"name not in fiction pool  {rel}: {match.group()[:24]}")
         for match in INSTITUTION.finditer(text):
-            found = match.group(1) or match.group(2)
+            found = next(g for g in match.groups() if g)
             if not institution_ok(found, fiction_institutions, institution_types):
                 findings += 1
                 print(f"institution not in fiction pool  {rel}: {found[:30]}")

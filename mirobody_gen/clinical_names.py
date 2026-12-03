@@ -27,7 +27,11 @@ MALE_FIRST_EN = frozenset({"James", "John", "David", "Daniel", "Paul", "Mark", "
 
 
 def name_sex(name: str) -> str:
-    """"female", "male", "neutral" or "mixed": how a fiction-pool name reads."""
+    """"female", "male", "neutral" or "mixed": how a fiction-pool name reads. A Japanese name (surname and
+    given name around an ideographic space) reads as its given name, which the pool files by sex."""
+    if "\u3000" in name:
+        given = name.split("\u3000", 1)[1]
+        return next((sex for sex, names in spec.fiction()["given_names_ja"].items() if given in names), "neutral")
     if " " in name:
         first = name.split(" ", 1)[0]
         return "female" if first in FEMALE_FIRST_EN else "male" if first in MALE_FIRST_EN else "neutral"
@@ -55,9 +59,9 @@ def patient_name(person, pool: list[str], drawn: str) -> str:
     return own[(index * stride) % len(own)]
 
 
-def signatures(entries: list[tuple[str, str]], english: bool) -> list[tuple[str, str]]:
+def signatures(entries: list[tuple[str, str]], lang: str) -> list[tuple[str, str]]:
     """(role, name) signature lines with every mixed name replaced as `staff_name` replaces it."""
-    pool = spec.fiction()["person_names_en" if english else "person_names_zh"]
+    pool = spec.fiction()[f"person_names_{lang}"]
     return [(role, staff_name(name, pool)) for role, name in entries]
 
 

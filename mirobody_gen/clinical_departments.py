@@ -13,7 +13,7 @@ from __future__ import annotations
 from .model import Encounter
 
 #: The checkup centre as the template vocabulary (`templates.json` departments) spells it.
-CHECKUP_CENTRE = {"zh": "体检中心", "en": "Health Check-up Centre"}
+CHECKUP_CENTRE = {"zh": "体检中心", "en": "Health Check-up Centre", "ja": "健診センター"}
 
 
 def printed(encounter: Encounter, lang: str) -> str:

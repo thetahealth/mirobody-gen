@@ -92,6 +92,10 @@ class Institutions:
     def admits(self, index: int) -> bool:
         return self.allowed is None or index in self.allowed
 
+    def group_of(self, index: int) -> str:
+        """The wording group (zh / en / ja) of an institution's documents."""
+        return spec.wording_group(self.registry.institutions[index]["language"])
+
     def draw(self, rng: random.Random, kind: str, group: str, *, required_service: str | None = None) -> int:
         if required_service is not None:
             if self.service_profile is None:
@@ -107,8 +111,7 @@ class Institutions:
             return rng.choice(fresh)
         key = (group, kind) if (group, kind) in self.fresh else (group, "hospital")
         seen = [i for i in self.counts if self.registry.institutions[i]["kind"] == key[1]
-                and ("en" if self.registry.institutions[i]["language"] == "en" else "zh") == group
-                and self.admits(i)]
+                and self.group_of(i) == group and self.admits(i)]
         total = sum(self.counts[i] for i in seen)
         if seen and rng.random() < total / (total + CRP_ALPHA):
             index = rng.choices(seen, weights=[self.counts[i] for i in seen])[0]
@@ -171,17 +174,16 @@ def assign_institutions(seed: int, people: list[Person], encounters: dict[str, l
                 from . import clinical_issuers
 
                 group, home = homes[p.person_id]
-                homes[p.person_id] = group, clinical_issuers.homes(seed, p, enc.exam_date.year, process, home,
-                                                                   spec.doc_lang(group))
+                homes[p.person_id] = group, clinical_issuers.homes(seed, p, enc.exam_date.year, process, home)
         group, home = homes[p.person_id]
-        doc_group = spec.doc_lang(group)
+        doc_group = spec.doc_lang(group, slip=slips_only(enc))
         rng = random.Random(json.dumps([INSTITUTION_ASSIGNMENT_POLICY, seed, p.person_id, list(identity), occurrence]))
         service = service_profile.required.get(enc.exam_type) if service_profile else None
         kind = KIND_OF_LOCATION.get(enc.exam_location, "hospital")
         visit_group = doc_group if rng.random() >= 0.08 else ("zh" if doc_group == "en" else "en")
-        if kind == "checkup_center" and visit_group == doc_group:
+        if kind == "checkup_center" and visit_group == process.group_of(home["checkup_center"]):
             index = home["checkup_center"]
-        elif kind == "hospital" and visit_group == doc_group and rng.random() < STICKY_FOLLOWUP:
+        elif kind == "hospital" and visit_group == process.group_of(home["hospital"]) and rng.random() < STICKY_FOLLOWUP:
             index = home["hospital"]
         else:
             index = process.draw(rng, kind, visit_group, required_service=service)
@@ -209,15 +211,15 @@ def home_institutions(seed: int, person: Person, process: Institutions) -> tuple
 
     The first return value is the **demographic language group** (person_lang as-is, which may be
     `ja`) — it's what distinguishes populations for device time zone and gene-frequency draws. The
-    institution pool is split only into document-wording groups (zh/en): a Japanese speaker's checkup
-    slip is currently issued by an English-wording institution (the document-wording layer is
-    `spec.doc_lang`), but their device time zone is still +09:00 and genes still drawn at East Asian
-    frequencies — each of the three layers is kept separate."""
+    institution pools are split by document-wording group (`spec.doc_lang`): a Japanese speaker's usual
+    hospital, which issues their follow-up slips, is Japanese, while their checkup centre, whose book has
+    no Japanese wording yet, is English; their device time zone is +09:00 and genes are drawn at East
+    Asian frequencies either way — each of the three layers is kept separate."""
     rng = person_mod.home_stream(seed, person.person_id)
     group = person_mod.draw_lang(rng)
-    doc_group = spec.doc_lang(group)
     home = {}
     for kind in ("checkup_center", "hospital"):
+        doc_group = spec.doc_lang(group, slip=kind == "hospital")
         if doc_group == "zh" and rng.random() < BIG_CLIENT_SHARE[kind] and process.admits(process.registry.big[kind]):
             home[kind] = process.registry.big[kind]
         else:
@@ -247,11 +249,19 @@ def layout_summary(doc: Doc, page_count: int | None) -> dict:
             "page_count": page_count, "languages": sorted(langs)}
 
 
+def slips_only(enc: Encounter) -> bool:
+    """Whether every file a visit produces is a lab slip (`documents_for`): only such a visit can go to an
+    institution whose wording covers lab slips alone (`spec.SLIP_LANGS`)."""
+    return enc.exam_type == "follow-up" or (
+        enc.exam_type == "specialty" and not {"ecg", "ultrasound", "imaging"} & set(enc.panels))
+
+
 def documents_for(rng: random.Random, person: Person, enc: Encounter, idx: int, family: layout.Family,
                   previous: dict, banner: bool) -> list[Doc]:
     """Which files one visit produces. Checkup -> one report book; clinic -> an outpatient record plus
     lab slips; specialty -> an ECG report / ultrasound report / one slip; follow-up -> one or a few lab
     slips."""
+    assert family.lang_group in spec.DOC_LANGS or slips_only(enc), f"no {family.language} wording for {enc.exam_type}"
     base = f"{person.person_id}_{enc.exam_date.isoformat()}_e{idx:02d}"
     docs: list[Doc] = []
     if enc.exam_type == "routine":
@@ -444,8 +454,8 @@ def render_corpus(seed: int, people: list[Person], encounters: dict[str, list[En
     preflight_services(service_profile, encounters)
     registry = layout.build_registry(seed)
     process = Institutions(registry, seed, service_profile)
-    # Institution pools are keyed by document-wording group; a person's group (possibly `ja`) stays
-    # the demographic group for genetics and devices.
+    # Institution pools are keyed by document-wording group (zh / en / ja); a person's group stays the
+    # demographic group for genetics and devices.
     homes, chosen, service_evidence = assign_institutions(seed, people, encounters, process, service_profile)
     files_root = out_dir / "files"
     records: list[dict] = []

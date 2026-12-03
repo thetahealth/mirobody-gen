@@ -113,8 +113,9 @@ mirobody-gen score     out/p3/pairs.jsonl out/p3/pred_rules_pairs.jsonl --pairs
 ```
 
 队列语言构成是构建参数而不是资源改动：`--lang-mix 'zh:0.45,en:0.4,ja:0.15'` 重新配比各语言组人数
-（设备时区、品牌份额、基因的祖源频率列随组走；非中文组的叙事措辞回落到英文字典——日语医学文书模板是
-资源层的独立工程）。
+（设备时区、品牌份额、基因的祖源频率列随组走）。`ja` 组的人复诊和专科化验单出自日本机构、用日文打印：
+日文指标名、H/L 标记、`/μL`、`万/μL`、`g/dL`、`mg/dL` 单位和令和纪年，readings 仍是标准 SI。他们的体检本、
+门诊病历和日记文本回落到英文，其他语言组的措辞同样回落英文。
 
 冒烟构建：`--people 8`。`python -m mirobody_gen <command>` 与 `mirobody-gen <command>` 等价。
 

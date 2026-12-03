@@ -51,7 +51,7 @@ class Family:
     family_id: str
     institution: str
     kind: str                       # hospital / checkup_center / lab / clinic / app_export
-    language: str                   # zh-Hans / zh-Hant / en
+    language: str                   # zh-Hans / zh-Hant / en / ja
     fmt: str                        # pdf / xlsx / csv
     columns: tuple[str, ...]        # column roles, in printed order
     headers: dict[str, str]         # role -> header wording
@@ -91,12 +91,12 @@ class Family:
     name_marker_share: float = 0.0
     abbr_variants: str = ""         # "" prints the catalogue's abbreviations, "drawn" the institution's own
     name_synonyms: str = ""         # "" prints the catalogue's native names, "drawn" the institution's own
-    unit_system: str = "SI"         # SI / conventional (mg/dL for glucose, lipids, creatinine...)
+    unit_system: str = "SI"         # SI / conventional (mg/dL for glucose, lipids, creatinine...) / ja
 
     @property
     def lang_group(self) -> str:
-        """`zh` for both Chinese scripts, `en` otherwise: the key used by bilingual resources."""
-        return "en" if self.language == "en" else "zh"
+        """`zh` for both Chinese scripts, else the language: the key used by per-language resources."""
+        return spec.wording_group(self.language)
 
 
 # ── Drawing parameters from spec ──
@@ -105,6 +105,8 @@ def _weighted(rng: random.Random, items: list[dict], key: str = "documents"):
 
 
 def spellings(role: str, language: str) -> list[str]:
+    if language == "ja":
+        return sorted(spec.templates()["column_headers_ja"].get(role, []))
     roles = {**spec.layout()["column_roles"], **spec.templates().get("column_roles_extra", {})}
     same = [s for s, r in roles.items() if r == role and script_of(s) == language]
     if not same and language == "zh-Hant":
@@ -140,10 +142,13 @@ _FLAG_PAIRS = {
     "zh": [(("↑", "↓"), 117), (("偏高", "偏低"), 52), (("H", "L"), 9), (("高", "低"), 2),
            (("升高", "降低"), 2)],
     "en": [(("H", "L"), 9), (("High", "Low"), 3), (("↑", "↓"), 20), (("A", "A"), 1)],
+    # Hand-written: no Japanese reference set measures these. H/L dominate Japanese laboratory printouts.
+    "ja": [(("H", "L"), 60), (("↑", "↓"), 15), (("高", "低"), 10)],
 }
 _DATE_OK = {"zh-Hans": lambda v: "DD/MM" not in v and "MM/DD" not in v,
             "zh-Hant": lambda v: "DD/MM" not in v and "MM/DD" not in v,
-            "en": lambda v: "年" not in v}
+            "en": lambda v: "年" not in v,
+            "ja": lambda v: "DD/MM" not in v and "MM/DD" not in v}
 
 
 _DATE_WORD = re.compile(r"日期|时间|時間|Date|Time|Collected|Reported|Printed|Received")
@@ -155,7 +160,8 @@ _DATE_ROLE = [("采", "collected"), ("收", "received"), ("接收", "received"),
               ("检测", "tested"), ("审核", "verified"), ("打印", "printed"), ("报告", "reported"),
               ("報告", "reported"), ("体检", "collected"), ("检查", "collected"),
               ("Collected", "collected"), ("Printed", "printed"), ("Reported", "reported"),
-              ("Report", "reported")]
+              ("Report", "reported"), ("採", "collected"), ("受付", "received"), ("検査", "tested"),
+              ("印刷", "printed")]
 
 
 def date_role(label: str) -> str:
@@ -168,7 +174,10 @@ def date_role(label: str) -> str:
 def date_label_pool(language: str) -> list[dict]:
     """spec's date labels were gated only by "appears in at least three documents", so they're mixed in
     with OCR garbage (doubled characters), time placeholders (`T:##:##`), labels that already carry a
-    colon, and labels like "date of birth" that aren't report dates at all. This filters once more."""
+    colon, and labels like "date of birth" that aren't report dates at all. This filters once more.
+    Japanese labels are hand-written (`templates.json` date_labels_ja) and need no filter."""
+    if language == "ja":
+        return spec.templates()["date_labels_ja"]
     out: dict[str, int] = {}
     for x in spec.layout()["date_labels"]:
         label = x["value"].rstrip(":：").strip()
@@ -178,6 +187,14 @@ def date_label_pool(language: str) -> list[dict]:
             continue
         out[label] = out.get(label, 0) + x["documents"]
     return [{"value": k, "documents": v} for k, v in sorted(out.items())]
+
+
+def _date_formats(language: str) -> list[dict]:
+    """The date patterns a layout in `language` may print: the measured ones a reader of that language
+    reads unambiguously, and for Japanese also era dates (令和6年5月12日, R6.05.12)."""
+    out = [x for x in spec.layout()["date_formats"] if _DATE_OK[language](x["value"])
+           and x["value"].startswith(("Y", "D", "M")) and "HH:MM" not in x["value"]]
+    return out + spec.templates()["date_formats_ja"] if language == "ja" else out
 
 
 def _unit_at_weights() -> dict[str, float]:
@@ -221,13 +238,17 @@ def _role_orders() -> list[dict]:
 def sample_family(rng: random.Random, family_id: str, institution: dict,
                   weight: float = 1.0) -> Family:
     layout = spec.layout()
-    language = "en" if institution["language"] == "en" else (
-        "zh-Hant" if rng.random() < 0.06 else "zh-Hans")
-    lang_group = "en" if language == "en" else "zh"
+    if institution["language"] in ("en", "ja"):
+        language = institution["language"]
+    else:
+        language = "zh-Hant" if rng.random() < 0.06 else "zh-Hans"
+    lang_group = spec.wording_group(language)
 
     # Measured column groups, plus US-style lab-slip column groups (English institutions only; two
-    # result columns and a lab-code column don't occur on Chinese reports)
-    pool = _role_orders() + [x for x in spec.templates().get("column_sets_extra", []) if x.get("language") == language]
+    # result columns and a lab-code column don't occur on Chinese reports). Japanese layouts draw only
+    # their own hand-written sets: the measured ones describe Chinese and English reports.
+    extra = [x for x in spec.templates().get("column_sets_extra", []) if x.get("language") == language]
+    pool = extra if language == "ja" else _role_orders() + extra
     columns = list(_weighted(rng, pool))
     two_up = columns.count("name") > 1
     if "reference" not in columns and rng.random() < _reference_fill_rate():
@@ -265,7 +286,8 @@ def sample_family(rng: random.Random, family_id: str, institution: dict,
                            weights=[w for _, w in _FLAG_PAIRS[lang_group]])[0]
     flag_normal = ""
     if flag_at == "column" and rng.random() < 0.35:
-        flag_normal = {"zh": "正常", "en": rng.choice(["Normal", "N"])}[lang_group]
+        # A Japanese report leaves a normal row's flag blank
+        flag_normal = {"zh": "正常", "en": rng.choice(["Normal", "N"])}.get(lang_group, "")
 
     dates = date_label_pool(language)
     n_dates = rng.choices([1, 2, 3, 4], weights=[35, 40, 18, 7])[0]
@@ -278,14 +300,15 @@ def sample_family(rng: random.Random, family_id: str, institution: dict,
         if label not in date_labels and date_role(label) not in roles:
             date_labels.append(label)
             roles.add(date_role(label))
-    formats = [x for x in layout["date_formats"] if _DATE_OK[language](x["value"])
-               and x["value"].startswith(("Y", "D", "M")) and "HH:MM" not in x["value"]]
+    formats = _date_formats(language)
 
     furniture = sorted({_weighted(rng, layout["furniture_kinds"], "occurrences")
                         for _ in range(rng.randint(1, 4))})
-    signatures = tuple(sorted({_weighted(rng, layout["signature_roles"])
-                               for _ in range(rng.randint(0, 2))})) if lang_group == "zh" else \
-        tuple(rng.sample(["Performed By", "Verified By"], rng.randint(0, 2)))
+    if lang_group == "zh":
+        signatures = tuple(sorted({_weighted(rng, layout["signature_roles"]) for _ in range(rng.randint(0, 2))}))
+    else:
+        roles = ["Performed By", "Verified By"] if lang_group == "en" else spec.templates()["signature_roles_ja"]
+        signatures = tuple(rng.sample(roles, rng.randint(0, 2)))
 
     return Family(
         family_id=family_id, institution=institution["name"], kind=institution["kind"],
@@ -303,7 +326,7 @@ def sample_family(rng: random.Random, family_id: str, institution: dict,
                                 weights=list(spec.templates()["power_styles"]["_weights"].values()))[0],
         name_style=rng.choices(["native", "native(abbr)", "abbr", "variant"],
                                weights=[50, 20, 10, 20])[0],
-        paren_style="fullwidth" if lang_group == "zh" and rng.random() < 0.4 else "ascii",
+        paren_style="fullwidth" if lang_group in ("zh", "ja") and rng.random() < 0.4 else "ascii",
         sex_partitioned=rng.random() < 0.06,
         subject_in_table=rng.random() < 0.188,
         previous_column="previous" in columns,
@@ -313,11 +336,12 @@ def sample_family(rng: random.Random, family_id: str, institution: dict,
         watermark=rng.random() < 0.148,
         decimal_comma=lang_group == "en" and rng.random() < 0.06,
         page=rng.choices(["a4", "a5l", "letter"],
-                         weights=[55, 45, 0] if lang_group == "zh" else [50, 10, 40])[0],
+                         weights={"zh": [55, 45, 0], "en": [50, 10, 40], "ja": [85, 15, 0]}[lang_group])[0],
         font_size=rng.choice([8.5, 9, 9.5, 10, 10.5]),
         rules=rng.choices(["grid", "horizontal", "none"], weights=[45, 40, 15])[0],
         weight=weight,
         lab_code=rng.choice(spec.templates()["lab_code_pool"]) if "lab" in columns else "",
+        unit_system="ja" if language == "ja" else "SI",
     )
 
 
@@ -326,9 +350,7 @@ def jitter(rng: random.Random, f: Family) -> tuple[Family, list[str]]:
     drifted unit case. Returns what changed."""
     changes: dict = {}
     if rng.random() < 0.10:
-        formats = [x for x in spec.layout()["date_formats"] if _DATE_OK[f.language](x["value"])
-                   and x["value"].startswith(("Y", "D", "M")) and "HH:MM" not in x["value"]]
-        changes["date_format"] = _weighted(rng, formats)
+        changes["date_format"] = _weighted(rng, _date_formats(f.language))
     if rng.random() < 0.06:
         changes["unit_case"] = "lower" if f.unit_case == "as_is" else "as_is"
     if rng.random() < 0.05 and "seq" not in f.columns and f.columns.count("name") == 1:
@@ -356,9 +378,7 @@ def revised(f: Family, year: int, rate: float = 0.25) -> tuple[Family, list[str]
     for _ in range(rng.randint(1, 2)):
         what = rng.choice(["date_format", "reference_dialect", "header", "rules", "font_size", "flags"])
         if what == "date_format":
-            formats = [x for x in spec.layout()["date_formats"] if _DATE_OK[f.language](x["value"])
-                       and x["value"].startswith(("Y", "D", "M")) and "HH:MM" not in x["value"]]
-            changes["date_format"] = _weighted(rng, formats)
+            changes["date_format"] = _weighted(rng, _date_formats(f.language))
         elif what == "reference_dialect":
             changes["reference_dialect"] = _weighted(rng, _range_dialects())
         elif what == "header":
@@ -389,8 +409,7 @@ class Registry:
         self._cache: dict[int, Family] = {}
         self.pools: dict[tuple[str, str], list[int]] = {}
         for i, inst in enumerate(self.institutions):
-            group = "en" if inst["language"] == "en" else "zh"
-            self.pools.setdefault((group, inst["kind"]), []).append(i)
+            self.pools.setdefault((spec.wording_group(inst["language"]), inst["kind"]), []).append(i)
         # Big clients: one Chinese checkup center, one Chinese hospital (matching the real corpus's
         # two big families of 60 and 37 documents)
         self.big = {"checkup_center": self.pools[("zh", "checkup_center")][0],

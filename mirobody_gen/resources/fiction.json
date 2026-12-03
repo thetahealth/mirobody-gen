@@ -16,15 +16,25 @@
   "Health Screening Centre",
   "Medical Centre",
   "Pathology Services",
+  "クリニック",
   "中医医院",
+  "中央病院",
   "临床检验中心",
   "健康体检中心",
+  "健康管理センター",
+  "健診センター",
+  "内科クリニック",
+  "内科医院",
   "区健康管理中心",
   "医学检验所",
   "妇幼保健院",
   "市中心医院",
+  "市民病院",
   "市第人民医院",
   "社区卫生服务中心",
+  "総合病院",
+  "臨床検査センター",
+  "記念病院",
   "门诊部"
  ],
  "person_names_zh": [
@@ -551,6 +561,294 @@
   "Adam Palmer",
   "Alice Kwok"
  ],
+ "person_names_ja": [
+  "後藤　結菜",
+  "山田　達也",
+  "近藤　恵子",
+  "加藤　誠",
+  "加藤　真由美",
+  "中村　剛",
+  "鈴木　恵子",
+  "佐藤　浩",
+  "吉田　裕子",
+  "後藤　健太",
+  "中島　裕子",
+  "前田　健太",
+  "岡田　葵",
+  "坂本　健一",
+  "伊藤　洋子",
+  "井上　和也",
+  "岡田　智子",
+  "長谷川　健太",
+  "小川　明美",
+  "中島　雄一",
+  "石井　千尋",
+  "坂本　拓也",
+  "小林　美咲",
+  "佐藤　健太",
+  "吉田　智子",
+  "斎藤　大輔",
+  "森　結衣",
+  "前田　博之",
+  "山本　結菜",
+  "小川　剛",
+  "橋本　明美",
+  "山田　健一",
+  "池田　彩",
+  "佐々木　大樹",
+  "佐々木　結菜",
+  "田中　浩",
+  "松本　美咲",
+  "藤田　和也",
+  "木村　彩",
+  "渡辺　雄一",
+  "田中　明美",
+  "林　浩",
+  "斎藤　由美",
+  "木村　修",
+  "渡辺　明美",
+  "森　浩",
+  "阿部　結菜",
+  "吉田　健一",
+  "山口　優子",
+  "高橋　隆",
+  "後藤　洋子",
+  "佐々木　拓也",
+  "森　優子",
+  "遠藤　達也",
+  "高橋　明美",
+  "小川　大輔",
+  "松本　智子",
+  "小林　悠斗",
+  "岡田　陽菜",
+  "森　亮",
+  "佐々木　彩",
+  "近藤　悠斗",
+  "長谷川　裕子",
+  "斎藤　拓也",
+  "村上　結衣",
+  "加藤　和也",
+  "前田　真由美",
+  "近藤　蓮",
+  "木村　優子",
+  "木村　達也",
+  "田中　洋子",
+  "坂本　剛",
+  "長谷川　結衣",
+  "佐々木　直樹",
+  "山下　陽菜",
+  "森　健一",
+  "青木　久美子",
+  "林　蓮",
+  "後藤　久美子",
+  "佐藤　拓也",
+  "中村　葵",
+  "伊藤　拓也",
+  "木村　舞",
+  "山下　健一",
+  "山田　さくら",
+  "青木　誠",
+  "渡辺　久美子",
+  "田中　博之",
+  "橋本　さくら",
+  "森　博之",
+  "村上　優子",
+  "岡田　博之",
+  "伊藤　真由美",
+  "松本　悠斗",
+  "橋本　結衣",
+  "池田　誠",
+  "小川　直美",
+  "高橋　雄一",
+  "遠藤　洋子",
+  "渡辺　拓也",
+  "藤田　直美",
+  "森　和也",
+  "田中　真由美",
+  "佐々木　亮",
+  "佐藤　真由美",
+  "鈴木　悠斗",
+  "藤田　洋子",
+  "阿部　悠斗",
+  "岡田　香織",
+  "橋本　修",
+  "小林　さくら",
+  "林　美咲",
+  "橋本　直樹",
+  "佐々木　葵",
+  "中村　健太",
+  "鈴木　美咲",
+  "橋本　一郎",
+  "佐々木　裕子",
+  "橋本　誠",
+  "村上　美咲",
+  "小林　大輔",
+  "山口　香織",
+  "井上　拓也",
+  "村上　陽菜",
+  "中島　誠",
+  "後藤　明美",
+  "田中　誠",
+  "加藤　裕子",
+  "青木　健太",
+  "近藤　直美",
+  "中島　久美子",
+  "加藤　拓也",
+  "村上　裕子",
+  "斎藤　健一",
+  "田中　千尋",
+  "青木　亮",
+  "田中　久美子",
+  "山口　和也",
+  "村上　恵子",
+  "山本　亮",
+  "石井　博之",
+  "山口　明美",
+  "伊藤　蓮",
+  "小林　香織",
+  "清水　蓮",
+  "藤田　蓮",
+  "村上　葵",
+  "松本　修",
+  "石井　悠斗",
+  "小林　蓮",
+  "石川　舞",
+  "青木　翔太",
+  "山崎　由美",
+  "井上　隆",
+  "田中　直美",
+  "清水　美咲",
+  "佐藤　悠斗",
+  "小林　真由美",
+  "高橋　修",
+  "高橋　誠",
+  "近藤　明美",
+  "藤田　隆",
+  "加藤　香織",
+  "岡田　翔太",
+  "石川　美咲",
+  "阿部　直樹",
+  "山崎　結衣",
+  "伊藤　悠斗",
+  "遠藤　美咲",
+  "後藤　健一",
+  "森　悠斗",
+  "山崎　さくら",
+  "石川　剛",
+  "加藤　明美",
+  "長谷川　誠",
+  "近藤　舞",
+  "阿部　拓也",
+  "林　優子",
+  "山本　和也",
+  "清水　直美",
+  "藤田　修",
+  "井上　久美子",
+  "吉田　久美子",
+  "山口　達也",
+  "岡田　裕子",
+  "山口　智子",
+  "渡辺　亮",
+  "森　翔太",
+  "中村　香織",
+  "石井　拓也",
+  "山口　結衣",
+  "伊藤　剛",
+  "森　由美",
+  "遠藤　浩",
+  "小林　葵",
+  "中島　健太",
+  "山崎　直美",
+  "坂本　和也",
+  "斎藤　葵",
+  "中村　蓮",
+  "石井　久美子",
+  "阿部　誠",
+  "小林　恵子",
+  "伊藤　健一",
+  "森　彩",
+  "石川　大輔",
+  "石井　美咲",
+  "長谷川　和也",
+  "小林　明美",
+  "池田　浩",
+  "後藤　恵子",
+  "林　洋子",
+  "小川　和也",
+  "高橋　優子",
+  "鈴木　一郎",
+  "山口　恵子",
+  "近藤　真由美",
+  "伊藤　健太",
+  "中島　智子",
+  "後藤　剛",
+  "清水　明美",
+  "井上　翔太",
+  "加藤　陽菜",
+  "石井　蓮",
+  "斎藤　達也",
+  "加藤　悠斗",
+  "藤田　舞",
+  "中島　和也",
+  "中島　悠斗",
+  "前田　智子",
+  "中村　大樹",
+  "井上　千尋",
+  "近藤　一郎",
+  "松本　優子",
+  "橋本　彩",
+  "山田　一郎",
+  "森　健太",
+  "坂本　久美子",
+  "佐々木　達也",
+  "後藤　優子"
+ ],
+ "given_names_ja": {
+  "female": [
+   "美咲",
+   "陽菜",
+   "結衣",
+   "葵",
+   "さくら",
+   "真由美",
+   "恵子",
+   "裕子",
+   "由美",
+   "直美",
+   "智子",
+   "久美子",
+   "明美",
+   "香織",
+   "優子",
+   "彩",
+   "結菜",
+   "洋子",
+   "千尋",
+   "舞"
+  ],
+  "male": [
+   "翔太",
+   "大輔",
+   "健太",
+   "拓也",
+   "直樹",
+   "和也",
+   "誠",
+   "隆",
+   "浩",
+   "健一",
+   "大樹",
+   "悠斗",
+   "蓮",
+   "一郎",
+   "修",
+   "剛",
+   "博之",
+   "達也",
+   "亮",
+   "雄一"
+  ]
+ },
  "places_zh": [
   "芷沅",
   "晗澜",
@@ -1084,6 +1382,128 @@
   "Whinmere",
   "Whinwick",
   "Sablehollow"
+ ],
+ "places_ja": [
+  "蒼紬",
+  "澪雫",
+  "茜栞",
+  "茜碧",
+  "朔澪",
+  "蒼萩",
+  "萩燈",
+  "朔燈",
+  "燈霞",
+  "碧楓",
+  "楓湊",
+  "霞楓",
+  "霞紬",
+  "朔柊",
+  "晶霞",
+  "晶茜",
+  "栞汐",
+  "紬楓",
+  "茜萩",
+  "椿朔",
+  "朔雫",
+  "楓汐",
+  "蒼碧",
+  "碧柊",
+  "霞凪",
+  "凪椿",
+  "萩椿",
+  "椿楓",
+  "雫萩",
+  "湊朔",
+  "汐楓",
+  "碧蒼",
+  "澪茜",
+  "蒼湊",
+  "蒼雫",
+  "凪楓",
+  "汐紬",
+  "碧凪",
+  "燈汐",
+  "澪湊",
+  "椿栞",
+  "朔晶",
+  "紬茜",
+  "湊椿",
+  "蒼椿",
+  "紬澪",
+  "楓茜",
+  "澪燈",
+  "栞楓",
+  "柊湊",
+  "凪霞",
+  "栞澪",
+  "萩柊",
+  "碧朔",
+  "楓凪",
+  "楓雫",
+  "萩湊",
+  "燈柊",
+  "朔凪",
+  "紬萩",
+  "蒼凪",
+  "汐霞",
+  "柊碧",
+  "雫晶",
+  "晶燈",
+  "湊晶",
+  "栞湊",
+  "柊萩",
+  "雫湊",
+  "柊霞",
+  "霞澪",
+  "茜晶",
+  "凪蒼",
+  "碧澪",
+  "燈楓",
+  "燈澪",
+  "汐碧",
+  "凪燈",
+  "燈凪",
+  "紬栞",
+  "栞霞",
+  "萩朔",
+  "茜澪",
+  "椿茜",
+  "朔湊",
+  "柊汐",
+  "凪碧",
+  "雫燈",
+  "湊萩",
+  "紬椿",
+  "楓晶",
+  "澪柊",
+  "萩楓",
+  "椿蒼",
+  "凪紬",
+  "碧晶",
+  "雫澪",
+  "茜蒼",
+  "雫椿",
+  "柊楓",
+  "茜楓",
+  "紬燈",
+  "澪凪",
+  "霞湊",
+  "晶澪",
+  "紬霞",
+  "紬雫",
+  "萩茜",
+  "栞萩",
+  "汐蒼",
+  "萩澪",
+  "楓椿",
+  "晶栞",
+  "汐澪",
+  "蒼晶",
+  "晶蒼",
+  "澪霞",
+  "萩凪",
+  "萩蒼",
+  "燈椿"
  ],
  "institutions": [
   {
@@ -6915,6 +7335,1206 @@
    "name": "Sablehollow Medical Centre",
    "language": "en",
    "kind": "hospital"
+  },
+  {
+   "name": "蒼紬健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "蒼紬内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "澪雫臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "澪雫総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "茜栞総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "茜栞臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "茜碧内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "茜碧中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "朔澪内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "朔澪健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "蒼萩内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "蒼萩クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "萩燈内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "萩燈総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "朔燈総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "朔燈臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "燈霞内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "燈霞クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "碧楓市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "碧楓総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "楓湊健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "楓湊総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "霞楓クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "霞楓内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "霞紬総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "霞紬健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "朔柊内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "朔柊臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "晶霞臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "晶霞健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "晶茜総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "晶茜中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "栞汐総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "栞汐臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "紬楓記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "紬楓内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "茜萩クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "茜萩総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "椿朔臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "椿朔内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "朔雫臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "朔雫内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "楓汐クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "楓汐中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "蒼碧健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "蒼碧内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "碧柊市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "碧柊中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "霞凪総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "霞凪健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "凪椿臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "凪椿中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "萩椿健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "萩椿市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "椿楓市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "椿楓クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "雫萩内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "雫萩クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "湊朔内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "湊朔中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "汐楓内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "汐楓内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "碧蒼臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "碧蒼中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "澪茜記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "澪茜健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "蒼湊内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "蒼湊市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "蒼雫臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "蒼雫総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "凪楓臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "凪楓内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "汐紬中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "汐紬総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "碧凪臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "碧凪総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "燈汐記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "燈汐健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "澪湊臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "澪湊記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "椿栞臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "椿栞記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "朔晶健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "朔晶中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "紬茜記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "紬茜内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "湊椿中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "湊椿健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "蒼椿記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "蒼椿健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "紬澪クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "紬澪市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "楓茜臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "楓茜クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "澪燈総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "澪燈市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "栞楓総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "栞楓クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "柊湊中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "柊湊臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "凪霞中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "凪霞健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "栞澪クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "栞澪健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "萩柊総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "萩柊市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "碧朔総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "碧朔クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "楓凪クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "楓凪内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "楓雫臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "楓雫健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "萩湊臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "萩湊市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "燈柊臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "燈柊内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "朔凪総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "朔凪臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "紬萩臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "紬萩内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "蒼凪中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "蒼凪健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "汐霞総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "汐霞内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "柊碧記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "柊碧クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "雫晶健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "雫晶クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "晶燈市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "晶燈記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "湊晶健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "湊晶健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "栞湊内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "栞湊健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "柊萩内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "柊萩臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "雫湊内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "雫湊臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "柊霞記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "柊霞市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "霞澪内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "霞澪中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "茜晶健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "茜晶総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "凪蒼健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "凪蒼総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "碧澪市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "碧澪内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "燈楓内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "燈楓臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "燈澪記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "燈澪市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "汐碧内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "汐碧記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "凪燈記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "凪燈クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "燈凪中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "燈凪クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "紬栞健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "紬栞記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "栞霞クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "栞霞健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "萩朔記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "萩朔クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "茜澪記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "茜澪中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "椿茜臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "椿茜総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "朔湊記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "朔湊中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "柊汐中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "柊汐健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "凪碧臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "凪碧内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "雫燈記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "雫燈健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "湊萩健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "湊萩臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "紬椿記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "紬椿総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "楓晶クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "楓晶健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "澪柊中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "澪柊健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "萩楓内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "萩楓健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "椿蒼健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "椿蒼中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "凪紬総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "凪紬クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "碧晶臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "碧晶内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "雫澪総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "雫澪内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "茜蒼クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "茜蒼市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "雫椿健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "雫椿健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "柊楓健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "柊楓市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "茜楓内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "茜楓クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "紬燈総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "紬燈クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "澪凪内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "澪凪記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "霞湊総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "霞湊クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "晶澪記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "晶澪健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "紬霞クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "紬霞市民病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "紬雫中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "紬雫クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "萩茜記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "萩茜内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "栞萩総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "栞萩記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "汐蒼内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "汐蒼総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "萩澪中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "萩澪健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "楓椿クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "楓椿記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "晶栞内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "晶栞健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "汐澪健診センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "汐澪中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "蒼晶記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "蒼晶総合病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "晶蒼健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "晶蒼臨床検査センター",
+   "language": "ja",
+   "kind": "lab"
+  },
+  {
+   "name": "澪霞中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "澪霞健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "萩凪健康管理センター",
+   "language": "ja",
+   "kind": "checkup_center"
+  },
+  {
+   "name": "萩凪中央病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "萩蒼内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "萩蒼記念病院",
+   "language": "ja",
+   "kind": "hospital"
+  },
+  {
+   "name": "燈椿内科医院",
+   "language": "ja",
+   "kind": "clinic"
+  },
+  {
+   "name": "燈椿内科クリニック",
+   "language": "ja",
+   "kind": "clinic"
   }
  ]
 }

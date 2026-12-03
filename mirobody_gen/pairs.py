@@ -49,7 +49,6 @@ PAIR_SCOPES = ("tables", "checkup")
 def clean_family(f: layout.Family) -> layout.Family:
     """Clean an institution's layout: turn off every layout-class hazard, keeping its column headers
     in the institution's own language."""
-    en = f.language == "en"
     cols = ("seq", "name", "result", "unit", "reference", "flag")
     headers = {r: (layout.spellings(r, f.language) or [r])[0] for r in cols}
     return dataclasses.replace(
@@ -58,7 +57,7 @@ def clean_family(f: layout.Family) -> layout.Family:
         flag_high="↑", flag_low="↓", flag_normal="", flag_at="column", unit_at="column",
         unit_case="as_is", power_style="10^9/L", name_style="native", paren_style="ascii",
         sex_partitioned=False, subject_in_table=False, previous_column=False,
-        date_labels=f.date_labels[:1] or (("Reported",) if en else ("报告时间",)),
+        date_labels=f.date_labels[:1] or ({"en": "Reported", "zh": "报告时间", "ja": "報告日"}[f.lang_group],),
         date_format="YYYY-MM-DD HH:mm", furniture=(), watermark=False, decimal_comma=False,
         fmt="pdf", rules="grid", name_join="paren", name_suffix="", name_suffix_share=0.0,
         name_marker="", name_marker_share=0.0, abbr_variants="", name_synonyms="", unit_system="SI")
@@ -68,6 +67,9 @@ def _drop(cols: tuple[str, ...], role: str) -> tuple[str, ...]:
     return tuple(c for c in cols if c != role)
 
 
+#: The worded flags a layout prints instead of arrows, per wording group.
+TEXT_FLAGS = {"en": ("High", "Low"), "zh": ("偏高", "偏低"), "ja": ("高値", "低値")}
+
 #: Layout-class hazard -> what to change on the clean layout to turn on just this one.
 TOGGLES = {
     "unit.glued_to_value": lambda f: dict(unit_at="value", columns=_drop(f.columns, "unit")),
@@ -76,8 +78,7 @@ TOGGLES = {
     "reference.absent": lambda f: dict(columns=_drop(f.columns, "reference")),
     "table.bilingual_header": lambda f: dict(bilingual_header=f.language != "en"),
     "reference.separator_dialect": lambda f: dict(reference_dialect="{lo}--{hi}"),
-    "flag.text_dialect": lambda f: dict(flag_high="High" if f.language == "en" else "偏高",
-                                        flag_low="Low" if f.language == "en" else "偏低"),
+    "flag.text_dialect": lambda f: dict(zip(("flag_high", "flag_low"), TEXT_FLAGS[f.lang_group])),
     "flag.arrow_glued": lambda f: dict(flag_at="glued", columns=_drop(f.columns, "flag")),
     "value.flag_combined_in_cell": lambda f: dict(flag_at="spaced", flag_high="H", flag_low="L",
                                                   columns=_drop(f.columns, "flag")),

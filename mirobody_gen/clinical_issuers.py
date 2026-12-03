@@ -59,7 +59,7 @@ def reselect(process, index: int, kind: str, group: str, ok, rng: random.Random,
     else:
         key = (group, kind) if (group, kind) in process.fresh else (group, "hospital")
         seen = [i for i in process.counts if registry.institutions[i]["kind"] == key[1]
-                and ("en" if registry.institutions[i]["language"] == "en" else "zh") == group and ok(i)]
+                and process.group_of(i) == group and ok(i)]
         first = next((i for i in process.fresh[key] if i not in process.counts
                       and i not in registry.big.values() and ok(i)), None)
         fresh = [] if first is None else [first]
@@ -81,12 +81,13 @@ def visit(seed: int, person: Person, enc: Encounter, identity: list, occurrence:
     return reselect(process, index, kind, group, ok, rng, eligible)
 
 
-def homes(seed: int, person: Person, year: int, process, home: dict[str, int], group: str) -> dict[str, int]:
-    """The usual checkup centre and hospital, checked at the first visit."""
+def homes(seed: int, person: Person, year: int, process, home: dict[str, int]) -> dict[str, int]:
+    """The usual checkup centre and hospital, checked at the first visit; a replacement comes from the
+    same wording group (a Japanese speaker's checkup centre is English, their hospital Japanese)."""
     names = process.registry.institutions
     out = {}
     for kind, index in home.items():
         rng = random.Random(json.dumps([POLICY, seed, person.person_id, "home", kind]))
-        out[kind] = reselect(process, index, kind, group,
+        out[kind] = reselect(process, index, kind, process.group_of(index),
                              lambda i: plausible(names[i]["name"], person, year, None, seed), rng)
     return out

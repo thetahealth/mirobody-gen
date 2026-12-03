@@ -757,7 +757,7 @@ def build_outpatient(rng: random.Random, doc_id: str, person: Person, enc: Encou
     if clinical.ENABLED:
         from . import clinical_names
 
-        doc.footer = clinical_names.signatures(doc.footer, lang == "en")
+        doc.footer = clinical_names.signatures(doc.footer, lang)
     return doc
 
 
@@ -797,7 +797,7 @@ def build_ultrasound_report(rng: random.Random, doc_id: str, person: Person, enc
     if clinical.ENABLED:
         from . import clinical_names
 
-        doc.footer = clinical_names.signatures(doc.footer, lang == "en")
+        doc.footer = clinical_names.signatures(doc.footer, lang)
     return doc
 
 
@@ -892,5 +892,5 @@ def build_imaging_report(rng: random.Random, doc_id: str, person: Person, enc: E
     if clinical.ENABLED:
         from . import clinical_names
 
-        doc.footer = clinical_names.signatures(doc.footer, lang == "en")
+        doc.footer = clinical_names.signatures(doc.footer, lang)
     return doc

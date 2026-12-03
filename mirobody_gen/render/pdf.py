@@ -25,7 +25,7 @@ import random
 import fitz
 
 from .. import spec
-from ..document import Doc
+from ..document import Doc, panel_title
 from .grid import table_grid
 
 BANNER = spec.templates()["banner"]
@@ -141,7 +141,7 @@ def to_html(doc: Doc) -> tuple[str, list[tuple[str, bytes]], list[str]]:
         parts.append("<div class='dates'>" + "&#160;&#160;&#160;".join(
             f"{_esc(d['label'])}{colon}{_esc(d['printed'])}" for d in doc.dates) + "</div>")
 
-    general_title = spec.templates()["panel_titles"]["vitals"][1 if f.language == "en" else 0]
+    general_title = panel_title("vitals", f.lang_group)
     general = [t for t in doc.tables if t.caption == general_title]
     others = [t for t in doc.tables if t.caption != general_title]
     placed = False

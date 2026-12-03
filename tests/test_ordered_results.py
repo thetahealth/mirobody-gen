@@ -186,7 +186,7 @@ def test_book_has_no_empty_table_for_a_non_result_only_group():
 
 def test_tg_in_the_note_matches_its_printed_precision(monkeypatch):
     e = lipid(monkeypatch, tg=4.6)
-    note = next(m for m in e.missing_results if m.key == "ldl").explanation(False)
+    note = next(m for m in e.missing_results if m.key == "ldl").explanation("zh")
     assert next(r.value for r in e.readings if r.key == "tg") == "4.60" and "TG=4.60 mmol/L" in note
 
 

@@ -52,5 +52,5 @@ def test_a_signing_name_never_mixes():
     assert clinical_names.name_sex(clinical_names.staff_name(mixed, pool)) != "mixed"
     plain = next(n for n in pool if clinical_names.name_sex(n) != "mixed")
     assert clinical_names.staff_name(plain, pool) == plain
-    assert clinical_names.signatures([("报告医师", mixed), ("时间", "2025-03-02 10:00")], english=False)[1][1] \
+    assert clinical_names.signatures([("报告医师", mixed), ("时间", "2025-03-02 10:00")], "zh")[1][1] \
         == "2025-03-02 10:00"

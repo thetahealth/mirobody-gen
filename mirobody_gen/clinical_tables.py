@@ -30,11 +30,12 @@ def traditional(text: str) -> bool:
 def complete(f: layout.Family) -> bool:
     """A unit beside every result (its own column or glued to the value), a reference-range column,
     a printed abnormal flag, subject fields outside the result table, and no Traditional character on
-    a page that is not Traditional. Traditional-script templates are left out: the zh cohort is a
-    Simplified-script population."""
+    a Simplified page (Japanese shares many of those characters: 項, 態). Traditional-script templates are
+    left out: the zh cohort is a Simplified-script population."""
     printed = "".join(f.headers.values()) + f.flag_high + f.flag_low + f.flag_normal + "".join(f.date_labels)
     return (f.language != "zh-Hant" and f.unit_at in ("column", "value") and f.flag_at != "none"
-            and "reference" in f.columns and not f.subject_in_table and not traditional(printed))
+            and "reference" in f.columns and not f.subject_in_table
+            and not (f.language == "zh-Hans" and traditional(printed)))
 
 
 def complete_institutions(registry: layout.Registry) -> frozenset[int]:

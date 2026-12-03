@@ -78,8 +78,8 @@ class PrivacyWhitelist(unittest.TestCase):
         text = "姓名：王小明\nName: John Smith\n北京协和医院\nSt Mary General Hospital"  # privacy-gate:ok deliberately built counter-example outside the pool
         flagged = [m.group(1) for m in privacy.NAME_FIELD.finditer(text) if m.group(1) not in names]
         self.assertEqual(flagged, ["王小明", "John Smith"])
-        bad = [m.group(1) or m.group(2) for m in privacy.INSTITUTION.finditer(text)
-               if not privacy.institution_ok(m.group(1) or m.group(2), institutions, types)]
+        found = [next(g for g in m.groups() if g) for m in privacy.INSTITUTION.finditer(text)]
+        bad = [name for name in found if not privacy.institution_ok(name, institutions, types)]
         self.assertEqual(bad, ["北京协和医院", "St Mary General Hospital"])
         # an institution from the fiction pool is allowed through
         inst = institutions[0]

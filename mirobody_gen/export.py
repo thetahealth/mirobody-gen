@@ -95,8 +95,8 @@ def build_export(rng: random.Random, doc_id: str, person: Person, all_encounters
                 result_method=reading.result_method, source=reading.source))
         for missing in e.missing_results:
             if missing.key in keys:
-                name = spec.indicators()[missing.key]["en" if en else "zh"]
-                text = f"{e.exam_date.isoformat()} {name}: {missing.explanation(en)}"
+                name = spec.indicators()[missing.key][lang]
+                text = f"{e.exam_date.isoformat()} {name}: {missing.explanation(lang)}"
                 doc.narratives.append(("Unresulted order" if en else "未出结果医嘱", text))
                 doc.missing_results.append({**dataclasses.asdict(missing), "observed": e.exam_date.isoformat(),
                                             "printed_text": text})

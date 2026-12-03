@@ -22,6 +22,10 @@ from .grid import table_grid
 from .pdf import BANNER
 
 
+#: The worksheet tab name, per wording group.
+SHEET_TITLES = {"en": "Report", "zh": "检验结果", "ja": "検査結果"}
+
+
 def _preamble(doc: Doc) -> list[list[str]]:
     f = doc.family
     colon = ": " if f.language == "en" else "："
@@ -63,7 +67,7 @@ def to_xlsx(doc: Doc, reported_iso: str, with_preamble: bool) -> bytes:
     when = datetime.fromisoformat(reported_iso)
     book = openpyxl.Workbook()
     sheet = book.active
-    sheet.title = "Report" if doc.family.language == "en" else "检验结果"
+    sheet.title = SHEET_TITLES[doc.family.lang_group]
     for row in rows_of(doc, with_preamble):
         sheet.append(row)
     book.properties.creator = "mirobody-gen (synthetic)"

@@ -64,7 +64,7 @@ def _furniture_patterns() -> list[re.Pattern]:
         return out
     t = json.loads(path.read_text(encoding="utf-8"))
     out.append(re.compile("^" + re.escape(t.get("banner", "SYNTHETIC")) + "$"))
-    for lang in ("zh", "en"):
+    for lang in ("zh", "en", "ja"):
         for key in ("page_number", "printed_at"):
             tpl = (t.get(key) or {}).get(lang)
             if tpl:

@@ -2,7 +2,9 @@
   "_vocabulary_fields": [
     "zh",
     "en",
+    "ja",
     "abbr",
+    "ja_abbr",
     "unit",
     "name_variants",
     "value_kind",
@@ -10,7 +12,7 @@
     "panels"
   ],
   "_source": "public-standard",
-  "_note": "Reference intervals from WS/T 404.1-.8, WS/T 405 and standard clinical ranges; biological variation (CVI/CVG) from the Westgard/EFLM databases; `loinc` chosen from the LOINC 2.83 table by component, unit-implied property and specimen, and checked against it. `mirobody_loinc` and `expect_resolvable` record what mirobody.engine.resolve returned for the native name, from the version in `_provenance.resolver`: an observation of the consumer, not truth. Nothing here comes from the reference corpus.",
+  "_note": "Reference intervals from WS/T 404.1-.8, WS/T 405 and standard clinical ranges; `ja`, `ja_abbr` and `ja_unit` are what a Japanese report prints (hand-written laboratory vocabulary and unit conversions; the reading stays SI); biological variation (CVI/CVG) from the Westgard/EFLM databases; `loinc` chosen from the LOINC 2.83 table by component, unit-implied property and specimen, and checked against it. `mirobody_loinc` and `expect_resolvable` record what mirobody.engine.resolve returned for the native name, from the version in `_provenance.resolver`: an observation of the consumer, not truth. Nothing here comes from the reference corpus.",
   "_provenance": {
     "script": "scripts/build_indicators.py",
     "indicators": 180,
@@ -46,7 +48,9 @@
       "key": "height",
       "zh": "身高",
       "en": "Height",
+      "ja": "身長",
       "abbr": "",
+      "ja_abbr": null,
       "unit": "cm",
       "decimals": 1,
       "reference": null,
@@ -76,7 +80,9 @@
       "key": "weight",
       "zh": "体重",
       "en": "Body weight",
+      "ja": "体重",
       "abbr": "",
+      "ja_abbr": null,
       "unit": "kg",
       "decimals": 1,
       "reference": null,
@@ -106,7 +112,9 @@
       "key": "bmi",
       "zh": "体重指数",
       "en": "Body mass index",
+      "ja": "体格指数",
       "abbr": "BMI",
+      "ja_abbr": null,
       "unit": "kg/m²",
       "decimals": 1,
       "reference": [
@@ -140,7 +148,9 @@
       "key": "waist",
       "zh": "腰围",
       "en": "Waist circumference",
+      "ja": "腹囲",
       "abbr": "",
+      "ja_abbr": null,
       "unit": "cm",
       "decimals": 1,
       "reference": [
@@ -178,7 +188,9 @@
       "key": "sbp",
       "zh": "收缩压",
       "en": "Systolic blood pressure",
+      "ja": "収縮期血圧",
       "abbr": "SBP",
+      "ja_abbr": null,
       "unit": "mmHg",
       "decimals": 0,
       "reference": [
@@ -212,7 +224,9 @@
       "key": "dbp",
       "zh": "舒张压",
       "en": "Diastolic blood pressure",
+      "ja": "拡張期血圧",
       "abbr": "DBP",
+      "ja_abbr": null,
       "unit": "mmHg",
       "decimals": 0,
       "reference": [
@@ -250,7 +264,9 @@
       "key": "pulse",
       "zh": "心率",
       "en": "Heart rate",
+      "ja": "脈拍数",
       "abbr": "HR",
+      "ja_abbr": null,
       "unit": "次/分",
       "decimals": 0,
       "reference": [
@@ -285,7 +301,9 @@
       "key": "resp",
       "zh": "呼吸",
       "en": "Respiratory rate",
+      "ja": "呼吸数",
       "abbr": "RR",
+      "ja_abbr": null,
       "unit": "次/分",
       "decimals": 0,
       "reference": [
@@ -317,7 +335,9 @@
       "key": "temp",
       "zh": "体温",
       "en": "Body temperature",
+      "ja": "体温",
       "abbr": "T",
+      "ja_abbr": null,
       "unit": "℃",
       "decimals": 1,
       "reference": [
@@ -351,7 +371,9 @@
       "key": "wbc",
       "zh": "白细胞计数",
       "en": "White blood cell count",
+      "ja": "白血球数",
       "abbr": "WBC",
+      "ja_abbr": null,
       "unit": "10^9/L",
       "decimals": 2,
       "reference": [
@@ -381,6 +403,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "26464-8",
+      "ja_unit": {
+        "unit": "/μL",
+        "factor": 1000,
+        "decimals": 0
+      },
       "mirobody_loinc": "26464-8",
       "expect_resolvable": true
     },
@@ -388,7 +415,9 @@
       "key": "rbc",
       "zh": "红细胞计数",
       "en": "Red blood cell count",
+      "ja": "赤血球数",
       "abbr": "RBC",
+      "ja_abbr": null,
       "unit": "10^12/L",
       "decimals": 2,
       "reference": [
@@ -422,6 +451,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "26453-1",
+      "ja_unit": {
+        "unit": "万/μL",
+        "factor": 100,
+        "decimals": 0
+      },
       "mirobody_loinc": "26453-1",
       "expect_resolvable": true
     },
@@ -429,7 +463,9 @@
       "key": "hgb",
       "zh": "血红蛋白",
       "en": "Hemoglobin",
+      "ja": "ヘモグロビン",
       "abbr": "HGB",
+      "ja_abbr": "Hb",
       "unit": "g/L",
       "decimals": 0,
       "reference": [
@@ -465,6 +501,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "718-7",
+      "ja_unit": {
+        "unit": "g/dL",
+        "factor": 0.1,
+        "decimals": 1
+      },
       "mirobody_loinc": "718-7",
       "expect_resolvable": true
     },
@@ -472,7 +513,9 @@
       "key": "hct",
       "zh": "红细胞压积",
       "en": "Hematocrit",
+      "ja": "ヘマトクリット",
       "abbr": "HCT",
+      "ja_abbr": "Ht",
       "unit": "%",
       "decimals": 1,
       "reference": [
@@ -513,7 +556,9 @@
       "key": "mcv",
       "zh": "平均红细胞体积",
       "en": "Mean corpuscular volume",
+      "ja": "平均赤血球容積",
       "abbr": "MCV",
+      "ja_abbr": null,
       "unit": "fL",
       "decimals": 1,
       "reference": [
@@ -545,7 +590,9 @@
       "key": "mch",
       "zh": "平均红细胞血红蛋白量",
       "en": "Mean corpuscular hemoglobin",
+      "ja": "平均赤血球ヘモグロビン量",
       "abbr": "MCH",
+      "ja_abbr": null,
       "unit": "pg",
       "decimals": 1,
       "reference": [
@@ -578,7 +625,9 @@
       "key": "mchc",
       "zh": "平均红细胞血红蛋白浓度",
       "en": "Mean corpuscular hemoglobin concentration",
+      "ja": "平均赤血球ヘモグロビン濃度",
       "abbr": "MCHC",
+      "ja_abbr": null,
       "unit": "g/L",
       "decimals": 0,
       "reference": [
@@ -604,6 +653,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "28540-3",
+      "ja_unit": {
+        "unit": "g/dL",
+        "factor": 0.1,
+        "decimals": 1
+      },
       "mirobody_loinc": "786-4",
       "expect_resolvable": true
     },
@@ -611,7 +665,9 @@
       "key": "rdw",
       "zh": "红细胞分布宽度",
       "en": "Red cell distribution width",
+      "ja": "赤血球分布幅",
       "abbr": "RDW-CV",
+      "ja_abbr": null,
       "unit": "%",
       "decimals": 1,
       "reference": [
@@ -645,7 +701,9 @@
       "key": "rdw_sd",
       "zh": "红细胞分布宽度-标准差",
       "en": "Red cell distribution width (SD)",
+      "ja": "赤血球分布幅(SD)",
       "abbr": "RDW-SD",
+      "ja_abbr": null,
       "unit": "fL",
       "decimals": 1,
       "reference": [
@@ -677,7 +735,9 @@
       "key": "plt",
       "zh": "血小板计数",
       "en": "Platelet count",
+      "ja": "血小板数",
       "abbr": "PLT",
+      "ja_abbr": null,
       "unit": "10^9/L",
       "decimals": 0,
       "reference": [
@@ -704,6 +764,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "26515-7",
+      "ja_unit": {
+        "unit": "万/μL",
+        "factor": 0.1,
+        "decimals": 1
+      },
       "mirobody_loinc": "26515-7",
       "expect_resolvable": true
     },
@@ -711,7 +776,9 @@
       "key": "mpv",
       "zh": "平均血小板体积",
       "en": "Mean platelet volume",
+      "ja": "平均血小板容積",
       "abbr": "MPV",
+      "ja_abbr": null,
       "unit": "fL",
       "decimals": 1,
       "reference": [
@@ -744,7 +811,9 @@
       "key": "pdw",
       "zh": "血小板分布宽度",
       "en": "Platelet distribution width",
+      "ja": "血小板分布幅",
       "abbr": "PDW",
+      "ja_abbr": null,
       "unit": "fL",
       "decimals": 1,
       "reference": [
@@ -776,7 +845,9 @@
       "key": "pct",
       "zh": "血小板压积",
       "en": "Plateletcrit",
+      "ja": "血小板クリット",
       "abbr": "PCT",
+      "ja_abbr": null,
       "unit": "%",
       "decimals": 3,
       "reference": [
@@ -814,7 +885,9 @@
       "key": "neut_pct",
       "zh": "中性粒细胞百分比",
       "en": "Neutrophil percentage",
+      "ja": "好中球",
       "abbr": "NEUT%",
+      "ja_abbr": "Neut",
       "unit": "%",
       "decimals": 1,
       "reference": [
@@ -849,7 +922,9 @@
       "key": "lymph_pct",
       "zh": "淋巴细胞百分比",
       "en": "Lymphocyte percentage",
+      "ja": "リンパ球",
       "abbr": "LYMPH%",
+      "ja_abbr": "Lymph",
       "unit": "%",
       "decimals": 1,
       "reference": [
@@ -883,7 +958,9 @@
       "key": "mono_pct",
       "zh": "单核细胞百分比",
       "en": "Monocyte percentage",
+      "ja": "単球",
       "abbr": "MONO%",
+      "ja_abbr": "Mono",
       "unit": "%",
       "decimals": 1,
       "reference": [
@@ -916,7 +993,9 @@
       "key": "eos_pct",
       "zh": "嗜酸性粒细胞百分比",
       "en": "Eosinophil percentage",
+      "ja": "好酸球",
       "abbr": "EO%",
+      "ja_abbr": "Eosino",
       "unit": "%",
       "decimals": 1,
       "reference": [
@@ -949,7 +1028,9 @@
       "key": "baso_pct",
       "zh": "嗜碱性粒细胞百分比",
       "en": "Basophil percentage",
+      "ja": "好塩基球",
       "abbr": "BASO%",
+      "ja_abbr": "Baso",
       "unit": "%",
       "decimals": 1,
       "reference": [
@@ -982,7 +1063,9 @@
       "key": "neut_abs",
       "zh": "中性粒细胞绝对值",
       "en": "Neutrophil count",
+      "ja": "好中球数",
       "abbr": "NEUT#",
+      "ja_abbr": null,
       "unit": "10^9/L",
       "decimals": 2,
       "reference": [
@@ -1009,6 +1092,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "26499-4",
+      "ja_unit": {
+        "unit": "/μL",
+        "factor": 1000,
+        "decimals": 0
+      },
       "mirobody_loinc": "26499-4",
       "expect_resolvable": true
     },
@@ -1016,7 +1104,9 @@
       "key": "lymph_abs",
       "zh": "淋巴细胞绝对值",
       "en": "Lymphocyte count",
+      "ja": "リンパ球数",
       "abbr": "LYMPH#",
+      "ja_abbr": null,
       "unit": "10^9/L",
       "decimals": 2,
       "reference": [
@@ -1043,6 +1133,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "26474-7",
+      "ja_unit": {
+        "unit": "/μL",
+        "factor": 1000,
+        "decimals": 0
+      },
       "mirobody_loinc": "26474-7",
       "expect_resolvable": true
     },
@@ -1050,7 +1145,9 @@
       "key": "mono_abs",
       "zh": "单核细胞绝对值",
       "en": "Monocyte count",
+      "ja": "単球数",
       "abbr": "MONO#",
+      "ja_abbr": null,
       "unit": "10^9/L",
       "decimals": 2,
       "reference": [
@@ -1076,6 +1173,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "26484-6",
+      "ja_unit": {
+        "unit": "/μL",
+        "factor": 1000,
+        "decimals": 0
+      },
       "mirobody_loinc": "26484-6",
       "expect_resolvable": true
     },
@@ -1083,7 +1185,9 @@
       "key": "eos_abs",
       "zh": "嗜酸性粒细胞绝对值",
       "en": "Eosinophil count",
+      "ja": "好酸球数",
       "abbr": "EO#",
+      "ja_abbr": null,
       "unit": "10^9/L",
       "decimals": 2,
       "reference": [
@@ -1109,6 +1213,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "26449-9",
+      "ja_unit": {
+        "unit": "/μL",
+        "factor": 1000,
+        "decimals": 0
+      },
       "mirobody_loinc": "26449-9",
       "expect_resolvable": true
     },
@@ -1116,7 +1225,9 @@
       "key": "baso_abs",
       "zh": "嗜碱性粒细胞绝对值",
       "en": "Basophil count",
+      "ja": "好塩基球数",
       "abbr": "BASO#",
+      "ja_abbr": null,
       "unit": "10^9/L",
       "decimals": 2,
       "reference": [
@@ -1142,6 +1253,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "26444-0",
+      "ja_unit": {
+        "unit": "/μL",
+        "factor": 1000,
+        "decimals": 0
+      },
       "mirobody_loinc": "26444-0",
       "expect_resolvable": true
     },
@@ -1149,7 +1265,9 @@
       "key": "alt",
       "zh": "丙氨酸氨基转移酶",
       "en": "Alanine aminotransferase",
+      "ja": "ALT(GPT)",
       "abbr": "ALT",
+      "ja_abbr": null,
       "unit": "U/L",
       "decimals": 0,
       "reference": [
@@ -1192,7 +1310,9 @@
       "key": "ast",
       "zh": "天门冬氨酸氨基转移酶",
       "en": "Aspartate aminotransferase",
+      "ja": "AST(GOT)",
       "abbr": "AST",
+      "ja_abbr": null,
       "unit": "U/L",
       "decimals": 0,
       "reference": [
@@ -1234,7 +1354,9 @@
       "key": "alp",
       "zh": "碱性磷酸酶",
       "en": "Alkaline phosphatase",
+      "ja": "ALP",
       "abbr": "ALP",
+      "ja_abbr": null,
       "unit": "U/L",
       "decimals": 0,
       "reference": [
@@ -1274,7 +1396,9 @@
       "key": "ggt",
       "zh": "γ-谷氨酰基转移酶",
       "en": "Gamma-glutamyl transferase",
+      "ja": "γ-GTP",
       "abbr": "GGT",
+      "ja_abbr": "γ-GTP",
       "unit": "U/L",
       "decimals": 0,
       "reference": [
@@ -1315,7 +1439,9 @@
       "key": "tp",
       "zh": "总蛋白",
       "en": "Total protein",
+      "ja": "総蛋白",
       "abbr": "TP",
+      "ja_abbr": null,
       "unit": "g/L",
       "decimals": 1,
       "reference": [
@@ -1342,6 +1468,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "2885-2",
+      "ja_unit": {
+        "unit": "g/dL",
+        "factor": 0.1,
+        "decimals": 1
+      },
       "mirobody_loinc": "2885-2",
       "expect_resolvable": true
     },
@@ -1349,7 +1480,9 @@
       "key": "alb",
       "zh": "白蛋白",
       "en": "Albumin",
+      "ja": "アルブミン",
       "abbr": "ALB",
+      "ja_abbr": null,
       "unit": "g/L",
       "decimals": 1,
       "reference": [
@@ -1376,6 +1509,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "1751-7",
+      "ja_unit": {
+        "unit": "g/dL",
+        "factor": 0.1,
+        "decimals": 1
+      },
       "mirobody_loinc": "1751-7",
       "expect_resolvable": true
     },
@@ -1383,7 +1521,9 @@
       "key": "glb",
       "zh": "球蛋白",
       "en": "Globulin",
+      "ja": "グロブリン",
       "abbr": "GLB",
+      "ja_abbr": null,
       "unit": "g/L",
       "decimals": 1,
       "reference": [
@@ -1409,6 +1549,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "10834-0",
+      "ja_unit": {
+        "unit": "g/dL",
+        "factor": 0.1,
+        "decimals": 1
+      },
       "mirobody_loinc": "10834-0",
       "expect_resolvable": true
     },
@@ -1416,7 +1561,9 @@
       "key": "ag_ratio",
       "zh": "白球比",
       "en": "Albumin/globulin ratio",
+      "ja": "A/G比",
       "abbr": "A/G",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 2,
       "reference": [
@@ -1450,7 +1597,9 @@
       "key": "tbil",
       "zh": "总胆红素",
       "en": "Total bilirubin",
+      "ja": "総ビリルビン",
       "abbr": "TBIL",
+      "ja_abbr": "T-Bil",
       "unit": "μmol/L",
       "decimals": 1,
       "reference": [
@@ -1490,6 +1639,11 @@
         "decimals": 1,
         "loinc": "1975-2"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 0.05847953216374269,
+        "decimals": 1
+      },
       "mirobody_loinc": "1975-2",
       "expect_resolvable": true
     },
@@ -1497,7 +1651,9 @@
       "key": "dbil",
       "zh": "直接胆红素",
       "en": "Direct bilirubin",
+      "ja": "直接ビリルビン",
       "abbr": "DBIL",
+      "ja_abbr": "D-Bil",
       "unit": "μmol/L",
       "decimals": 1,
       "reference": [
@@ -1529,6 +1685,11 @@
         "decimals": 1,
         "loinc": "1968-7"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 0.05847953216374269,
+        "decimals": 1
+      },
       "mirobody_loinc": "1968-7",
       "expect_resolvable": true
     },
@@ -1536,7 +1697,9 @@
       "key": "ibil",
       "zh": "间接胆红素",
       "en": "Indirect bilirubin",
+      "ja": "間接ビリルビン",
       "abbr": "IBIL",
+      "ja_abbr": "I-Bil",
       "unit": "μmol/L",
       "decimals": 1,
       "reference": [
@@ -1569,6 +1732,11 @@
         "decimals": 1,
         "loinc": "1971-1"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 0.05847953216374269,
+        "decimals": 1
+      },
       "mirobody_loinc": "1971-1",
       "expect_resolvable": true
     },
@@ -1576,7 +1744,9 @@
       "key": "tba",
       "zh": "总胆汁酸",
       "en": "Total bile acid",
+      "ja": "総胆汁酸",
       "abbr": "TBA",
+      "ja_abbr": null,
       "unit": "μmol/L",
       "decimals": 1,
       "reference": [
@@ -1608,7 +1778,9 @@
       "key": "urea",
       "zh": "尿素",
       "en": "Urea",
+      "ja": "尿素窒素",
       "abbr": "BUN",
+      "ja_abbr": null,
       "unit": "mmol/L",
       "decimals": 2,
       "reference": [
@@ -1643,6 +1815,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "22664-7",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 2.8,
+        "decimals": 1
+      },
       "mirobody_loinc": "3091-6",
       "expect_resolvable": true
     },
@@ -1650,7 +1827,9 @@
       "key": "crea",
       "zh": "肌酐",
       "en": "Creatinine",
+      "ja": "クレアチニン",
       "abbr": "CREA",
+      "ja_abbr": "CRE",
       "unit": "μmol/L",
       "decimals": 0,
       "reference": [
@@ -1696,6 +1875,11 @@
         "decimals": 2,
         "loinc": "2160-0"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 0.011309658448314861,
+        "decimals": 2
+      },
       "mirobody_loinc": "2160-0",
       "expect_resolvable": true
     },
@@ -1703,7 +1887,9 @@
       "key": "ua",
       "zh": "尿酸",
       "en": "Uric acid",
+      "ja": "尿酸",
       "abbr": "UA",
+      "ja_abbr": null,
       "unit": "μmol/L",
       "decimals": 0,
       "reference": [
@@ -1743,6 +1929,11 @@
         "decimals": 1,
         "loinc": "3084-1"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 0.016812373907195696,
+        "decimals": 1
+      },
       "mirobody_loinc": "3084-1",
       "expect_resolvable": true
     },
@@ -1750,7 +1941,9 @@
       "key": "cysc",
       "zh": "胱抑素C",
       "en": "Cystatin C",
+      "ja": "シスタチンC",
       "abbr": "CysC",
+      "ja_abbr": null,
       "unit": "mg/L",
       "decimals": 2,
       "reference": [
@@ -1782,7 +1975,9 @@
       "key": "egfr",
       "zh": "估算肾小球滤过率",
       "en": "Estimated GFR",
+      "ja": "推算GFR",
       "abbr": "eGFR",
+      "ja_abbr": null,
       "unit": "mL/min/1.73m²",
       "decimals": 0,
       "reference": [
@@ -1814,7 +2009,9 @@
       "key": "glu",
       "zh": "空腹血糖",
       "en": "Fasting plasma glucose",
+      "ja": "空腹時血糖",
       "abbr": "FPG",
+      "ja_abbr": null,
       "unit": "mmol/L",
       "decimals": 2,
       "reference": [
@@ -1851,6 +2048,11 @@
         "decimals": 0,
         "loinc": "1558-6"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 18.016,
+        "decimals": 0
+      },
       "mirobody_loinc": "1558-6",
       "expect_resolvable": true
     },
@@ -1858,7 +2060,9 @@
       "key": "hba1c",
       "zh": "糖化血红蛋白",
       "en": "Glycated hemoglobin",
+      "ja": "HbA1c(NGSP)",
       "abbr": "HbA1c",
+      "ja_abbr": null,
       "unit": "%",
       "decimals": 1,
       "reference": [
@@ -1892,7 +2096,9 @@
       "key": "ga",
       "zh": "糖化血清白蛋白",
       "en": "Glycated albumin",
+      "ja": "グリコアルブミン",
       "abbr": "GA",
+      "ja_abbr": null,
       "unit": "%",
       "decimals": 1,
       "reference": [
@@ -1925,7 +2131,9 @@
       "key": "chol",
       "zh": "总胆固醇",
       "en": "Total cholesterol",
+      "ja": "総コレステロール",
       "abbr": "TC",
+      "ja_abbr": "T-Cho",
       "unit": "mmol/L",
       "decimals": 2,
       "reference": [
@@ -1960,6 +2168,11 @@
         "decimals": 0,
         "loinc": "2093-3"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 38.67,
+        "decimals": 0
+      },
       "mirobody_loinc": "2093-3",
       "expect_resolvable": true
     },
@@ -1967,7 +2180,9 @@
       "key": "tg",
       "zh": "甘油三酯",
       "en": "Triglycerides",
+      "ja": "中性脂肪",
       "abbr": "TG",
+      "ja_abbr": null,
       "unit": "mmol/L",
       "decimals": 2,
       "reference": [
@@ -2007,6 +2222,11 @@
         "decimals": 0,
         "loinc": "2571-8"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 88.57,
+        "decimals": 0
+      },
       "mirobody_loinc": "2571-8",
       "expect_resolvable": true
     },
@@ -2014,7 +2234,9 @@
       "key": "hdl",
       "zh": "高密度脂蛋白胆固醇",
       "en": "HDL cholesterol",
+      "ja": "HDLコレステロール",
       "abbr": "HDL-C",
+      "ja_abbr": null,
       "unit": "mmol/L",
       "decimals": 2,
       "reference": [
@@ -2047,6 +2269,11 @@
         "decimals": 0,
         "loinc": "2085-9"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 38.67,
+        "decimals": 0
+      },
       "mirobody_loinc": "2085-9",
       "expect_resolvable": true
     },
@@ -2054,7 +2281,9 @@
       "key": "ldl",
       "zh": "低密度脂蛋白胆固醇",
       "en": "LDL cholesterol",
+      "ja": "LDLコレステロール",
       "abbr": "LDL-C",
+      "ja_abbr": null,
       "unit": "mmol/L",
       "decimals": 2,
       "reference": [
@@ -2087,6 +2316,11 @@
         "decimals": 0,
         "loinc": "13457-7"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 38.67,
+        "decimals": 0
+      },
       "mirobody_loinc": "13457-7",
       "expect_resolvable": true
     },
@@ -2094,7 +2328,9 @@
       "key": "apoa1",
       "zh": "载脂蛋白A1",
       "en": "Apolipoprotein A1",
+      "ja": "アポリポ蛋白A-I",
       "abbr": "ApoA1",
+      "ja_abbr": null,
       "unit": "g/L",
       "decimals": 2,
       "reference": [
@@ -2120,6 +2356,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "1869-7",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 100,
+        "decimals": 0
+      },
       "mirobody_loinc": "1869-7",
       "expect_resolvable": true
     },
@@ -2127,7 +2368,9 @@
       "key": "apob",
       "zh": "载脂蛋白B",
       "en": "Apolipoprotein B",
+      "ja": "アポリポ蛋白B",
       "abbr": "ApoB",
+      "ja_abbr": null,
       "unit": "g/L",
       "decimals": 2,
       "reference": [
@@ -2153,6 +2396,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "1884-6",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 100,
+        "decimals": 0
+      },
       "mirobody_loinc": "1884-6",
       "expect_resolvable": true
     },
@@ -2160,7 +2408,9 @@
       "key": "lpa",
       "zh": "脂蛋白(a)",
       "en": "Lipoprotein(a)",
+      "ja": "リポ蛋白(a)",
       "abbr": "Lp(a)",
+      "ja_abbr": null,
       "unit": "mg/L",
       "decimals": 0,
       "reference": [
@@ -2185,6 +2435,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "10835-7",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 0.1,
+        "decimals": 1
+      },
       "mirobody_loinc": "2576-7",
       "expect_resolvable": true
     },
@@ -2192,7 +2447,9 @@
       "key": "k",
       "zh": "钾",
       "en": "Potassium",
+      "ja": "カリウム",
       "abbr": "K",
+      "ja_abbr": null,
       "unit": "mmol/L",
       "decimals": 2,
       "reference": [
@@ -2219,6 +2476,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "2823-3",
+      "ja_unit": {
+        "unit": "mEq/L",
+        "factor": 1,
+        "decimals": 1
+      },
       "mirobody_loinc": "2823-3",
       "expect_resolvable": true
     },
@@ -2226,7 +2488,9 @@
       "key": "na",
       "zh": "钠",
       "en": "Sodium",
+      "ja": "ナトリウム",
       "abbr": "Na",
+      "ja_abbr": null,
       "unit": "mmol/L",
       "decimals": 1,
       "reference": [
@@ -2253,6 +2517,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "2951-2",
+      "ja_unit": {
+        "unit": "mEq/L",
+        "factor": 1,
+        "decimals": 0
+      },
       "mirobody_loinc": "2951-2",
       "expect_resolvable": true
     },
@@ -2260,7 +2529,9 @@
       "key": "cl",
       "zh": "氯",
       "en": "Chloride",
+      "ja": "クロール",
       "abbr": "Cl",
+      "ja_abbr": null,
       "unit": "mmol/L",
       "decimals": 1,
       "reference": [
@@ -2287,6 +2558,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "2075-0",
+      "ja_unit": {
+        "unit": "mEq/L",
+        "factor": 1,
+        "decimals": 0
+      },
       "mirobody_loinc": "2075-0",
       "expect_resolvable": true
     },
@@ -2294,7 +2570,9 @@
       "key": "ca",
       "zh": "钙",
       "en": "Calcium",
+      "ja": "カルシウム",
       "abbr": "Ca",
+      "ja_abbr": null,
       "unit": "mmol/L",
       "decimals": 2,
       "reference": [
@@ -2327,6 +2605,11 @@
         "decimals": 1,
         "loinc": "17861-6"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 4.008,
+        "decimals": 1
+      },
       "mirobody_loinc": "17861-6",
       "expect_resolvable": true
     },
@@ -2334,7 +2617,9 @@
       "key": "phos",
       "zh": "无机磷",
       "en": "Phosphorus",
+      "ja": "無機リン",
       "abbr": "P",
+      "ja_abbr": "IP",
       "unit": "mmol/L",
       "decimals": 2,
       "reference": [
@@ -2360,6 +2645,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "14879-1",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 3.097,
+        "decimals": 1
+      },
       "mirobody_loinc": "2777-1",
       "expect_resolvable": true
     },
@@ -2367,7 +2657,9 @@
       "key": "mg",
       "zh": "镁",
       "en": "Magnesium",
+      "ja": "マグネシウム",
       "abbr": "Mg",
+      "ja_abbr": null,
       "unit": "mmol/L",
       "decimals": 2,
       "reference": [
@@ -2392,6 +2684,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "2601-3",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 2.431,
+        "decimals": 1
+      },
       "mirobody_loinc": "19123-9",
       "expect_resolvable": true
     },
@@ -2399,7 +2696,9 @@
       "key": "ldh",
       "zh": "乳酸脱氢酶",
       "en": "Lactate dehydrogenase",
+      "ja": "LD(LDH)",
       "abbr": "LDH",
+      "ja_abbr": null,
       "unit": "U/L",
       "decimals": 0,
       "reference": [
@@ -2432,7 +2731,9 @@
       "key": "ck",
       "zh": "肌酸激酶",
       "en": "Creatine kinase",
+      "ja": "CK",
       "abbr": "CK",
+      "ja_abbr": null,
       "unit": "U/L",
       "decimals": 0,
       "reference": [
@@ -2472,7 +2773,9 @@
       "key": "ckmb",
       "zh": "肌酸激酶同工酶",
       "en": "Creatine kinase MB",
+      "ja": "CK-MB",
       "abbr": "CK-MB",
+      "ja_abbr": null,
       "unit": "U/L",
       "decimals": 1,
       "reference": [
@@ -2504,7 +2807,9 @@
       "key": "tsh",
       "zh": "促甲状腺激素",
       "en": "Thyroid stimulating hormone",
+      "ja": "甲状腺刺激ホルモン",
       "abbr": "TSH",
+      "ja_abbr": null,
       "unit": "mIU/L",
       "decimals": 3,
       "reference": [
@@ -2531,6 +2836,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "3016-3",
+      "ja_unit": {
+        "unit": "μIU/mL",
+        "factor": 1,
+        "decimals": 2
+      },
       "mirobody_loinc": "3016-3",
       "expect_resolvable": true
     },
@@ -2538,7 +2848,9 @@
       "key": "ft3",
       "zh": "游离三碘甲状腺原氨酸",
       "en": "Free triiodothyronine",
+      "ja": "遊離T3",
       "abbr": "FT3",
+      "ja_abbr": null,
       "unit": "pmol/L",
       "decimals": 2,
       "reference": [
@@ -2564,6 +2876,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "14928-6",
+      "ja_unit": {
+        "unit": "pg/mL",
+        "factor": 0.651,
+        "decimals": 2
+      },
       "mirobody_loinc": "3051-0",
       "expect_resolvable": true
     },
@@ -2571,7 +2888,9 @@
       "key": "ft4",
       "zh": "游离甲状腺素",
       "en": "Free thyroxine",
+      "ja": "遊離T4",
       "abbr": "FT4",
+      "ja_abbr": null,
       "unit": "pmol/L",
       "decimals": 2,
       "reference": [
@@ -2597,6 +2916,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "14920-3",
+      "ja_unit": {
+        "unit": "ng/dL",
+        "factor": 0.07770007770007771,
+        "decimals": 2
+      },
       "mirobody_loinc": "3024-7",
       "expect_resolvable": true
     },
@@ -2604,7 +2928,9 @@
       "key": "tt3",
       "zh": "总三碘甲状腺原氨酸",
       "en": "Total triiodothyronine",
+      "ja": "総T3",
       "abbr": "TT3",
+      "ja_abbr": null,
       "unit": "nmol/L",
       "decimals": 2,
       "reference": [
@@ -2630,6 +2956,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "14930-2",
+      "ja_unit": {
+        "unit": "ng/mL",
+        "factor": 0.651,
+        "decimals": 2
+      },
       "mirobody_loinc": "3053-6",
       "expect_resolvable": true
     },
@@ -2637,7 +2968,9 @@
       "key": "tt4",
       "zh": "总甲状腺素",
       "en": "Total thyroxine",
+      "ja": "総T4",
       "abbr": "TT4",
+      "ja_abbr": null,
       "unit": "nmol/L",
       "decimals": 1,
       "reference": [
@@ -2663,6 +2996,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "14921-1",
+      "ja_unit": {
+        "unit": "μg/dL",
+        "factor": 0.07770007770007771,
+        "decimals": 1
+      },
       "mirobody_loinc": "3026-2",
       "expect_resolvable": true
     },
@@ -2670,7 +3008,9 @@
       "key": "tpoab",
       "zh": "甲状腺过氧化物酶抗体",
       "en": "Thyroid peroxidase antibody",
+      "ja": "抗TPO抗体",
       "abbr": "TPOAb",
+      "ja_abbr": null,
       "unit": "IU/mL",
       "decimals": 1,
       "reference": [
@@ -2702,7 +3042,9 @@
       "key": "crp",
       "zh": "C反应蛋白",
       "en": "C-reactive protein",
+      "ja": "C反応性蛋白",
       "abbr": "CRP",
+      "ja_abbr": null,
       "unit": "mg/L",
       "decimals": 2,
       "reference": [
@@ -2727,6 +3069,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "1988-5",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 0.1,
+        "decimals": 2
+      },
       "mirobody_loinc": "14634-0",
       "expect_resolvable": true
     },
@@ -2734,7 +3081,9 @@
       "key": "hscrp",
       "zh": "超敏C反应蛋白",
       "en": "High-sensitivity CRP",
+      "ja": "高感度CRP",
       "abbr": "hs-CRP",
+      "ja_abbr": null,
       "unit": "mg/L",
       "decimals": 2,
       "reference": [
@@ -2759,6 +3108,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "30522-7",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 0.1,
+        "decimals": 3
+      },
       "mirobody_loinc": "30522-7",
       "expect_resolvable": true
     },
@@ -2766,7 +3120,9 @@
       "key": "procalcitonin",
       "zh": "降钙素原",
       "en": "Procalcitonin",
+      "ja": "プロカルシトニン",
       "abbr": "PCT",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 2,
       "reference": [
@@ -2802,7 +3158,9 @@
       "key": "esr",
       "zh": "红细胞沉降率",
       "en": "Erythrocyte sedimentation rate",
+      "ja": "赤血球沈降速度",
       "abbr": "ESR",
+      "ja_abbr": null,
       "unit": "mm/h",
       "decimals": 0,
       "reference": [
@@ -2842,7 +3200,9 @@
       "key": "hcy",
       "zh": "同型半胱氨酸",
       "en": "Homocysteine",
+      "ja": "ホモシステイン",
       "abbr": "Hcy",
+      "ja_abbr": null,
       "unit": "μmol/L",
       "decimals": 1,
       "reference": [
@@ -2867,6 +3227,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "13965-9",
+      "ja_unit": {
+        "unit": "nmol/mL",
+        "factor": 1,
+        "decimals": 1
+      },
       "mirobody_loinc": "13965-9",
       "expect_resolvable": true
     },
@@ -2874,7 +3239,9 @@
       "key": "vitd",
       "zh": "25-羟基维生素D",
       "en": "25-hydroxyvitamin D",
+      "ja": "25-ヒドロキシビタミンD",
       "abbr": "25(OH)D",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 1,
       "reference": [
@@ -2908,7 +3275,9 @@
       "key": "ferritin",
       "zh": "铁蛋白",
       "en": "Ferritin",
+      "ja": "フェリチン",
       "abbr": "FER",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 1,
       "reference": [
@@ -2947,7 +3316,9 @@
       "key": "serum_iron",
       "zh": "血清铁",
       "en": "Serum iron",
+      "ja": "血清鉄",
       "abbr": "Fe",
+      "ja_abbr": null,
       "unit": "μmol/L",
       "decimals": 1,
       "reference": [
@@ -2979,6 +3350,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "14798-3",
+      "ja_unit": {
+        "unit": "μg/dL",
+        "factor": 5.585,
+        "decimals": 0
+      },
       "mirobody_loinc": "2498-4",
       "expect_resolvable": true
     },
@@ -2986,7 +3362,9 @@
       "key": "b12",
       "zh": "维生素B12",
       "en": "Vitamin B12",
+      "ja": "ビタミンB12",
       "abbr": "VB12",
+      "ja_abbr": null,
       "unit": "pmol/L",
       "decimals": 0,
       "reference": [
@@ -3012,6 +3390,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "14685-2",
+      "ja_unit": {
+        "unit": "pg/mL",
+        "factor": 1.355,
+        "decimals": 0
+      },
       "mirobody_loinc": "2132-9",
       "expect_resolvable": true
     },
@@ -3019,7 +3402,9 @@
       "key": "folate",
       "zh": "叶酸",
       "en": "Folate",
+      "ja": "葉酸",
       "abbr": "FA",
+      "ja_abbr": null,
       "unit": "nmol/L",
       "decimals": 1,
       "reference": [
@@ -3044,6 +3429,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "14732-2",
+      "ja_unit": {
+        "unit": "ng/mL",
+        "factor": 0.4414,
+        "decimals": 1
+      },
       "mirobody_loinc": "2284-8",
       "expect_resolvable": true
     },
@@ -3051,7 +3441,9 @@
       "key": "afp",
       "zh": "甲胎蛋白",
       "en": "Alpha-fetoprotein",
+      "ja": "α-フェトプロテイン",
       "abbr": "AFP",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 2,
       "reference": [
@@ -3082,7 +3474,9 @@
       "key": "cea",
       "zh": "癌胚抗原",
       "en": "Carcinoembryonic antigen",
+      "ja": "癌胎児性抗原",
       "abbr": "CEA",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 2,
       "reference": [
@@ -3113,7 +3507,9 @@
       "key": "psa",
       "zh": "前列腺特异性抗原",
       "en": "Prostate specific antigen",
+      "ja": "前立腺特異抗原",
       "abbr": "PSA",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 2,
       "reference": [
@@ -3145,7 +3541,9 @@
       "key": "ca125",
       "zh": "糖类抗原125",
       "en": "Cancer antigen 125",
+      "ja": "CA125",
       "abbr": "CA125",
+      "ja_abbr": null,
       "unit": "U/mL",
       "decimals": 1,
       "reference": [
@@ -3176,7 +3574,9 @@
       "key": "urine_sg",
       "zh": "尿比重",
       "en": "Urine specific gravity",
+      "ja": "尿比重",
       "abbr": "SG",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 3,
       "reference": [
@@ -3209,7 +3609,9 @@
       "key": "urine_ph",
       "zh": "尿酸碱度",
       "en": "Urine pH",
+      "ja": "尿pH",
       "abbr": "pH",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 1,
       "reference": [
@@ -3243,7 +3645,9 @@
       "key": "urine_pro",
       "zh": "尿蛋白",
       "en": "Urine protein",
+      "ja": "尿蛋白",
       "abbr": "PRO",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3281,7 +3685,9 @@
       "key": "urine_glu",
       "zh": "尿葡萄糖",
       "en": "Urine glucose",
+      "ja": "尿糖",
       "abbr": "GLU",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3314,7 +3720,9 @@
       "key": "urine_bld",
       "zh": "尿潜血",
       "en": "Urine occult blood",
+      "ja": "尿潜血",
       "abbr": "BLD",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3347,7 +3755,9 @@
       "key": "urine_ket",
       "zh": "尿酮体",
       "en": "Urine ketone",
+      "ja": "尿ケトン体",
       "abbr": "KET",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3379,7 +3789,9 @@
       "key": "urine_nit",
       "zh": "亚硝酸盐",
       "en": "Nitrite",
+      "ja": "亜硝酸塩",
       "abbr": "NIT",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3411,7 +3823,9 @@
       "key": "urine_bil",
       "zh": "尿胆红素",
       "en": "Urine bilirubin",
+      "ja": "尿ビリルビン",
       "abbr": "BIL",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3443,7 +3857,9 @@
       "key": "urine_uro",
       "zh": "尿胆原",
       "en": "Urobilinogen",
+      "ja": "ウロビリノーゲン",
       "abbr": "URO",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3476,7 +3892,9 @@
       "key": "urine_leu",
       "zh": "白细胞酯酶",
       "en": "Leukocyte esterase",
+      "ja": "白血球エステラーゼ",
       "abbr": "LEU",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3513,7 +3931,9 @@
       "key": "urine_rbc",
       "zh": "镜检红细胞",
       "en": "Urine RBC (microscopy)",
+      "ja": "尿沈渣赤血球",
       "abbr": "U-RBC",
+      "ja_abbr": null,
       "unit": "/HP",
       "decimals": 1,
       "reference": [
@@ -3546,7 +3966,9 @@
       "key": "urine_wbc",
       "zh": "镜检白细胞",
       "en": "Urine WBC (microscopy)",
+      "ja": "尿沈渣白血球",
       "abbr": "U-WBC",
+      "ja_abbr": null,
       "unit": "/HP",
       "decimals": 1,
       "reference": [
@@ -3579,7 +4001,9 @@
       "key": "pr_interval",
       "zh": "PR间期",
       "en": "PR interval",
+      "ja": "PR間隔",
       "abbr": "PR",
+      "ja_abbr": null,
       "unit": "ms",
       "decimals": 0,
       "reference": [
@@ -3611,7 +4035,9 @@
       "key": "qrs_duration",
       "zh": "QRS时限",
       "en": "QRS duration",
+      "ja": "QRS幅",
       "abbr": "QRS",
+      "ja_abbr": null,
       "unit": "ms",
       "decimals": 0,
       "reference": [
@@ -3643,7 +4069,9 @@
       "key": "qtc",
       "zh": "QTc间期",
       "en": "QTc interval",
+      "ja": "QTc",
       "abbr": "QTc",
+      "ja_abbr": null,
       "unit": "ms",
       "decimals": 0,
       "reference": [
@@ -3676,7 +4104,9 @@
       "key": "qrs_axis",
       "zh": "QRS电轴",
       "en": "QRS axis",
+      "ja": "QRS電気軸",
       "abbr": "",
+      "ja_abbr": null,
       "unit": "°",
       "decimals": 0,
       "reference": [
@@ -3708,7 +4138,9 @@
       "key": "rv5",
       "zh": "RV5",
       "en": "R-wave amplitude in V5",
+      "ja": "RV5",
       "abbr": "",
+      "ja_abbr": null,
       "unit": "mV",
       "decimals": 2,
       "reference": [
@@ -3740,7 +4172,9 @@
       "key": "sv1",
       "zh": "SV1",
       "en": "S-wave amplitude in V1",
+      "ja": "SV1",
       "abbr": "",
+      "ja_abbr": null,
       "unit": "mV",
       "decimals": 2,
       "reference": null,
@@ -3769,7 +4203,9 @@
       "key": "spo2",
       "zh": "血氧饱和度",
       "en": "Oxygen saturation",
+      "ja": "酸素飽和度",
       "abbr": "SpO2",
+      "ja_abbr": null,
       "unit": "%",
       "decimals": 0,
       "reference": [
@@ -3803,7 +4239,9 @@
       "key": "hbsag",
       "zh": "乙肝表面抗原",
       "en": "Hepatitis B surface antigen",
+      "ja": "HBs抗原",
       "abbr": "HBsAg",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3840,7 +4278,9 @@
       "key": "hbsab",
       "zh": "乙肝表面抗体",
       "en": "Hepatitis B surface antibody",
+      "ja": "HBs抗体",
       "abbr": "HBsAb",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3877,7 +4317,9 @@
       "key": "hbeag",
       "zh": "乙肝e抗原",
       "en": "Hepatitis B e antigen",
+      "ja": "HBe抗原",
       "abbr": "HBeAg",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3913,7 +4355,9 @@
       "key": "hbeab",
       "zh": "乙肝e抗体",
       "en": "Hepatitis B e antibody",
+      "ja": "HBe抗体",
       "abbr": "HBeAb",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3949,7 +4393,9 @@
       "key": "hbcab",
       "zh": "乙肝核心抗体",
       "en": "Hepatitis B core antibody",
+      "ja": "HBc抗体",
       "abbr": "HBcAb",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -3985,7 +4431,9 @@
       "key": "hcvab",
       "zh": "丙肝抗体",
       "en": "Hepatitis C antibody",
+      "ja": "HCV抗体",
       "abbr": "HCV-Ab",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -4022,7 +4470,9 @@
       "key": "ca199",
       "zh": "糖类抗原19-9",
       "en": "Cancer antigen 19-9",
+      "ja": "CA19-9",
       "abbr": "CA19-9",
+      "ja_abbr": null,
       "unit": "U/mL",
       "decimals": 2,
       "reference": [
@@ -4055,7 +4505,9 @@
       "key": "ca153",
       "zh": "糖类抗原15-3",
       "en": "Cancer antigen 15-3",
+      "ja": "CA15-3",
       "abbr": "CA15-3",
+      "ja_abbr": null,
       "unit": "U/mL",
       "decimals": 2,
       "reference": [
@@ -4087,7 +4539,9 @@
       "key": "ca724",
       "zh": "糖类抗原72-4",
       "en": "Cancer antigen 72-4",
+      "ja": "CA72-4",
       "abbr": "CA72-4",
+      "ja_abbr": null,
       "unit": "U/mL",
       "decimals": 2,
       "reference": [
@@ -4118,7 +4572,9 @@
       "key": "cyfra211",
       "zh": "细胞角蛋白19片段",
       "en": "Cytokeratin 19 fragment",
+      "ja": "シフラ",
       "abbr": "CYFRA21-1",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 2,
       "reference": [
@@ -4150,7 +4606,9 @@
       "key": "nse",
       "zh": "神经元特异性烯醇化酶",
       "en": "Neuron-specific enolase",
+      "ja": "神経特異エノラーゼ",
       "abbr": "NSE",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 2,
       "reference": [
@@ -4181,7 +4639,9 @@
       "key": "scc",
       "zh": "鳞状细胞癌抗原",
       "en": "Squamous cell carcinoma antigen",
+      "ja": "SCC抗原",
       "abbr": "SCC",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 2,
       "reference": [
@@ -4213,7 +4673,9 @@
       "key": "fpsa",
       "zh": "游离前列腺特异性抗原",
       "en": "Free PSA",
+      "ja": "遊離PSA",
       "abbr": "fPSA",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 3,
       "reference": [
@@ -4245,7 +4707,9 @@
       "key": "fpsa_ratio",
       "zh": "游离PSA/总PSA比值",
       "en": "Free/total PSA ratio",
+      "ja": "遊離PSA/総PSA比",
       "abbr": "f/tPSA",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 2,
       "reference": [
@@ -4277,7 +4741,9 @@
       "key": "pg1",
       "zh": "胃蛋白酶原Ⅰ",
       "en": "Pepsinogen I",
+      "ja": "ペプシノゲンI",
       "abbr": "PGⅠ",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 1,
       "reference": [
@@ -4309,7 +4775,9 @@
       "key": "pg2",
       "zh": "胃蛋白酶原Ⅱ",
       "en": "Pepsinogen II",
+      "ja": "ペプシノゲンII",
       "abbr": "PGⅡ",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 1,
       "reference": [
@@ -4341,7 +4809,9 @@
       "key": "pgr",
       "zh": "胃蛋白酶原比值",
       "en": "Pepsinogen I/II ratio",
+      "ja": "ペプシノゲンI/II比",
       "abbr": "PGR",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 2,
       "reference": [
@@ -4373,7 +4843,9 @@
       "key": "pt",
       "zh": "凝血酶原时间",
       "en": "Prothrombin time",
+      "ja": "プロトロンビン時間",
       "abbr": "PT",
+      "ja_abbr": null,
       "unit": "s",
       "decimals": 1,
       "reference": [
@@ -4406,7 +4878,9 @@
       "key": "inr",
       "zh": "国际标准化比值",
       "en": "International normalised ratio",
+      "ja": "PT-INR",
       "abbr": "INR",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 2,
       "reference": [
@@ -4439,7 +4913,9 @@
       "key": "aptt",
       "zh": "活化部分凝血活酶时间",
       "en": "Activated partial thromboplastin time",
+      "ja": "活性化部分トロンボプラスチン時間",
       "abbr": "APTT",
+      "ja_abbr": null,
       "unit": "s",
       "decimals": 1,
       "reference": [
@@ -4472,7 +4948,9 @@
       "key": "tt",
       "zh": "凝血酶时间",
       "en": "Thrombin time",
+      "ja": "トロンビン時間",
       "abbr": "TT",
+      "ja_abbr": null,
       "unit": "s",
       "decimals": 1,
       "reference": [
@@ -4504,7 +4982,9 @@
       "key": "fib",
       "zh": "纤维蛋白原",
       "en": "Fibrinogen",
+      "ja": "フィブリノゲン",
       "abbr": "FIB",
+      "ja_abbr": null,
       "unit": "g/L",
       "decimals": 2,
       "reference": [
@@ -4531,6 +5011,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "3255-7",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 100,
+        "decimals": 0
+      },
       "mirobody_loinc": "97016-0",
       "expect_resolvable": true
     },
@@ -4538,7 +5023,9 @@
       "key": "ddimer",
       "zh": "D-二聚体",
       "en": "D-dimer",
+      "ja": "Dダイマー",
       "abbr": "D-D",
+      "ja_abbr": null,
       "unit": "mg/L FEU",
       "decimals": 2,
       "reference": [
@@ -4564,6 +5051,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "48065-7",
+      "ja_unit": {
+        "unit": "μg/mL",
+        "factor": 1,
+        "decimals": 2
+      },
       "mirobody_loinc": "71427-9",
       "expect_resolvable": true
     },
@@ -4571,7 +5063,9 @@
       "key": "abo",
       "zh": "ABO血型",
       "en": "ABO blood group",
+      "ja": "ABO式血液型",
       "abbr": "ABO",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": null,
@@ -4617,7 +5111,9 @@
       "key": "rh",
       "zh": "Rh(D)血型",
       "en": "Rh(D) type",
+      "ja": "Rh式血液型",
       "abbr": "Rh",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": null,
@@ -4655,7 +5151,9 @@
       "key": "umalb",
       "zh": "尿微量白蛋白",
       "en": "Urine microalbumin",
+      "ja": "尿中微量アルブミン",
       "abbr": "mALB",
+      "ja_abbr": null,
       "unit": "mg/L",
       "decimals": 1,
       "reference": [
@@ -4687,7 +5185,9 @@
       "key": "uacr",
       "zh": "尿白蛋白/肌酐比值",
       "en": "Urine albumin/creatinine ratio",
+      "ja": "尿中アルブミン/クレアチニン比",
       "abbr": "UACR",
+      "ja_abbr": null,
       "unit": "mg/g",
       "decimals": 1,
       "reference": [
@@ -4719,7 +5219,9 @@
       "key": "b2mg",
       "zh": "β2-微球蛋白",
       "en": "Beta-2 microglobulin",
+      "ja": "β2-ミクログロブリン",
       "abbr": "β2-MG",
+      "ja_abbr": null,
       "unit": "mg/L",
       "decimals": 2,
       "reference": [
@@ -4752,7 +5254,9 @@
       "key": "hstni",
       "zh": "超敏肌钙蛋白I",
       "en": "High-sensitivity troponin I",
+      "ja": "高感度トロポニンI",
       "abbr": "hs-cTnI",
+      "ja_abbr": null,
       "unit": "ng/L",
       "decimals": 1,
       "reference": [
@@ -4784,7 +5288,9 @@
       "key": "ntprobnp",
       "zh": "N末端脑钠肽前体",
       "en": "NT-proBNP",
+      "ja": "NT-proBNP",
       "abbr": "NT-proBNP",
+      "ja_abbr": null,
       "unit": "pg/mL",
       "decimals": 0,
       "reference": [
@@ -4816,7 +5322,9 @@
       "key": "insulin",
       "zh": "空腹胰岛素",
       "en": "Fasting insulin",
+      "ja": "インスリン",
       "abbr": "INS",
+      "ja_abbr": "IRI",
       "unit": "μIU/mL",
       "decimals": 2,
       "reference": [
@@ -4849,7 +5357,9 @@
       "key": "cpep",
       "zh": "C肽",
       "en": "C-peptide",
+      "ja": "Cペプチド",
       "abbr": "C-P",
+      "ja_abbr": "CPR",
       "unit": "ng/mL",
       "decimals": 2,
       "reference": [
@@ -4882,7 +5392,9 @@
       "key": "ogtt2h",
       "zh": "餐后2小时血糖",
       "en": "2-hour postprandial glucose",
+      "ja": "食後2時間血糖",
       "abbr": "2hPG",
+      "ja_abbr": null,
       "unit": "mmol/L",
       "decimals": 2,
       "reference": [
@@ -4912,6 +5424,11 @@
         "decimals": 0,
         "loinc": "1521-4"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 18.016,
+        "decimals": 0
+      },
       "mirobody_loinc": "1521-4",
       "expect_resolvable": true
     },
@@ -4919,7 +5436,9 @@
       "key": "tgab",
       "zh": "甲状腺球蛋白抗体",
       "en": "Thyroglobulin antibody",
+      "ja": "抗サイログロブリン抗体",
       "abbr": "TgAb",
+      "ja_abbr": null,
       "unit": "IU/mL",
       "decimals": 1,
       "reference": [
@@ -4951,7 +5470,9 @@
       "key": "tg_protein",
       "zh": "甲状腺球蛋白",
       "en": "Thyroglobulin",
+      "ja": "サイログロブリン",
       "abbr": "Tg",
+      "ja_abbr": null,
       "unit": "ng/mL",
       "decimals": 2,
       "reference": [
@@ -4989,7 +5510,9 @@
       "key": "rf",
       "zh": "类风湿因子",
       "en": "Rheumatoid factor",
+      "ja": "リウマトイド因子",
       "abbr": "RF",
+      "ja_abbr": null,
       "unit": "IU/mL",
       "decimals": 1,
       "reference": [
@@ -5021,7 +5544,9 @@
       "key": "aso",
       "zh": "抗链球菌溶血素O",
       "en": "Antistreptolysin O",
+      "ja": "ASO",
       "abbr": "ASO",
+      "ja_abbr": null,
       "unit": "IU/mL",
       "decimals": 0,
       "reference": [
@@ -5053,7 +5578,9 @@
       "key": "ccp",
       "zh": "抗环瓜氨酸肽抗体",
       "en": "Anti-CCP antibody",
+      "ja": "抗CCP抗体",
       "abbr": "抗CCP",
+      "ja_abbr": null,
       "unit": "U/mL",
       "decimals": 1,
       "reference": [
@@ -5085,7 +5612,9 @@
       "key": "igg",
       "zh": "免疫球蛋白G",
       "en": "Immunoglobulin G",
+      "ja": "IgG",
       "abbr": "IgG",
+      "ja_abbr": null,
       "unit": "g/L",
       "decimals": 2,
       "reference": [
@@ -5110,6 +5639,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "2465-3",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 100,
+        "decimals": 0
+      },
       "mirobody_loinc": null,
       "expect_resolvable": false
     },
@@ -5117,7 +5651,9 @@
       "key": "iga",
       "zh": "免疫球蛋白A",
       "en": "Immunoglobulin A",
+      "ja": "IgA",
       "abbr": "IgA",
+      "ja_abbr": null,
       "unit": "g/L",
       "decimals": 2,
       "reference": [
@@ -5142,6 +5678,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "2458-8",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 100,
+        "decimals": 0
+      },
       "mirobody_loinc": null,
       "expect_resolvable": false
     },
@@ -5149,7 +5690,9 @@
       "key": "igm",
       "zh": "免疫球蛋白M",
       "en": "Immunoglobulin M",
+      "ja": "IgM",
       "abbr": "IgM",
+      "ja_abbr": null,
       "unit": "g/L",
       "decimals": 2,
       "reference": [
@@ -5174,6 +5717,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "2472-9",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 100,
+        "decimals": 0
+      },
       "mirobody_loinc": null,
       "expect_resolvable": false
     },
@@ -5181,7 +5729,9 @@
       "key": "c3",
       "zh": "补体C3",
       "en": "Complement C3",
+      "ja": "補体C3",
       "abbr": "C3",
+      "ja_abbr": null,
       "unit": "g/L",
       "decimals": 2,
       "reference": [
@@ -5206,6 +5756,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "4485-9",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 100,
+        "decimals": 0
+      },
       "mirobody_loinc": "4485-9",
       "expect_resolvable": true
     },
@@ -5213,7 +5768,9 @@
       "key": "c4",
       "zh": "补体C4",
       "en": "Complement C4",
+      "ja": "補体C4",
       "abbr": "C4",
+      "ja_abbr": null,
       "unit": "g/L",
       "decimals": 2,
       "reference": [
@@ -5238,6 +5795,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "4498-2",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 100,
+        "decimals": 0
+      },
       "mirobody_loinc": "4498-2",
       "expect_resolvable": true
     },
@@ -5245,7 +5807,9 @@
       "key": "amy",
       "zh": "淀粉酶",
       "en": "Amylase",
+      "ja": "アミラーゼ",
       "abbr": "AMY",
+      "ja_abbr": null,
       "unit": "U/L",
       "decimals": 0,
       "reference": [
@@ -5279,7 +5843,9 @@
       "key": "lps",
       "zh": "脂肪酶",
       "en": "Lipase",
+      "ja": "リパーゼ",
       "abbr": "LPS",
+      "ja_abbr": null,
       "unit": "U/L",
       "decimals": 0,
       "reference": [
@@ -5312,7 +5878,9 @@
       "key": "che",
       "zh": "胆碱酯酶",
       "en": "Cholinesterase",
+      "ja": "コリンエステラーゼ",
       "abbr": "CHE",
+      "ja_abbr": "ChE",
       "unit": "U/L",
       "decimals": 0,
       "reference": [
@@ -5345,7 +5913,9 @@
       "key": "pa",
       "zh": "前白蛋白",
       "en": "Prealbumin",
+      "ja": "プレアルブミン",
       "abbr": "PA",
+      "ja_abbr": null,
       "unit": "mg/L",
       "decimals": 0,
       "reference": [
@@ -5371,6 +5941,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "14338-8",
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 0.1,
+        "decimals": 1
+      },
       "mirobody_loinc": "14338-8",
       "expect_resolvable": true
     },
@@ -5378,7 +5953,9 @@
       "key": "nonhdl",
       "zh": "非高密度脂蛋白胆固醇",
       "en": "Non-HDL cholesterol",
+      "ja": "non-HDLコレステロール",
       "abbr": "non-HDL-C",
+      "ja_abbr": null,
       "unit": "mmol/L",
       "decimals": 2,
       "reference": [
@@ -5409,6 +5986,11 @@
         "decimals": 0,
         "loinc": "43396-1"
       },
+      "ja_unit": {
+        "unit": "mg/dL",
+        "factor": 38.67,
+        "decimals": 0
+      },
       "mirobody_loinc": "43396-1",
       "expect_resolvable": true
     },
@@ -5416,7 +5998,9 @@
       "key": "fobt",
       "zh": "便潜血",
       "en": "Faecal occult blood",
+      "ja": "便潜血",
       "abbr": "FOBT",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -5458,7 +6042,9 @@
       "key": "hp_ab",
       "zh": "幽门螺杆菌抗体",
       "en": "Helicobacter pylori antibody",
+      "ja": "ピロリ菌抗体",
       "abbr": "Hp-Ab",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -5495,7 +6081,9 @@
       "key": "fvc",
       "zh": "用力肺活量",
       "en": "Forced vital capacity",
+      "ja": "努力肺活量",
       "abbr": "FVC",
+      "ja_abbr": null,
       "unit": "L",
       "decimals": 2,
       "reference": [
@@ -5533,7 +6121,9 @@
       "key": "fvc_pct",
       "zh": "用力肺活量占预计值",
       "en": "FVC % predicted",
+      "ja": "%努力肺活量",
       "abbr": "FVC%pred",
+      "ja_abbr": null,
       "unit": "%",
       "decimals": 0,
       "reference": [
@@ -5565,7 +6155,9 @@
       "key": "fev1_fvc",
       "zh": "一秒率",
       "en": "FEV1/FVC",
+      "ja": "1秒率",
       "abbr": "FEV1/FVC",
+      "ja_abbr": null,
       "unit": "%",
       "decimals": 1,
       "reference": [
@@ -5597,7 +6189,9 @@
       "key": "fev1",
       "zh": "第一秒用力呼气容积",
       "en": "FEV1",
+      "ja": "1秒量",
       "abbr": "FEV1",
+      "ja_abbr": null,
       "unit": "L",
       "decimals": 2,
       "reference": null,
@@ -5626,7 +6220,9 @@
       "key": "fev1_pct",
       "zh": "一秒量占预计值",
       "en": "FEV1 % predicted",
+      "ja": "%1秒量",
       "abbr": "FEV1%pred",
+      "ja_abbr": null,
       "unit": "%",
       "decimals": 0,
       "reference": [
@@ -5657,7 +6253,9 @@
       "key": "bapwv_l",
       "zh": "左侧臂踝脉搏波传导速度",
       "en": "baPWV (left)",
+      "ja": "baPWV(左)",
       "abbr": "baPWV-L",
+      "ja_abbr": "baPWV",
       "unit": "cm/s",
       "decimals": 0,
       "reference": [
@@ -5689,7 +6287,9 @@
       "key": "bapwv_r",
       "zh": "右侧臂踝脉搏波传导速度",
       "en": "baPWV (right)",
+      "ja": "baPWV(右)",
       "abbr": "baPWV-R",
+      "ja_abbr": "baPWV",
       "unit": "cm/s",
       "decimals": 0,
       "reference": [
@@ -5721,7 +6321,9 @@
       "key": "abi_l",
       "zh": "左侧踝臂指数",
       "en": "ABI (left)",
+      "ja": "ABI(左)",
       "abbr": "ABI-L",
+      "ja_abbr": "ABI",
       "unit": "",
       "decimals": 2,
       "reference": [
@@ -5754,7 +6356,9 @@
       "key": "abi_r",
       "zh": "右侧踝臂指数",
       "en": "ABI (right)",
+      "ja": "ABI(右)",
       "abbr": "ABI-R",
+      "ja_abbr": "ABI",
       "unit": "",
       "decimals": 2,
       "reference": [
@@ -5787,7 +6391,9 @@
       "key": "body_fat",
       "zh": "体脂率",
       "en": "Body fat percentage",
+      "ja": "体脂肪率",
       "abbr": "PBF",
+      "ja_abbr": null,
       "unit": "%",
       "decimals": 1,
       "reference": [
@@ -5827,7 +6433,9 @@
       "key": "fat_mass",
       "zh": "脂肪量",
       "en": "Body fat mass",
+      "ja": "体脂肪量",
       "abbr": "FM",
+      "ja_abbr": null,
       "unit": "kg",
       "decimals": 1,
       "reference": null,
@@ -5857,7 +6465,9 @@
       "key": "visceral_fat",
       "zh": "内脏脂肪等级",
       "en": "Visceral fat level",
+      "ja": "内臓脂肪レベル",
       "abbr": "VFL",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -5889,7 +6499,9 @@
       "key": "muscle_mass",
       "zh": "骨骼肌量",
       "en": "Skeletal muscle mass",
+      "ja": "骨格筋量",
       "abbr": "SMM",
+      "ja_abbr": null,
       "unit": "kg",
       "decimals": 1,
       "reference": [
@@ -5928,7 +6540,9 @@
       "key": "bmr",
       "zh": "基础代谢率",
       "en": "Basal metabolic rate",
+      "ja": "基礎代謝量",
       "abbr": "BMR",
+      "ja_abbr": null,
       "unit": "kcal/d",
       "decimals": 0,
       "reference": [
@@ -5967,7 +6581,9 @@
       "key": "lvef",
       "zh": "左室射血分数",
       "en": "LV ejection fraction",
+      "ja": "左室駆出率",
       "abbr": "LVEF",
+      "ja_abbr": null,
       "unit": "%",
       "decimals": 0,
       "reference": [
@@ -6000,7 +6616,9 @@
       "key": "lvedd",
       "zh": "左室舒张末期内径",
       "en": "LV end-diastolic diameter",
+      "ja": "左室拡張末期径",
       "abbr": "LVEDd",
+      "ja_abbr": null,
       "unit": "mm",
       "decimals": 0,
       "reference": [
@@ -6039,7 +6657,9 @@
       "key": "ivs",
       "zh": "室间隔厚度",
       "en": "Interventricular septum",
+      "ja": "心室中隔厚",
       "abbr": "IVS",
+      "ja_abbr": null,
       "unit": "mm",
       "decimals": 1,
       "reference": [
@@ -6072,7 +6692,9 @@
       "key": "la",
       "zh": "左房内径",
       "en": "Left atrium diameter",
+      "ja": "左房径",
       "abbr": "LA",
+      "ja_abbr": null,
       "unit": "mm",
       "decimals": 0,
       "reference": [
@@ -6104,7 +6726,9 @@
       "key": "ea",
       "zh": "二尖瓣E/A比值",
       "en": "Mitral E/A ratio",
+      "ja": "E/A比",
       "abbr": "E/A",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 2,
       "reference": [
@@ -6136,7 +6760,9 @@
       "key": "hpv16",
       "zh": "HPV16型",
       "en": "HPV type 16",
+      "ja": "HPV16型",
       "abbr": "HPV16",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -6173,7 +6799,9 @@
       "key": "hpv18",
       "zh": "HPV18型",
       "en": "HPV type 18",
+      "ja": "HPV18型",
       "abbr": "HPV18",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -6209,7 +6837,9 @@
       "key": "hpv_other",
       "zh": "其他12型高危HPV",
       "en": "Other high-risk HPV (12 types)",
+      "ja": "その他ハイリスクHPV(12種)",
       "abbr": "Other HR HPV",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [
@@ -6246,7 +6876,9 @@
       "key": "tct",
       "zh": "液基薄层细胞学检查",
       "en": "Liquid-based cytology (TCT)",
+      "ja": "子宮頸部細胞診(LBC)",
       "abbr": "TCT",
+      "ja_abbr": null,
       "unit": "",
       "decimals": 0,
       "reference": [

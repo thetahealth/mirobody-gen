@@ -355,6 +355,34 @@ JA_UNITS: dict[str, tuple[str, float, int]] = {
     "lpa": ("mg/dL", 0.1, 1), "pa": ("mg/dL", 0.1, 1), "fib": ("mg/dL", 100, 0), "ddimer": ("μg/mL", 1, 2),
 }
 
+#: The reference interval a Japanese report prints, in the unit it prints the value in (`ja_unit`, else the
+#: catalogue unit), shaped like `reference`. Most Japanese laboratories print the JCCLS shared reference
+#: intervals (共用基準範囲, 2014; ALP and LD by the IFCC methods adopted in 2020) rather than a converted
+#: Chinese interval: WBC 3300-8600 /μL, not 3500-9500. ESR, outside JCCLS, takes the Westergren intervals
+#: Japanese reports print. Cholinesterase is left out on purpose: JCCLS's 240-486 U/L is a different method
+#: from the catalogue's, so its values would not fit the interval.
+JA_REFERENCE: dict[str, tuple] = {
+    "wbc": ("range", 3300, 8600), "rbc": ("range_sex", (435, 555), (386, 492)),
+    "hgb": ("range_sex", (13.7, 16.8), (11.6, 14.8)), "hct": ("range_sex", (40.7, 50.1), (35.1, 44.4)),
+    "mcv": ("range", 83.6, 98.2), "mch": ("range", 27.5, 33.2), "mchc": ("range", 31.7, 35.3),
+    "plt": ("range", 15.8, 34.8),
+    "tp": ("range", 6.6, 8.1), "alb": ("range", 4.1, 5.1), "ag_ratio": ("range", 1.32, 2.23),
+    "urea": ("range", 8.0, 20.0), "crea": ("range_sex", (0.65, 1.07), (0.46, 0.79)),
+    "ua": ("range_sex", (3.7, 7.8), (2.6, 5.5)),
+    "na": ("range", 138, 145), "k": ("range", 3.6, 4.8), "cl": ("range", 101, 108),
+    "ca": ("range", 8.8, 10.1), "phos": ("range", 2.7, 4.6), "serum_iron": ("range", 40, 188),
+    "glu": ("range", 73, 109), "hba1c": ("range", 4.9, 6.0),
+    "chol": ("range", 142, 248), "tg": ("range_sex", (40, 234), (30, 117)),
+    "hdl": ("range_sex", (38, 90), (48, 103)), "ldl": ("range", 65, 163),
+    "ast": ("range", 13, 30), "alt": ("range_sex", (10, 42), (7, 23)), "ldh": ("range", 124, 222),
+    "alp": ("range", 38, 113), "ggt": ("range_sex", (13, 64), (9, 32)), "ck": ("range_sex", (59, 248), (41, 153)),
+    "amy": ("range", 44, 132), "tbil": ("range", 0.4, 1.5),
+    "crp": ("range", 0.0, 0.14), "hscrp": ("range", 0.0, 0.14),
+    "igg": ("range", 861, 1747), "iga": ("range", 93, 393), "igm": ("range_sex", (33, 183), (50, 269)),
+    "c3": ("range", 73, 138), "c4": ("range", 11, 31),
+    "esr": ("range_sex", (2, 10), (3, 15)),
+}
+
 #: The indicator catalogue.
 #:
 #: Each entry = (key, Chinese name, English name, abbreviation, unit, decimal places,
@@ -1093,8 +1121,9 @@ def main() -> None:
         resolve = None
 
     keys = {item["key"] for item in INDICATORS}
-    if stale := (set(JAPANESE) | set(JA_UNITS)) - keys:
-        raise SystemExit(f"JAPANESE or JA_UNITS name indicators the catalogue does not have: {sorted(stale)}")
+    if stale := (set(JAPANESE) | set(JA_UNITS) | set(JA_REFERENCE)) - keys:
+        raise SystemExit(f"JAPANESE, JA_UNITS or JA_REFERENCE name indicators the catalogue does not have: "
+                         f"{sorted(stale)}")
     resolved = unresolved = 0
     for item in INDICATORS:
         observed, ok = resolve_loinc(resolve, item["zh"]) if resolve else (None, False)
@@ -1105,6 +1134,8 @@ def main() -> None:
         if japanese := JA_UNITS.get(item["key"]) or CONVENTIONAL.get(item["key"]):
             unit, factor, decimals = japanese[:3]
             item["ja_unit"] = {"unit": unit, "factor": factor, "decimals": decimals}
+        if item["key"] in JA_REFERENCE:
+            item["ja_reference"] = JA_REFERENCE[item["key"]]
         item["mirobody_loinc"] = observed
         item["expect_resolvable"] = ok
         resolved += ok
@@ -1140,8 +1171,9 @@ def main() -> None:
             "_source": "public-standard",
             "_note": (
                 "Reference intervals from WS/T 404.1-.8, WS/T 405 and standard clinical ranges; "
-                "`ja`, `ja_abbr` and `ja_unit` are what a Japanese report prints (hand-written laboratory "
-                "vocabulary and unit conversions; the reading stays SI); "
+                "`ja`, `ja_abbr`, `ja_unit` and `ja_reference` are what a Japanese report prints (hand-written "
+                "laboratory vocabulary, unit conversions and the JCCLS shared reference intervals; the reading "
+                "stays SI); "
                 "biological variation (CVI/CVG) from the Westgard/EFLM databases; `loinc` chosen from "
                 "the LOINC 2.83 table by component, unit-implied property and specimen, and checked "
                 "against it. `mirobody_loinc` and `expect_resolvable` record what mirobody.engine.resolve "

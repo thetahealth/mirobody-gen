@@ -1,6 +1,6 @@
 {
  "_source": "hand-authored",
- "_note": "渲染器印在纸上的固定文字的唯一来源：套餐标题、报告标题、受检者字段标签、免责声明、页脚、横幅、水印。全部手写，都是检验单上通用的公开表述。放在 spec 而不是代码里，是为了让每一句印上纸的固定文字都能被审、都过隐私闸门的回放检测；它们同时被声明为公共词汇，回放检测在这些词条内部的窗口上豁免。 2026-09-29 补：panel_titles 覆盖扩充后的全部套餐组；column_sets_extra / column_roles_extra 是美式化验单（正常值/异常值分列、实验室代码列）的列头写法，取自两家大型商业实验室的公开样例报告说明页。 2026-12-03 补：各键下的 ja 与 column_headers_ja / column_sets_extra(ja) / date_labels_ja / date_formats_ja / signature_roles_ja 是日文化验单的固定文字与版式，手写，取日本临床检验报告的通用表述；日文没有参考语料可测，权重为手写假设。",
+ "_note": "渲染器印在纸上的固定文字的唯一来源：套餐标题、报告标题、受检者字段标签、免责声明、页脚、横幅、水印。全部手写，都是检验单上通用的公开表述。放在 spec 而不是代码里，是为了让每一句印上纸的固定文字都能被审、都过隐私闸门的回放检测；它们同时被声明为公共词汇，回放检测在这些词条内部的窗口上豁免。 2026-09-29 补：panel_titles 覆盖扩充后的全部套餐组；column_sets_extra / column_roles_extra 是美式化验单（正常值/异常值分列、实验室代码列）的列头写法，取自两家大型商业实验室的公开样例报告说明页。 2026-12-03 补：各键下的 ja 与 column_headers_ja / column_sets_extra(ja) / date_labels_ja / date_formats_ja / signature_roles_ja 是日文化验单的固定文字与版式，手写，取日本临床检验报告的通用表述；日文没有参考语料可测，权重为手写假设。 同日补：specimen_panels / specimen_words 让检体名跟随套餐（血常规为全血、凝血为血浆、尿微量白蛋白为尿），抽到不相符的词时换成该类第一个词；date_formats_ja 只收日文化验单常见的日期写法。",
  "_provenance": {
   "author": "hand-authored in this repository",
   "script": null
@@ -33,6 +33,7 @@
   "sex_short",
   "sex_words",
   "signature_roles_ja",
+  "specimen_words",
   "specimens",
   "stamps",
   "subject_labels",
@@ -283,6 +284,112 @@
    "全血",
    "血漿"
   ]
+ },
+ "specimen_panels": {
+  "_default": "serum",
+  "urinalysis": "urine",
+  "cbc": "whole_blood",
+  "blood_type": "whole_blood",
+  "coagulation_full": "plasma",
+  "glucose_full": "blood",
+  "renal_early": "urine",
+  "stool": "stool",
+  "cervical": "cervical",
+  "vitals": null,
+  "body_composition": null,
+  "ecg": null,
+  "spirometry": null,
+  "arterial": null,
+  "echo": null
+ },
+ "specimen_words": {
+  "serum": {
+   "zh": [
+    "血清",
+    "静脉血"
+   ],
+   "en": [
+    "Serum"
+   ],
+   "ja": [
+    "血清",
+    "血漿"
+   ]
+  },
+  "whole_blood": {
+   "zh": [
+    "全血",
+    "静脉血"
+   ],
+   "en": [
+    "Whole blood"
+   ],
+   "ja": [
+    "全血"
+   ]
+  },
+  "plasma": {
+   "zh": [
+    "血浆"
+   ],
+   "en": [
+    "Plasma"
+   ],
+   "ja": [
+    "血漿"
+   ]
+  },
+  "blood": {
+   "zh": [
+    "血清",
+    "全血",
+    "静脉血",
+    "血浆"
+   ],
+   "en": [
+    "Serum",
+    "Plasma",
+    "Whole blood"
+   ],
+   "ja": [
+    "血清",
+    "全血",
+    "血漿"
+   ]
+  },
+  "urine": {
+   "zh": [
+    "尿液"
+   ],
+   "en": [
+    "Urine"
+   ],
+   "ja": [
+    "尿"
+   ]
+  },
+  "stool": {
+   "zh": [
+    "粪便"
+   ],
+   "en": [
+    "Stool"
+   ],
+   "ja": [
+    "便"
+   ]
+  },
+  "cervical": {
+   "zh": [
+    "宫颈脱落细胞"
+   ],
+   "en": [
+    "Cervical cells"
+   ],
+   "ja": [
+    "子宮頸部細胞"
+   ]
+  }
  },
  "departments": {
   "zh": [
@@ -817,11 +924,23 @@
  "date_formats_ja": [
   {
    "value": "{era}年M月D日",
-   "documents": 40
+   "documents": 30
   },
   {
    "value": "{era_r}.MM.DD",
-   "documents": 20
+   "documents": 15
+  },
+  {
+   "value": "YYYY/MM/DD",
+   "documents": 30
+  },
+  {
+   "value": "YYYY/MM/DD HH:mm",
+   "documents": 15
+  },
+  {
+   "value": "YYYY年M月D日",
+   "documents": 10
   }
  ],
  "signature_roles_ja": [

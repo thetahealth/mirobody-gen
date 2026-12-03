@@ -255,7 +255,7 @@ def _fmt(x: float, decimals: int) -> str:
 def print_range(key: str, sex: str, f: Family, multiline: bool = False,
                 conventional: dict | None = None) -> tuple[str, list[str]]:
     """(the segment that applies to this subject, the whole cell's original text as an alternative),
-    in the conventional unit when one is given."""
+    in the conventional unit when one is given, and the laboratory's own interval when it has one."""
     item = spec.indicators()[key]
     ref = item["reference"]
     if not ref:
@@ -264,7 +264,10 @@ def print_range(key: str, sex: str, f: Family, multiline: bool = False,
     if kind == "qualitative":
         return localized(str(ref[1]), f), []
     lo, hi = spec.reference_bounds(key, sex)
-    if conventional:
+    if own := surface.lab_reference(item, f):
+        ref, kind, (lo, hi) = own, own[0], spec.bounds(own, sex)
+        dec = conventional["decimals"] if conventional else dec
+    elif conventional:
         scale, dec = conventional["factor"], conventional["decimals"]
 
         def conv(b):
@@ -286,15 +289,26 @@ def print_range(key: str, sex: str, f: Family, multiline: bool = False,
     return f.reference_dialect.format(lo=_fmt(lo, dec), hi=_fmt(hi, dec)), []
 
 
-def converted(reading: Reading, sex: str, conventional: dict) -> tuple[str, str]:
-    """(printed value, printed status) in the conventional unit. The laboratory flags in its own unit:
-    the rounded value against the rounded bounds. Only the printed truth takes these; the reading
-    keeps its SI value, code and status."""
-    scale, dec = conventional["factor"], conventional["decimals"]
-    value = round(reading.canonical_value * scale, dec)
-    lo, hi = (None if b is None else round(b * scale, dec) for b in spec.reference_bounds(reading.key, sex))
+def converted(reading: Reading, sex: str, f: Family, conventional: dict | None) -> tuple[str, str]:
+    """(printed value, printed status) as the laboratory prints them: in its unit (`conventional`, None
+    for the catalogue's) and flagged against the interval `print_range` prints, its own or the catalogue's
+    converted. The laboratory flags the rounded value against the rounded bounds. Only the printed truth
+    takes these; the reading keeps its SI value, code and status."""
+    own = surface.lab_reference(spec.indicators()[reading.key], f)
+    if reading.canonical_value is None or not (conventional or own):
+        return reading.value, reading.status
+    if conventional:
+        scale, dec = conventional["factor"], conventional["decimals"]
+        value = round(reading.canonical_value * scale, dec)
+        printed = _fmt(value, dec)
+    else:
+        value, printed = float(reading.value), reading.value
+    if own:
+        lo, hi = spec.bounds(own, sex)
+    else:                                       # the catalogue's interval, converted as the value is
+        lo, hi = (None if b is None else round(b * scale, dec) for b in spec.reference_bounds(reading.key, sex))
     status = "high" if hi is not None and value > hi else "low" if lo is not None and value < lo else "normal"
-    return _fmt(value, dec), status
+    return printed, status
 
 
 def print_flag(status: str, f: Family) -> str:
@@ -357,8 +371,17 @@ def print_dates(rng: random.Random, f: Family, collected: date) -> list[dict]:
 
 
 # ── Subject fields ──
+def specimen_kind(groups: list[str]) -> str | None:
+    """What a slip's specimen is, from its first panel that takes one: whole blood for a blood count,
+    plasma for coagulation, serum by default; None when none of its panels does (vitals, ECG)."""
+    panels = _t()["specimen_panels"]
+    return next((kind for g in groups if (kind := panels.get(g, panels["_default"]))), None)
+
+
 def subject_fields(rng: random.Random, person: Person, f: Family, collected: date,
-                   department: str, specimen: str) -> list[tuple[str, str]]:
+                   department: str, specimen: str, kind: str | None = "blood") -> list[tuple[str, str]]:
+    """The subject block. `specimen` prints as given, else one is drawn and, when it does not fit the
+    slip's specimen `kind` (whole blood on a chemistry panel), replaced by that kind's word."""
     sticky = random.Random(f"patient:{person.person_id}")
     lang = f.lang_group
     t, labels = _t(), _t()["subject_labels"][lang]
@@ -374,14 +397,17 @@ def subject_fields(rng: random.Random, person: Person, f: Family, collected: dat
     pid = synthid.make(random.Random(f"pid:{f.family_id}:{person.person_id}"), 10)
     lab_no = synthid.make(rng, 9)
     specimen = specimen or rng.choice(t["specimens"][lang])
+    fits = t["specimen_words"][kind][lang] if kind else [""]
+    specimen = specimen if specimen in fits else fits[0]
     fields = [(labels["name"], name), (labels["sex"], sex), (labels["age"], age),
               (rng.choice(labels["pid"]), pid), (labels["lab_no"], lab_no)]
     if "department" in labels:
         fields.append((labels["department"], department))
     fields += [(labels["specimen"], specimen), (labels["doctor"], doctor)]
     keep = rng.randint(5, len(fields))
-    # An unknown department ("" in clinical mode) leaves its field off without changing the draw.
-    return [x for x in fields[:keep] if x != (labels.get("department"), "")]
+    # An unknown department ("" in clinical mode), or a specimen on a slip that takes none, leaves its
+    # field off without changing the draw.
+    return [x for x in fields[:keep] if x[1]]
 
 
 # ── File splitting ──
@@ -434,7 +460,9 @@ def build_doc(rng: random.Random, doc_id: str, person: Person, encounter: Encoun
 
         department = clinical_departments.printed(encounter, lang)
     doc = Doc(doc_id=doc_id, person_id=person.person_id, family=f, title=title,
-              subject=subject_fields(rng, person, f, encounter.exam_date, department, specimen),
+              # A checkup book spans every panel: any blood specimen it draws will do.
+              subject=subject_fields(rng, person, f, encounter.exam_date, department, specimen,
+                                     "blood" if book else specimen_kind(groups)),
               dates=print_dates(rng, f, encounter.exam_date), tables=[], banner=banner)
     # Non-results are explanatory text, never fabricated numeric/normal cells.
     for missing in encounter.missing_results:
@@ -475,7 +503,7 @@ def build_doc(rng: random.Random, doc_id: str, person: Person, encounter: Encoun
             conv = conventional(reading) if reading.canonical_value is not None else None
             unit = print_unit(conv["unit"] if conv else reading.unit, f)
             range_text, alts = print_range(reading.key, person.sex, f, conventional=conv)
-            value, status = converted(reading, person.sex, conv) if conv else (reading.value, reading.status)
+            value, status = converted(reading, person.sex, f, conv)
             value = print_value(value, f)
             if conv:
                 surface_hazards = surface_hazards + [spec.surface()["unit_system"]["hazard"]]

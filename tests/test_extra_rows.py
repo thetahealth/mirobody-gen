@@ -79,6 +79,31 @@ def test_a_printing_explains_one_copy_and_a_third_copy_is_the_extractors():
     assert report["extra_rows_explained"]["summary_duplicate"] == 1
 
 
+def _with_previous_column():
+    """One printed row holding the current haemoglobin (scored) and the previous one (not scored), as a layout
+    with a previous-result column prints it."""
+    return {"file": "files/slip.pdf", "kind": "lab_slip", "hazards": [], "dates": [], "distractors": [],
+            "blocks": [], "summary": [], "printed_rows": [_row("Hemoglobin", "135")],
+            "readings": [_reading(0, value=135.0), _reading(0, role="previous", value=128.0)]}
+
+
+def test_a_copy_of_the_current_value_is_not_explained_by_the_previous_column():
+    def extra(*preds):
+        report = semantic.score([_with_previous_column()], [{"file": "files/slip.pdf", "readings": list(preds)}])
+        doc = report["per_document"]["files/slip.pdf"]
+        return doc["explained_prediction_ids"], doc["unexplained_prediction_ids"]
+
+    current = pred("current", "Hemoglobin", 135.0)
+    assert extra(current, pred("copy", "Hemoglobin", 135.0)) == ({}, ["copy"])
+    assert extra(current, pred("previous", "Hemoglobin", 128.0)) == ({"unscored_reading": ["previous"]}, [])
+    labelled = {**pred("labelled", "Hemoglobin"), "role": "previous"}
+    assert extra(current, labelled, pred("unlabelled", "Hemoglobin")) == \
+        ({"unscored_reading": ["labelled"]}, ["unlabelled"])
+    # one previous value explains one copy of it
+    assert extra(current, pred("p1", "Hemoglobin", 128.0), pred("p2", "Hemoglobin", 128.0)) == \
+        ({"unscored_reading": ["p1"]}, ["p2"])
+
+
 def test_a_latin_name_is_mentioned_only_between_word_boundaries():
     assert extra_rows.mentions("ALT(GPT) 56 U/L↑, AST 40 U/L", "ALT")
     assert extra_rows.mentions("Hepatitis B surface antigen Positive", "Hepatitis B surface antigen (HBsAg)")

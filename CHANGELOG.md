@@ -24,7 +24,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
   report now gives, per file and summed, `extra_rows_total`, `extra_rows_explained` by source
   (`unscored_reading`, `findings`, `summary_duplicate`, `judgement`, `summary`) and
   `extra_rows_unexplained`, with the prediction IDs behind each (`harness/extra_rows.py`, read from the
-  manifest's `distractors`, `blocks` and `summary`). Each printing explains one copy; a third copy, a planted
+  manifest's `readings`, `printed_rows`, `blocks`, `distractors` and `summary`). Each printing explains one
+  copy; a third copy, a second copy of a current value on a row that also prints the previous one, a planted
   look-alike and a value read from an unreadable row stay unexplained. Precision and recall are unchanged.
   To tell: `extra_rows_unexplained` in the `mirobody-gen score-semantic --json` report; see
   `docs/SEMANTIC_SCORING.md`.

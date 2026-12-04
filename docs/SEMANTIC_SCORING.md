@@ -76,7 +76,8 @@ The report includes:
 
 An extra prediction is not always the extractor's error: a check-up book restates its results, and the
 `value.duplicated_in_summary` hazard repeats table rows in a summary paragraph. `harness/extra_rows.py`
-charges each extra prediction to the first printing in the manifest record that names it, in this order:
+charges each extra prediction to the first printing in the manifest record (`readings[]` and
+`printed_rows[]`, `blocks[]`, `distractors[]`, `summary[]`) that names it, in this order:
 
 | Source | What the page prints |
 | --- | --- |
@@ -88,7 +89,10 @@ charges each extra prediction to the first printing in the manifest record that 
 
 Each printing explains one prediction, and a summary line one prediction per name it mentions, so a third
 copy of a reading printed twice stays unexplained. Names are compared as for matching; a Latin name must
-stand between word boundaries (`Hb` is not mentioned in `HbA1c`); values do not decide. A planted
+stand between word boundaries (`Hb` is not mentioned in `HbA1c`); values do not decide, except on a row
+that prints a previous result beside the scored one: there a prediction reads the value its own is nearest
+to (or, without a value, the reading its `role` names), so a second copy of the current value stays
+unexplained. A planted
 look-alike printed once (`subject_field`, `meta_row`, `flag_row`) explains nothing, and neither does a row
 printed unreadable: storing either is the error those hazards test. `extra_rows_unexplained` is
 `extra_rows_total` minus every explained count, the number an issue against an extractor can cite.

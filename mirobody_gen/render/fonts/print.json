@@ -1,0 +1,27 @@
+{
+ "_note": "Printed faces by language: subsets of open-licensed upstream fonts. Regenerate with scripts/build_print_fonts.py --fonts DIR. Each subset is a Modified Version: renamed, copyright and licence records kept, licence text alongside. A language without an entry prints in PyMuPDF's built-in Droid Sans Fallback.",
+ "source": "https://github.com/google/fonts",
+ "fonts": {
+  "ja-sans": {
+   "family": "Noto Sans JP",
+   "script": "ja",
+   "style": "gothic (sans-serif), weight 400",
+   "license": "OFL-1.1",
+   "path": "ofl/notosansjp/NotoSansJP[wght].ttf",
+   "license_path": "ofl/notosansjp/OFL.txt",
+   "git_blob": "cdd8f083c1f5928ff3361f8cda4d3fc9462cbe89",
+   "upstream_sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f",
+   "upstream_bytes": 9589900,
+   "file": "print-ja-sans.ttf",
+   "sha256": "7c8988c31c312f23dbcdd9dc7eae980b5e701c24e8b1319d08af4b6b4b25157e",
+   "bytes": 192484,
+   "license_file": "LICENSE-ja-sans.txt",
+   "renamed_to": "MG Print JA SANS",
+   "instance": {
+    "wght": 400
+   },
+   "coverage": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ ¢£§¨¬°±²´¶×÷ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρστυφχψωЁАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюяё‐–—―‖‘’“”†‡‥…‰′″※℃ÅⅠⅡ←↑→↓⇒⇔∀∂∃∇∈∋−√∝∞∠∧∨∩∪∫∬∴∵∽≠≡≤≥≦≧≪≫⊂⊃⊆⊇⊥⌒─━│┃┌┏┐┓└┗┘┛├┝┠┣┤┥┨┫┬┯┰┳┴┷┸┻┼┿╂╋■□▲△▼▽◆◇○◎●◯★☆♀♂♪♭♯　、。〃々〆〇〈〉《》「」『』【】〒〓〔〕〜ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをん゛゜ゝゞァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶ・ーヽヾ一万上下不中久之乏也乳井亜亮今他付仝代令伊位低佐体依便修値健備優元充免児全内再凝凪出分判別刷刺前剛力加努動化医千単博印厚原反収取受口右号合吉名吸告呼和咲器回因囲図固圧坂均型基報場塩外大太央女好子定実室宮害容対尋小尿山岡島崎川左市布常幅平年床度康式弱張当彩影径後循微心必応念性恵悠患感成房所抗担拍拓拡指採接控推提数斎斗施日早明時晶智書月有朔期木未末本村来松板林果柊査栞格森検椿楓樹橋機歳比氏民気水汁汐池沈泌法洋活浩液清済渡渣温測湊準溶漿潜澪激濃炎無燈特状率球理環田由甲男略番異疫病症瘍療癌白的目直真石硝硬碧確礎神科秒種積空窒立筋算管範糖素紬細組経結総縮織缺美翔考者肝肪肺胆胎胞能脂脈脱腎腫腹腺膵臓臨舞般茜荷菌菜萩葉葵蒼蓮藤蛋血衣裕補要見解計討記診試認誠謝谷象負貧質赤超足身軸輔辺近速逸遊達遠郎部酵酸重量鈴鉄長間阿降限院陰陽隆隔障雄離雫電霞青響項頸頼類食飽香駆験骨高齢！＃＄％＆（）＊＋，．／０１２３４５６７８９：；＜＝＞？＠ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ［＼］＾＿｀ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ｛｜｝～￣￥",
+   "not_in_upstream": "⁹₂≒严"
+  }
+ }
+}

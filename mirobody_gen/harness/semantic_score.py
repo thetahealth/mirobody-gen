@@ -18,6 +18,7 @@ import pathlib
 import re
 from datetime import date
 
+from . import extra_rows
 from .score import hungarian, name_similarity, relaxed
 
 VERSION = "observable-semantics-v1"
@@ -265,6 +266,8 @@ def score(records: list[dict], prediction_documents: list[dict]) -> dict:
     total = collections.Counter(truth=0, predicted=0, matched=0, all_applicable_fields=0)
     field_total = {field: collections.Counter(eligible=0, matched_eligible=0, correct=0) for field in FIELDS}
     skipped, masked, per_document = collections.Counter(), collections.Counter(), {}
+    extra_total = collections.Counter(total=0, unexplained=0)
+    explained_total = collections.Counter(dict.fromkeys(extra_rows.SOURCES, 0))
     for record in records:
         filename = record["file"]
         refs, skipped_here, masked_here = _truth(record)
@@ -287,13 +290,17 @@ def score(records: list[dict], prediction_documents: list[dict]) -> dict:
             counts["all_applicable_fields"] += all(correct.values())
             details.append({"truth_index": ref["truth_index"], "prediction_id": pred["id"], "correct": correct})
         matched_ref, matched_pred = {i for i, _ in pairs}, {j for _, j in pairs}
+        extra = [p for j, p in enumerate(preds) if j not in matched_pred]
+        rows = extra_rows.classify(record, extra, {ref["truth_index"] for ref in refs})
         doc = _summary(counts, fields)
         doc.update({"matches": details, "missing_truth_indices": [r["truth_index"] for i, r in enumerate(refs)
                                                                   if i not in matched_ref],
-                    "extra_prediction_ids": [p["id"] for j, p in enumerate(preds) if j not in matched_pred],
+                    "extra_prediction_ids": [p["id"] for p in extra], **rows,
                     "ambiguous_truth_groups": _ambiguous_groups(refs),
                     "unscored_readings": dict(skipped_here), "unscored_fields": dict(masked_here)})
         per_document[filename] = doc
+        extra_total.update(total=rows["extra_rows_total"], unexplained=rows["extra_rows_unexplained"])
+        explained_total.update(rows["extra_rows_explained"])
         total.update(counts)
         skipped.update(skipped_here)
         masked.update(masked_here)
@@ -301,6 +308,8 @@ def score(records: list[dict], prediction_documents: list[dict]) -> dict:
             field_total[field].update(fields[field])
     return {"schema_version": VERSION, "status": "valid_submission", "documents": len(records),
             **_summary(total, field_total), "unscored_readings": dict(skipped), "unscored_fields": dict(masked),
+            "extra_rows_total": extra_total["total"], "extra_rows_explained": dict(explained_total),
+            "extra_rows_unexplained": extra_total["unexplained"],
             "ambiguous_truth_groups": sum(len(doc["ambiguous_truth_groups"]) for doc in per_document.values()),
             "per_document": per_document}
 

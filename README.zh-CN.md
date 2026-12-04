@@ -90,7 +90,7 @@ pip install -e ".[render]"    # PDF、表格、图像档
 pip install -e ".[dev]"       # + pytest, ruff
 ```
 
-渲染使用 PyMuPDF 自带字体，同种子输出跨机器字节一致。手写页（见下）使用 `mirobody_gen/render/fonts/` 里随包的手写字体与 Pillow 的 FreeType：同一 Pillow 构建下跨机器字节一致，真值在任何机器上都一致。第三方有个同名占位包 `fitz` 会抢占 PyMuPDF 的导入名：
+渲染使用 PyMuPDF 自带字体（日文化验单用 `mirobody_gen/render/fonts/` 里随包的 Noto Sans JP 子集），同种子输出跨机器字节一致。手写页（见下）使用 `mirobody_gen/render/fonts/` 里随包的手写字体与 Pillow 的 FreeType：同一 Pillow 构建下跨机器字节一致，真值在任何机器上都一致。第三方有个同名占位包 `fitz` 会抢占 PyMuPDF 的导入名：
 如果 `import fitz` 解析到的不是 PyMuPDF，先 `pip uninstall fitz`——真包叫 `pymupdf`。
 
 ## 快速开始

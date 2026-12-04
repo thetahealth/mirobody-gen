@@ -68,6 +68,30 @@ The report includes:
   reduce precision; missing readings reduce recall.
 - Per-file assignments, ambiguous identity groups, missing truth indices, extra prediction IDs, and counts
   explaining every excluded reading and masked field.
+- `extra_rows_total`, `extra_rows_explained` (by source) and `extra_rows_unexplained`, per file and summed
+  over the submission, with the prediction IDs behind each (`explained_prediction_ids`,
+  `unexplained_prediction_ids`). They sit beside precision and do not change it.
+
+### Extra rows the corpus prints twice
+
+An extra prediction is not always the extractor's error: a check-up book restates its results, and the
+`value.duplicated_in_summary` hazard repeats table rows in a summary paragraph. `harness/extra_rows.py`
+charges each extra prediction to the first printing in the manifest record that names it, in this order:
+
+| Source | What the page prints |
+| --- | --- |
+| `unscored_reading` | a readable printed row of a reading outside the scored set (a qualitative or previous result) |
+| `findings` | an item of a findings section (`blocks[]`, kinds `kv` and `narrative`), by label, section title, or a name in its text |
+| `summary_duplicate` | a line of a planted summary paragraph (`distractors[]`, kind `summary_duplicate`) |
+| `judgement` | a judgement grade line (`summary[]`, kind `grade`) |
+| `summary` | a conclusion, advice or critical-result line (the other `summary[]` kinds) |
+
+Each printing explains one prediction, and a summary line one prediction per name it mentions, so a third
+copy of a reading printed twice stays unexplained. Names are compared as for matching; a Latin name must
+stand between word boundaries (`Hb` is not mentioned in `HbA1c`); values do not decide. A planted
+look-alike printed once (`subject_field`, `meta_row`, `flag_row`) explains nothing, and neither does a row
+printed unreadable: storing either is the error those hazards test. `extra_rows_unexplained` is
+`extra_rows_total` minus every explained count, the number an issue against an extractor can cite.
 
 No eligible observations produce `null` metrics, not a perfect score. The report
 status `valid_submission` refers only to input validity, not quality or passing

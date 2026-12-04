@@ -109,8 +109,8 @@ pip install -e ".[render]"    # PDFs, spreadsheets, image tiers
 pip install -e ".[dev]"       # + pytest, ruff
 ```
 
-Rendering uses the font bundled with PyMuPDF, so output is byte-identical across machines for the
-same seed. Handwritten pages (below) use the handwriting fonts bundled in `mirobody_gen/render/fonts/`
+Rendering uses the font bundled with PyMuPDF, and for Japanese slips a Noto Sans JP subset bundled in
+`mirobody_gen/render/fonts/`, so output is byte-identical across machines for the same seed. Handwritten pages (below) use the handwriting fonts bundled in `mirobody_gen/render/fonts/`
 and Pillow's FreeType; they are byte-identical across machines with the same Pillow build, and their
 truth is identical everywhere. A badly-named third-party `fitz` package shadows PyMuPDF's import; if `import fitz`
 resolves to anything but PyMuPDF, uninstall the impostor (`pip uninstall fitz`) — the real one is

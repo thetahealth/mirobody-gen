@@ -203,7 +203,11 @@ def reference_bounds(key: str, sex: str) -> tuple[float | None, float | None]:
     checks those flags against it too. Both sides reading from here is fine — it's a fact of the
     spec, not either side's own algorithm.
     """
-    ref = indicators()[key]["reference"]
+    return bounds(indicators()[key]["reference"], sex)
+
+
+def bounds(ref: list | None, sex: str) -> tuple[float | None, float | None]:
+    """(lower bound, upper bound) of a reference shaped like a catalogue `reference`."""
     if not ref:
         return None, None
     kind = ref[0]

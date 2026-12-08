@@ -147,8 +147,7 @@ _FLAG_PAIRS = {
 }
 _DATE_OK = {"zh-Hans": lambda v: "DD/MM" not in v and "MM/DD" not in v,
             "zh-Hant": lambda v: "DD/MM" not in v and "MM/DD" not in v,
-            "en": lambda v: "年" not in v,
-            "ja": lambda v: "DD/MM" not in v and "MM/DD" not in v}
+            "en": lambda v: "年" not in v}
 
 
 _DATE_WORD = re.compile(r"日期|时间|時間|Date|Time|Collected|Reported|Printed|Received")
@@ -191,10 +190,12 @@ def date_label_pool(language: str) -> list[dict]:
 
 def _date_formats(language: str) -> list[dict]:
     """The date patterns a layout in `language` may print: the measured ones a reader of that language
-    reads unambiguously, and for Japanese also era dates (令和6年5月12日, R6.05.12)."""
-    out = [x for x in spec.layout()["date_formats"] if _DATE_OK[language](x["value"])
-           and x["value"].startswith(("Y", "D", "M")) and "HH:MM" not in x["value"]]
-    return out + spec.templates()["date_formats_ja"] if language == "ja" else out
+    reads unambiguously; for Japanese, whose reports the measured (Chinese) patterns do not describe, the
+    hand-written ones, era dates among them (令和6年5月12日, R6.05.12)."""
+    if language == "ja":
+        return spec.templates()["date_formats_ja"]
+    return [x for x in spec.layout()["date_formats"] if _DATE_OK[language](x["value"])
+            and x["value"].startswith(("Y", "D", "M")) and "HH:MM" not in x["value"]]
 
 
 def _unit_at_weights() -> dict[str, float]:
@@ -278,8 +279,9 @@ def sample_family(rng: random.Random, family_id: str, institution: dict,
 
     unit_weights = _unit_at_weights()
     unit_at = "column" if "unit" in columns else rng.choices(list(unit_weights), weights=list(unit_weights.values()))[0]
+    # A Japanese report never glues H or L to the value (`38L`): it gives the flag its own column or space.
     flag_at = "column" if "flag" in columns else rng.choices(
-        ["none", "glued", "spaced", "paren"], weights=[40, 30, 20, 10])[0]
+        ["none", "glued", "spaced", "paren"], weights=[40, 0, 40, 20] if lang_group == "ja" else [40, 30, 20, 10])[0]
     if "result_out" in columns:
         flag_at = "none"                             # two result columns are themselves the flag
     (hi, lo) = rng.choices([p for p, _ in _FLAG_PAIRS[lang_group]],

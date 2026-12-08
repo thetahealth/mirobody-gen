@@ -12,7 +12,7 @@
     "panels"
   ],
   "_source": "public-standard",
-  "_note": "Reference intervals from WS/T 404.1-.8, WS/T 405 and standard clinical ranges; `ja`, `ja_abbr` and `ja_unit` are what a Japanese report prints (hand-written laboratory vocabulary and unit conversions; the reading stays SI); biological variation (CVI/CVG) from the Westgard/EFLM databases; `loinc` chosen from the LOINC 2.83 table by component, unit-implied property and specimen, and checked against it. `mirobody_loinc` and `expect_resolvable` record what mirobody.engine.resolve returned for the native name, from the version in `_provenance.resolver`: an observation of the consumer, not truth. Nothing here comes from the reference corpus.",
+  "_note": "Reference intervals from WS/T 404.1-.8, WS/T 405 and standard clinical ranges; `ja`, `ja_abbr`, `ja_unit` and `ja_reference` are what a Japanese report prints (hand-written laboratory vocabulary, unit conversions and the JCCLS shared reference intervals; the reading stays SI); biological variation (CVI/CVG) from the Westgard/EFLM databases; `loinc` chosen from the LOINC 2.83 table by component, unit-implied property and specimen, and checked against it. `mirobody_loinc` and `expect_resolvable` record what mirobody.engine.resolve returned for the native name, from the version in `_provenance.resolver`: an observation of the consumer, not truth. Nothing here comes from the reference corpus.",
   "_provenance": {
     "script": "scripts/build_indicators.py",
     "indicators": 180,
@@ -408,6 +408,11 @@
         "factor": 1000,
         "decimals": 0
       },
+      "ja_reference": [
+        "range",
+        3300,
+        8600
+      ],
       "mirobody_loinc": "26464-8",
       "expect_resolvable": true
     },
@@ -456,6 +461,17 @@
         "factor": 100,
         "decimals": 0
       },
+      "ja_reference": [
+        "range_sex",
+        [
+          435,
+          555
+        ],
+        [
+          386,
+          492
+        ]
+      ],
       "mirobody_loinc": "26453-1",
       "expect_resolvable": true
     },
@@ -506,6 +522,17 @@
         "factor": 0.1,
         "decimals": 1
       },
+      "ja_reference": [
+        "range_sex",
+        [
+          13.7,
+          16.8
+        ],
+        [
+          11.6,
+          14.8
+        ]
+      ],
       "mirobody_loinc": "718-7",
       "expect_resolvable": true
     },
@@ -549,6 +576,17 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "4544-3",
+      "ja_reference": [
+        "range_sex",
+        [
+          40.7,
+          50.1
+        ],
+        [
+          35.1,
+          44.4
+        ]
+      ],
       "mirobody_loinc": "4544-3",
       "expect_resolvable": true
     },
@@ -583,6 +621,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "30428-7",
+      "ja_reference": [
+        "range",
+        83.6,
+        98.2
+      ],
       "mirobody_loinc": "30428-7",
       "expect_resolvable": true
     },
@@ -618,6 +661,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "28539-5",
+      "ja_reference": [
+        "range",
+        27.5,
+        33.2
+      ],
       "mirobody_loinc": "785-6",
       "expect_resolvable": true
     },
@@ -658,6 +706,11 @@
         "factor": 0.1,
         "decimals": 1
       },
+      "ja_reference": [
+        "range",
+        31.7,
+        35.3
+      ],
       "mirobody_loinc": "786-4",
       "expect_resolvable": true
     },
@@ -769,6 +822,11 @@
         "factor": 0.1,
         "decimals": 1
       },
+      "ja_reference": [
+        "range",
+        15.8,
+        34.8
+      ],
       "mirobody_loinc": "26515-7",
       "expect_resolvable": true
     },
@@ -1303,6 +1361,17 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "1742-6",
+      "ja_reference": [
+        "range_sex",
+        [
+          10,
+          42
+        ],
+        [
+          7,
+          23
+        ]
+      ],
       "mirobody_loinc": "1742-6",
       "expect_resolvable": true
     },
@@ -1347,6 +1416,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "1920-8",
+      "ja_reference": [
+        "range",
+        13,
+        30
+      ],
       "mirobody_loinc": "1920-8",
       "expect_resolvable": true
     },
@@ -1389,6 +1463,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "6768-6",
+      "ja_reference": [
+        "range",
+        38,
+        113
+      ],
       "mirobody_loinc": "6768-6",
       "expect_resolvable": true
     },
@@ -1432,6 +1511,17 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "2324-2",
+      "ja_reference": [
+        "range_sex",
+        [
+          13,
+          64
+        ],
+        [
+          9,
+          32
+        ]
+      ],
       "mirobody_loinc": "2324-2",
       "expect_resolvable": true
     },
@@ -1473,6 +1563,11 @@
         "factor": 0.1,
         "decimals": 1
       },
+      "ja_reference": [
+        "range",
+        6.6,
+        8.1
+      ],
       "mirobody_loinc": "2885-2",
       "expect_resolvable": true
     },
@@ -1514,6 +1609,11 @@
         "factor": 0.1,
         "decimals": 1
       },
+      "ja_reference": [
+        "range",
+        4.1,
+        5.1
+      ],
       "mirobody_loinc": "1751-7",
       "expect_resolvable": true
     },
@@ -1590,6 +1690,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "1759-0",
+      "ja_reference": [
+        "range",
+        1.32,
+        2.23
+      ],
       "mirobody_loinc": "1759-0",
       "expect_resolvable": true
     },
@@ -1644,6 +1749,11 @@
         "factor": 0.05847953216374269,
         "decimals": 1
       },
+      "ja_reference": [
+        "range",
+        0.4,
+        1.5
+      ],
       "mirobody_loinc": "1975-2",
       "expect_resolvable": true
     },
@@ -1820,6 +1930,11 @@
         "factor": 2.8,
         "decimals": 1
       },
+      "ja_reference": [
+        "range",
+        8.0,
+        20.0
+      ],
       "mirobody_loinc": "3091-6",
       "expect_resolvable": true
     },
@@ -1880,6 +1995,17 @@
         "factor": 0.011309658448314861,
         "decimals": 2
       },
+      "ja_reference": [
+        "range_sex",
+        [
+          0.65,
+          1.07
+        ],
+        [
+          0.46,
+          0.79
+        ]
+      ],
       "mirobody_loinc": "2160-0",
       "expect_resolvable": true
     },
@@ -1934,6 +2060,17 @@
         "factor": 0.016812373907195696,
         "decimals": 1
       },
+      "ja_reference": [
+        "range_sex",
+        [
+          3.7,
+          7.8
+        ],
+        [
+          2.6,
+          5.5
+        ]
+      ],
       "mirobody_loinc": "3084-1",
       "expect_resolvable": true
     },
@@ -2053,6 +2190,11 @@
         "factor": 18.016,
         "decimals": 0
       },
+      "ja_reference": [
+        "range",
+        73,
+        109
+      ],
       "mirobody_loinc": "1558-6",
       "expect_resolvable": true
     },
@@ -2089,6 +2231,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "4548-4",
+      "ja_reference": [
+        "range",
+        4.9,
+        6.0
+      ],
       "mirobody_loinc": "4548-4",
       "expect_resolvable": true
     },
@@ -2173,6 +2320,11 @@
         "factor": 38.67,
         "decimals": 0
       },
+      "ja_reference": [
+        "range",
+        142,
+        248
+      ],
       "mirobody_loinc": "2093-3",
       "expect_resolvable": true
     },
@@ -2227,6 +2379,17 @@
         "factor": 88.57,
         "decimals": 0
       },
+      "ja_reference": [
+        "range_sex",
+        [
+          40,
+          234
+        ],
+        [
+          30,
+          117
+        ]
+      ],
       "mirobody_loinc": "2571-8",
       "expect_resolvable": true
     },
@@ -2274,6 +2437,17 @@
         "factor": 38.67,
         "decimals": 0
       },
+      "ja_reference": [
+        "range_sex",
+        [
+          38,
+          90
+        ],
+        [
+          48,
+          103
+        ]
+      ],
       "mirobody_loinc": "2085-9",
       "expect_resolvable": true
     },
@@ -2321,6 +2495,11 @@
         "factor": 38.67,
         "decimals": 0
       },
+      "ja_reference": [
+        "range",
+        65,
+        163
+      ],
       "mirobody_loinc": "13457-7",
       "expect_resolvable": true
     },
@@ -2481,6 +2660,11 @@
         "factor": 1,
         "decimals": 1
       },
+      "ja_reference": [
+        "range",
+        3.6,
+        4.8
+      ],
       "mirobody_loinc": "2823-3",
       "expect_resolvable": true
     },
@@ -2522,6 +2706,11 @@
         "factor": 1,
         "decimals": 0
       },
+      "ja_reference": [
+        "range",
+        138,
+        145
+      ],
       "mirobody_loinc": "2951-2",
       "expect_resolvable": true
     },
@@ -2563,6 +2752,11 @@
         "factor": 1,
         "decimals": 0
       },
+      "ja_reference": [
+        "range",
+        101,
+        108
+      ],
       "mirobody_loinc": "2075-0",
       "expect_resolvable": true
     },
@@ -2610,6 +2804,11 @@
         "factor": 4.008,
         "decimals": 1
       },
+      "ja_reference": [
+        "range",
+        8.8,
+        10.1
+      ],
       "mirobody_loinc": "17861-6",
       "expect_resolvable": true
     },
@@ -2650,6 +2849,11 @@
         "factor": 3.097,
         "decimals": 1
       },
+      "ja_reference": [
+        "range",
+        2.7,
+        4.6
+      ],
       "mirobody_loinc": "2777-1",
       "expect_resolvable": true
     },
@@ -2724,6 +2928,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "14804-9",
+      "ja_reference": [
+        "range",
+        124,
+        222
+      ],
       "mirobody_loinc": "14804-9",
       "expect_resolvable": true
     },
@@ -2766,6 +2975,17 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "2157-6",
+      "ja_reference": [
+        "range_sex",
+        [
+          59,
+          248
+        ],
+        [
+          41,
+          153
+        ]
+      ],
       "mirobody_loinc": "2157-6",
       "expect_resolvable": true
     },
@@ -3074,6 +3294,11 @@
         "factor": 0.1,
         "decimals": 2
       },
+      "ja_reference": [
+        "range",
+        0.0,
+        0.14
+      ],
       "mirobody_loinc": "14634-0",
       "expect_resolvable": true
     },
@@ -3113,6 +3338,11 @@
         "factor": 0.1,
         "decimals": 3
       },
+      "ja_reference": [
+        "range",
+        0.0,
+        0.14
+      ],
       "mirobody_loinc": "30522-7",
       "expect_resolvable": true
     },
@@ -3193,6 +3423,17 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "30341-2",
+      "ja_reference": [
+        "range_sex",
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          15
+        ]
+      ],
       "mirobody_loinc": "30341-2",
       "expect_resolvable": true
     },
@@ -3355,6 +3596,11 @@
         "factor": 5.585,
         "decimals": 0
       },
+      "ja_reference": [
+        "range",
+        40,
+        188
+      ],
       "mirobody_loinc": "2498-4",
       "expect_resolvable": true
     },
@@ -5644,6 +5890,11 @@
         "factor": 100,
         "decimals": 0
       },
+      "ja_reference": [
+        "range",
+        861,
+        1747
+      ],
       "mirobody_loinc": null,
       "expect_resolvable": false
     },
@@ -5683,6 +5934,11 @@
         "factor": 100,
         "decimals": 0
       },
+      "ja_reference": [
+        "range",
+        93,
+        393
+      ],
       "mirobody_loinc": null,
       "expect_resolvable": false
     },
@@ -5722,6 +5978,17 @@
         "factor": 100,
         "decimals": 0
       },
+      "ja_reference": [
+        "range_sex",
+        [
+          33,
+          183
+        ],
+        [
+          50,
+          269
+        ]
+      ],
       "mirobody_loinc": null,
       "expect_resolvable": false
     },
@@ -5761,6 +6028,11 @@
         "factor": 100,
         "decimals": 0
       },
+      "ja_reference": [
+        "range",
+        73,
+        138
+      ],
       "mirobody_loinc": "4485-9",
       "expect_resolvable": true
     },
@@ -5800,6 +6072,11 @@
         "factor": 100,
         "decimals": 0
       },
+      "ja_reference": [
+        "range",
+        11,
+        31
+      ],
       "mirobody_loinc": "4498-2",
       "expect_resolvable": true
     },
@@ -5836,6 +6113,11 @@
       "confusable_with": [],
       "own_baseline_stream": false,
       "loinc": "1798-8",
+      "ja_reference": [
+        "range",
+        44,
+        132
+      ],
       "mirobody_loinc": "1798-8",
       "expect_resolvable": true
     },

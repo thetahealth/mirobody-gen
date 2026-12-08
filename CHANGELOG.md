@@ -35,11 +35,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
   clinics, check-up centres and laboratories. The slip prints Japanese indicator names (`ja`, `ja_abbr`
   in the catalogue: 白血球数, AST(GOT), γ-GTP, HbA1c(NGSP)), Japanese units (`ja_unit`: WBC in /μL, RBC
   and PLT in 万/μL, proteins in g/dL, BUN, CRP and electrolytes the Japanese way), H/L flags, 氏名 from
-  a Japanese name pool and Reiwa or western dates. It goes through every delivery tier like any other
-  slip. Readings stay in canonical SI. Reference intervals are the catalogue's, converted, not the
-  JCCLS shared ranges. Check-up books and clinic notes for `ja` people stay English. The privacy gate
-  checks Japanese names and institution names against the pool. Default builds don't change apart from
-  the fix below.
+  a Japanese name pool and Reiwa or western dates (`2025/05/31`, never ISO with seconds). It goes
+  through every delivery tier like any other slip. Reference intervals are the JCCLS shared ranges
+  (`ja_reference`: WBC 3300-8600 /μL, PLT 15.8-34.8 万/μL, HDL-C by sex) and H/L flags the printed
+  value against them, never glued to it; ChE keeps the catalogue's interval, its method differs.
+  Readings stay in canonical SI with the catalogue's status. Check-up books and clinic notes for `ja`
+  people stay English. The privacy gate checks Japanese names and institution names against the pool.
+  Default builds don't change apart from the fixes below.
+
+- The specimen a slip prints fits its panels in every language (`specimen_panels`): a blood count on
+  whole blood, coagulation on plasma, urine albumin on urine, chemistry on serum, and none on a vitals or
+  ECG slip. A Chinese chemistry slip printed 全血 and every English blood count `Serum`. A check-up book,
+  which spans every panel, keeps any blood specimen. In an 8-person build only the specimen field changes
+  (10 files, 49 pair documents).
 
 - A qualitative reference interval prints in the page's language: English check-up books printed the
   catalogue's Chinese `阴性` as the reference of a negative urine test (107 cells in an 8-person build).

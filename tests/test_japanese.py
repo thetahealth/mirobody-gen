@@ -69,6 +69,31 @@ def test_counts_and_masses_convert_but_the_reading_stays_si(slip):
                                                       abs=0.51 * 10 ** -ja["decimals"])
 
 
+def test_ranges_are_jccls_and_flags_follow_them(slip):
+    p, doc = slip
+    catalogue = spec.indicators()
+    checked = 0
+    for reading in doc.readings:
+        row = doc.printed[reading.printed_row]
+        own = catalogue[reading.key].get("ja_reference")
+        if reading.role == "previous" or not own or len(row.readings) != 1 or not row.item_range:
+            continue
+        lo, hi = spec.bounds(own, p.sex)
+        value = float(row.item_value)
+        assert row.is_abnormal == ("1" if hi is not None and value > hi or lo is not None and value < lo else "0")
+        checked += 1
+    wbc = doc.printed[next(r.printed_row for r in doc.readings if r.key == "wbc")]
+    assert "3300" in wbc.item_range and "8600" in wbc.item_range
+    assert checked >= 5
+
+
+def test_japanese_layouts_print_japanese_dates_and_never_glue_a_flag():
+    registry = layout.build_registry(SEED)
+    families = [registry.family(x) for (lang, _), pool in registry.pools.items() if lang == "ja" for x in pool]
+    assert {f.date_format for f in families} <= {d["value"] for d in spec.templates()["date_formats_ja"]}
+    assert all(f.flag_at != "glued" for f in families)
+
+
 @pytest.fixture(scope="module")
 def page(slip):
     fitz = pytest.importorskip("fitz")

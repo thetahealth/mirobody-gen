@@ -30,6 +30,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
   To tell: `extra_rows_unexplained` in the `mirobody-gen score-semantic --json` report; see
   `docs/SEMANTIC_SCORING.md`.
 
+- Each time a slip prints has its own seconds, and the whole-hour steps their own minutes. One base time
+  plus whole-minute or whole-hour offsets printed the same seconds down a slip (`10:06:30` collected,
+  `15:06:30` reported): all 58 files with two or more times in an 8-person build, 39 of them in a format
+  that prints seconds. The times now also always keep workflow order (collected, received, tested,
+  verified, reported, printed); the overlapping offset ranges had printed 4 of those files out of it. The
+  new draws come from a side stream, so a default build changes only in printed times, their `iso`, and
+  the footer stamps and meta rows that print them; `manifest.jsonl` is unchanged.
+
 - Japanese lab slips. With `ja` in `--lang-mix`, a visit whose every file is a lab slip (follow-ups and
   specialist visits without ECG, ultrasound or imaging) may go to one of 240 fictional Japanese hospitals,
   clinics, check-up centres and laboratories. The slip prints Japanese indicator names (`ja`, `ja_abbr`

@@ -353,20 +353,30 @@ def format_date(when: datetime, pattern: str) -> str:
     return out
 
 
+#: Workflow order of the printed times: no role prints before the one ahead of it.
+DATE_ROLES = ("collected", "received", "tested", "verified", "reported", "printed")
+
+
 def print_dates(rng: random.Random, f: Family, collected: date) -> list[dict]:
+    """One time per date label. Whole-minute and whole-hour offsets from one base time would print the same
+    seconds down a slip (10:06:30 collected, 15:06:30 reported), so every later role gets its own seconds,
+    and the hour steps their own minutes, from a side stream keyed on this slip's draws: `rng` advances as
+    it always has. The offset ranges overlap, so the times are sorted into workflow order."""
     base = datetime(collected.year, collected.month, collected.day,
                     rng.randint(7, 10), rng.randint(0, 59), rng.randint(0, 59))
-    offsets = {"collected": timedelta(0), "received": timedelta(minutes=rng.randint(20, 120)),
-               "tested": timedelta(hours=rng.randint(1, 5)),
-               "verified": timedelta(hours=rng.randint(3, 20)),
-               "reported": timedelta(hours=rng.randint(3, 30)),
-               "printed": timedelta(days=rng.randint(0, 20), hours=rng.randint(1, 8))}
+    received = timedelta(minutes=rng.randint(20, 120))
+    hourly = [timedelta(hours=rng.randint(1, 5)), timedelta(hours=rng.randint(3, 20)),
+              timedelta(hours=rng.randint(3, 30)), timedelta(days=rng.randint(0, 20), hours=rng.randint(1, 8))]
+    clock = random.Random(f"clock:{base}:{received}:{hourly}")
+    steps = [received, *(h + timedelta(minutes=clock.randint(0, 59)) for h in hourly)]
+    seconds = clock.sample([s for s in range(60) if s != base.second], len(steps))
+    later = sorted((base + step).replace(second=s) for step, s in zip(steps, seconds))
+    times = dict(zip(DATE_ROLES, [base, *later]))
     out = []
     for label in f.date_labels:
         role = date_role(label)
-        when = base + offsets[role]
-        out.append({"label": label, "role": role, "printed": format_date(when, f.date_format),
-                    "iso": when.isoformat(timespec="seconds")})
+        out.append({"label": label, "role": role, "printed": format_date(times[role], f.date_format),
+                    "iso": times[role].isoformat(timespec="seconds")})
     return out
 
 

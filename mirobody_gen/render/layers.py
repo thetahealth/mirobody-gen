@@ -21,6 +21,8 @@ import unicodedata
 
 from PIL import Image, ImageDraw
 
+from . import typeface
+
 #: Height in points of the stamped strips above and below a hybrid page's scan
 STRIP = 30.0
 
@@ -31,12 +33,10 @@ def _jpeg(img: Image.Image) -> bytes:
     return buf.getvalue()
 
 
-def _new_page(pdf, width: float, height: float):
-    """A page with the renderer's own font (MuPDF's CJK font) embedded, so every printed glyph exists."""
-    import fitz
-
+def _new_page(pdf, width: float, height: float, face: typeface.Face):
+    """A page with the renderer's own font for the page's language embedded, so every printed glyph exists."""
     page = pdf.new_page(width=width, height=height)
-    page.insert_font(fontname="cjk", fontbuffer=fitz.Font("cjk").buffer)
+    page.insert_font(fontname=face.name, fontbuffer=face.buffer)
     return page
 
 
@@ -46,20 +46,22 @@ def _finish(pdf, title: str, kind: str) -> bytes:
     return pdf.tobytes(garbage=4, deflate=True, no_new_id=True)
 
 
-def hybrid(scans: list[Image.Image], dpi: int, header: str, footer: str, title: str) -> tuple[bytes, list[str]]:
-    """Each scan between a stamped header and footer of live text. `footer` may hold `{i}` and `{n}` for
-    the page number. Returns the PDF and every live string, page by page."""
+def hybrid(scans: list[Image.Image], dpi: int, header: str, footer: str, title: str, *,
+           group: str) -> tuple[bytes, list[str]]:
+    """Each scan between a stamped header and footer of live text, in the face of wording group `group`.
+    `footer` may hold `{i}` and `{n}` for the page number. Returns the PDF and every live string, page by
+    page."""
     import fitz
 
+    face = typeface.for_group(group)
     out, live = fitz.open(), []
     for i, scan in enumerate(scans, start=1):
         width, height = scan.width * 72 / dpi, scan.height * 72 / dpi
-        page = _new_page(out, width, height + 2 * STRIP)
+        page = _new_page(out, width, height + 2 * STRIP, face)
         page.insert_image(fitz.Rect(0, STRIP, width, STRIP + height), stream=_jpeg(scan))
-        font = fitz.Font("cjk")
-        head, foot = _typeable(header, font), _typeable(footer.format(i=i, n=len(scans)), font)
-        page.insert_text((24, STRIP * 0.6), head, fontname="cjk", fontsize=9)
-        page.insert_text((24, height + STRIP * 1.6), foot, fontname="cjk", fontsize=7.5)
+        head, foot = _typeable(header, face.font), _typeable(footer.format(i=i, n=len(scans)), face.font)
+        page.insert_text((24, STRIP * 0.6), head, fontname=face.name, fontsize=9)
+        page.insert_text((24, height + STRIP * 1.6), foot, fontname=face.name, fontsize=7.5)
         live += [head, foot]
     return _finish(out, title, "hybrid scan"), live
 
@@ -70,14 +72,16 @@ def _typeable(text: str, font) -> str:
     return "".join(ch if font.has_glyph(ord(ch)) else unicodedata.normalize("NFKC", ch) for ch in text)
 
 
-def searchable(source: bytes, scans: list[Image.Image], title: str) -> bytes:
-    """Each page a whole-page image with every span of the original laid invisibly over it."""
+def searchable(source: bytes, scans: list[Image.Image], title: str, *, group: str) -> bytes:
+    """Each page a whole-page image with every span of the original laid invisibly over it, in the face of
+    wording group `group`."""
     import fitz
 
-    out, font = fitz.open(), fitz.Font("cjk")
+    out, face = fitz.open(), typeface.for_group(group)
+    font = face.font
     with fitz.open("pdf", source) as doc:
         for page, scan in zip(doc, scans):
-            new = _new_page(out, page.rect.width, page.rect.height)
+            new = _new_page(out, page.rect.width, page.rect.height, face)
             new.insert_image(new.rect, stream=_jpeg(scan))
             for block in page.get_text("dict")["blocks"]:
                 for span in (s for line in block.get("lines", []) for s in line["spans"] if s["text"].strip()):
@@ -85,7 +89,7 @@ def searchable(source: bytes, scans: list[Image.Image], title: str) -> bytes:
                     text = _typeable(span["text"], font)
                     # Fit the span's own width: the embedded font sets Latin wider than the original
                     size = span["size"] * min(1.0, (x1 - x0) / font.text_length(text, fontsize=span["size"]))
-                    new.insert_text((x0, y1 - 0.2 * span["size"]), text, fontname="cjk", fontsize=size,
+                    new.insert_text((x0, y1 - 0.2 * span["size"]), text, fontname=face.name, fontsize=size,
                                     render_mode=3)
     return _finish(out, title, "searchable scan")
 

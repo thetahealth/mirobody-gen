@@ -5,6 +5,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+- Japanese slips printed Chinese glyph forms (thetahealth/mirobody-gen#51). Every CJK face built into
+  PyMuPDF is Droid Sans Fallback, which draws the mainland forms, so 直, 骨 and 化 on a Japanese page had
+  their Chinese shapes. A Japanese page is now set in a subset of Noto Sans JP (SIL OFL 1.1; 1,008
+  characters, 190 KB, in `mirobody_gen/render/fonts/` with its licence and `print.json`), through the
+  HTML layout, the page furniture and both scanned containers (`hybridpdf`, `ocrpdf`). `render/typeface.py`
+  picks the face by language; Chinese and English pages keep the built-in face and do not change. To tell:
+  `page.get_fonts()` on a Japanese slip lists only `MG Print JA SANS`, where it listed Droid Sans Fallback
+  and Charis SIL. Across 96 Japanese slips page counts and extracted text are unchanged, except one `ﬂ`
+  ligature that now extracts as `fl`. New Japanese wording with a character outside the subset fails
+  `tests/test_japanese.py` until `scripts/build_print_fonts.py --fonts DIR --write` rebuilds it (see
+  `mirobody_gen/render/fonts/README.md`).
+
+- The semantic scorer's extra rows counted the corpus's own duplication against the extractor
+  (thetahealth/mirobody-gen#51). A check-up restates results in its findings, conclusions and grades, the
+  `value.duplicated_in_summary` hazard repeats table rows on purpose, and qualitative or previous readings
+  are printed but not scored, so "extra prediction IDs" mixed those with the extractor's own rows. The
+  report now gives, per file and summed, `extra_rows_total`, `extra_rows_explained` by source
+  (`unscored_reading`, `findings`, `summary_duplicate`, `judgement`, `summary`) and
+  `extra_rows_unexplained`, with the prediction IDs behind each (`harness/extra_rows.py`, read from the
+  manifest's `readings`, `printed_rows`, `blocks`, `distractors` and `summary`). Each printing explains one
+  copy; a third copy, a second copy of a current value on a row that also prints the previous one, a planted
+  look-alike and a value read from an unreadable row stay unexplained. Precision and recall are unchanged.
+  To tell: `extra_rows_unexplained` in the `mirobody-gen score-semantic --json` report; see
+  `docs/SEMANTIC_SCORING.md`.
+
 - Japanese lab slips. With `ja` in `--lang-mix`, a visit whose every file is a lab slip (follow-ups and
   specialist visits without ECG, ultrasound or imaging) may go to one of 240 fictional Japanese hospitals,
   clinics, check-up centres and laboratories. The slip prints Japanese indicator names (`ja`, `ja_abbr`

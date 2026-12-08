@@ -4,7 +4,8 @@ numbers then added directly on the page.
 Why PyMuPDF rather than reportlab/weasyprint: it's already one of mirobody's own PDF-reading dependencies,
 its bundled Droid Sans Fallback font makes output independent of local fonts (a precondition for
 byte-identical output at a given seed), and the image tier's rasterization (PDF -> image -> degradation)
-plugs directly into the same library.
+plugs directly into the same library. A Japanese page prints in a face of its own from `render/fonts/`
+instead (`render/typeface.py`): Droid Sans Fallback draws Han characters the Chinese way.
 
 A document is more than tables: `doc.blocks`' key-value pairs, narratives, parameter tables, image blocks
 and the summary are laid into the HTML in order; two marker blocks (`general_table`, `tables`) decide where
@@ -26,6 +27,7 @@ import fitz
 
 from .. import spec
 from ..document import Doc, panel_title
+from . import typeface
 from .grid import table_grid
 
 BANNER = spec.templates()["banner"]
@@ -46,8 +48,9 @@ def _css(doc: Doc) -> str:
             "horizontal": "border-bottom: 0.5px solid #888;",
             "none": ""}[f.rules]
     head = "border-bottom: 1px solid #000; border-top: 1px solid #000;" if f.rules != "grid" else rule
-    return f"""
-    * {{ font-family: cjk; font-size: {f.font_size}pt; }}
+    face = typeface.for_group(f.lang_group)
+    return face.css + f"""
+    * {{ font-family: {face.name}; font-size: {f.font_size}pt; }}
     .inst {{ font-size: {f.font_size + 5}pt; text-align: center; font-weight: bold; }}
     .title {{ font-size: {f.font_size + 3}pt; text-align: center; padding-bottom: 4px; }}
     .subject td {{ padding: 1px 8px 1px 0; }}
@@ -212,17 +215,15 @@ def cover_html(doc: Doc) -> str:
     </body></html>"""
 
 
-_FONT = fitz.Font("cjk")
-
-
 def _check_glyphs(doc: Doc, html_text: str) -> None:
     """A character missing from the font prints as a null byte (observed 2026-09-23: the superscript 9 in
-    `×10⁹/L` printed as `\x00`), so what's on the page would no longer match the printed truth. Better to
-    raise than to ship silently."""
+    `×10⁹/L` printed as `\x00`), so what's on the page would no longer match the printed truth; on a
+    Japanese page MuPDF would draw it from the Chinese fallback instead. Better to raise than to ship
+    silently."""
     import re as _re
 
     text = _re.sub(r"<[^>]+>", "", html_text)
-    missing = sorted({ch for ch in text if not ch.isspace() and ch not in "&;#" and not _FONT.has_glyph(ord(ch))})
+    missing = [ch for ch in typeface.for_group(doc.family.lang_group).missing(text) if ch not in "&;#"]
     if missing:
         raise LayoutError(f"{doc.doc_id}: font is missing glyphs for {missing!r}")
 
@@ -419,37 +420,39 @@ def _flow_verified(fragments: list[str], css: str, images: list[tuple[str, bytes
 def render(doc: Doc, reported_iso: str) -> tuple[bytes, int]:
     """Returns (PDF bytes, page count)."""
     f = doc.family
+    face = typeface.for_group(f.lang_group)
+    t, lang = spec.templates(), (f.lang_group)
     html_text, images, fragments = to_html(doc)
-    _check_glyphs(doc, html_text)
+    # the page furniture below is drawn in the same face, so it is checked with the page
+    furniture = [BANNER, t["page_number"][lang], t["printed_at"][lang], t["watermarks"][lang][0], t["stamps"][lang]]
+    _check_glyphs(doc, html_text + "".join(furniture))
     mediabox = fitz.paper_rect(PAGES[f.page])
     margin = 34 if f.page != "a5l" else 26
-    body, _ = _flow_verified(fragments, _css(doc), images, mediabox, margin, doc.doc_id)
+    body, _ = _flow_verified(fragments, _css(doc), images + face.archive, mediabox, margin, doc.doc_id)
     pdf = fitz.open("pdf", body)
     if doc.cover:
         cover_text = cover_html(doc)
         for bad, good in _SUBSTITUTE.items():
             cover_text = cover_text.replace(bad, good)
         _check_glyphs(doc, cover_text)
-        cover_bytes, _ = _place(cover_text, _css(doc) + " table td.k { padding: 6px 12px 6px 0; }", [],
+        cover_bytes, _ = _place(cover_text, _css(doc) + " table td.k { padding: 6px 12px 6px 0; }", face.archive,
                                 mediabox, margin, doc.doc_id + ":cover")
         with fitz.open("pdf", cover_bytes) as cover:
             pdf.insert_pdf(cover, from_page=0, to_page=0, start_at=0)
-    font = fitz.Font("cjk")
     n = pdf.page_count
     seed = hashlib.sha1(doc.doc_id.encode()).hexdigest()
-    t, lang = spec.templates(), (f.lang_group)
     for i, page in enumerate(pdf):
-        page.insert_font(fontname="cjk", fontbuffer=font.buffer)
+        page.insert_font(fontname=face.name, fontbuffer=face.buffer)
         w, h = page.rect.width, page.rect.height
         if doc.banner:
-            page.insert_text((margin, 14), BANNER, fontname="cjk", fontsize=6, color=(0.45, 0.45, 0.45))
+            page.insert_text((margin, 14), BANNER, fontname=face.name, fontsize=6, color=(0.45, 0.45, 0.45))
         if "page_number" in f.furniture:
             text = t["page_number"][lang].format(i=i + 1, n=n)
-            page.insert_text((w / 2 - 30, h - 12), text, fontname="cjk", fontsize=7)
+            page.insert_text((w / 2 - 30, h - 12), text, fontname=face.name, fontsize=7)
         if "print_info" in f.furniture:
             stamp = reported_iso.replace("T", " ")
             text = t["printed_at"][lang].format(t=stamp)
-            page.insert_text((w - margin - 130, h - 12), text, fontname="cjk", fontsize=6.5)
+            page.insert_text((w - margin - 130, h - 12), text, fontname=face.name, fontsize=6.5)
         first_content = 1 if doc.cover else 0
         if i == first_content and "qr_code" in f.furniture:
             _qr(page, fitz.Rect(w - margin - 34, margin - 6, w - margin, margin + 28), seed)
@@ -457,13 +460,13 @@ def render(doc: Doc, reported_iso: str) -> tuple[bytes, int]:
             _barcode(page, fitz.Rect(margin, margin - 4, margin + 70, margin + 12), seed)
         if f.watermark and i >= first_content:
             text = f.institution if (int(seed[:2], 16) % 2) else t["watermarks"][lang][0]
-            page.insert_text(fitz.Point(w * 0.22, h * 0.62), text, fontname="cjk", fontsize=28,
+            page.insert_text(fitz.Point(w * 0.22, h * 0.62), text, fontname=face.name, fontsize=28,
                              color=(0.82, 0.82, 0.82), morph=(fitz.Point(w * 0.22, h * 0.62), fitz.Matrix(-28)))
         if i == n - 1 and ("department_stamp" in f.furniture or doc.kind in ("checkup_book", "outpatient_record")):
             c = fitz.Point(w - margin - 60, h - margin - 40)
             page.draw_circle(c, 26, color=(0.8, 0.1, 0.1), width=1.2)
             label = t["stamps"][lang]
-            page.insert_text(fitz.Point(c.x - 20, c.y + 3), label, fontname="cjk", fontsize=7,
+            page.insert_text(fitz.Point(c.x - 20, c.y + 3), label, fontname=face.name, fontsize=7,
                              color=(0.8, 0.1, 0.1))
     stamp = reported_iso.replace("-", "").replace(":", "").replace("T", "")
     pdf.set_metadata({"title": doc.title, "author": f.institution, "subject": "SYNTHETIC",

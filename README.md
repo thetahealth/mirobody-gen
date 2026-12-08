@@ -109,8 +109,8 @@ pip install -e ".[render]"    # PDFs, spreadsheets, image tiers
 pip install -e ".[dev]"       # + pytest, ruff
 ```
 
-Rendering uses the font bundled with PyMuPDF, so output is byte-identical across machines for the
-same seed. Handwritten pages (below) use the handwriting fonts bundled in `mirobody_gen/render/fonts/`
+Rendering uses the font bundled with PyMuPDF, and for Japanese slips a Noto Sans JP subset bundled in
+`mirobody_gen/render/fonts/`, so output is byte-identical across machines for the same seed. Handwritten pages (below) use the handwriting fonts bundled in `mirobody_gen/render/fonts/`
 and Pillow's FreeType; they are byte-identical across machines with the same Pillow build, and their
 truth is identical everywhere. A badly-named third-party `fitz` package shadows PyMuPDF's import; if `import fitz`
 resolves to anything but PyMuPDF, uninstall the impostor (`pip uninstall fitz`) — the real one is
@@ -139,8 +139,8 @@ Cohort language composition is a build parameter, not a resource change:
 `--lang-mix 'zh:0.45,en:0.4,ja:0.15'` reweights who writes in which language channel (device
 timezones, brand shares and, for genomics, ancestry-appropriate allele frequencies follow the
 group). A `ja` person's follow-up and specialist lab slips come from Japanese institutions and print in
-Japanese: indicator names, H/L flags, `/μL`, `万/μL`, `g/dL` and `mg/dL` units and Reiwa dates, with
-the reading in canonical SI as everywhere else. Their check-up books, clinic notes and diary text fall
+Japanese: indicator names, H/L flags, `/μL`, `万/μL`, `g/dL` and `mg/dL` units, JCCLS reference
+intervals and Reiwa dates, with the reading in canonical SI as everywhere else. Their check-up books, clinic notes and diary text fall
 back to English, and so does any other group's wording.
 
 Smoke builds: `--people 8`. `python -m mirobody_gen <command>` is equivalent to

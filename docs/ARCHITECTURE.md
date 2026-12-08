@@ -51,7 +51,8 @@ outpatient records, ECG / ultrasound / imaging reports and home logs. `hazards.p
 hazards at their reference document rates and records every hazard with row attribution. `corpus.py`
 routes each visit to its documents and writes `files.jsonl`; `delivery.py` chooses the delivery tier
 and scene per file and renders it through `render/pdf.py` (HTML → PyMuPDF Story, one Story per block
-with verify-and-retry), `render/sheet.py` or `render/degrade.py` (operator chains over the
+with verify-and-retry, in the face `render/typeface.py` picks for the page's language: a Noto Sans JP subset
+for Japanese, PyMuPDF's built-in face otherwise), `render/sheet.py` or `render/degrade.py` (operator chains over the
 rasterised page). `pairs.py` renders minimal-contrast pairs and aligned views.
 
 **Handwriting** (opt-in, `build --handwriting`). `handwriting.py` decides which handwritten files a person
@@ -164,3 +165,5 @@ pattern; see `docs/zh-CN/llm-integration-2026-09-29.md`.
   character outside the font subsets fails the coverage test until the subsets are rebuilt from the pinned
   upstream files (`--fonts DIR --write`, see `render/fonts/README.md`). A scene a tier may use must move
   pixels only by rotation and perspective and resize last, or legibility cannot follow it.
+- New Japanese wording: a character outside the printed Japanese subset fails the coverage test in
+  `tests/test_japanese.py` until `scripts/build_print_fonts.py --fonts DIR --write` rebuilds it.

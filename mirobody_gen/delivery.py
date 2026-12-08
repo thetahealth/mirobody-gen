@@ -150,10 +150,11 @@ def render_doc(doc: Doc, out_root: pathlib.Path, rel: str, habit: dict[str, floa
         stamp = [t["page_number"][lang], t["printed_at"][lang].format(t=reported.replace("T", " "))]
         stamp += [f"{d['label']}: {d['printed']}" for d in doc.dates[:1]]    # long enough with any short name
         footer = "    ".join(stamp)
-        blob, live = layers.hybrid(out_pages, dpi, f"{doc.family.institution}  {doc.title}", footer, doc.title)
+        blob, live = layers.hybrid(out_pages, dpi, f"{doc.family.institution}  {doc.title}", footer, doc.title,
+                                   group=lang)
         delivery = {**delivery, "live_text": live}
     elif container == "ocrpdf":
-        blob = layers.searchable(data, out_pages, doc.title)
+        blob = layers.searchable(data, out_pages, doc.title, group=doc.family.lang_group)
     else:
         blob = degrade.encode(out_pages, container, doc.title)
     ext = {"scanpdf": "pdf", "hybridpdf": "pdf", "ocrpdf": "pdf", "jpg": "jpg", "png": "png"}[container]

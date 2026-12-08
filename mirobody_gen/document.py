@@ -380,8 +380,9 @@ def specimen_kind(groups: list[str]) -> str | None:
 
 def subject_fields(rng: random.Random, person: Person, f: Family, collected: date,
                    department: str, specimen: str, kind: str | None = "blood") -> list[tuple[str, str]]:
-    """The subject block. `specimen` prints as given, else one is drawn and, when it does not fit the
-    slip's specimen `kind` (whole blood on a chemistry panel), replaced by that kind's word."""
+    """The subject block. The specimen is `specimen`, else one drawn; when it does not fit the slip's
+    specimen `kind` (whole blood on a chemistry panel) that kind's first word replaces it, and a slip
+    whose kind is None prints none."""
     sticky = random.Random(f"patient:{person.person_id}")
     lang = f.lang_group
     t, labels = _t(), _t()["subject_labels"][lang]
